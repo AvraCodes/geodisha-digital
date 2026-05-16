@@ -1,0 +1,245 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .label { font-size: 11px; color: var(--color-text-secondary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 2px 7px; display: inline-block; margin-bottom: 6px; }
+  .section-block { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 20px 24px; margin-bottom: 12px; background: var(--color-background-primary); }
+  .section-block.accent { background: #0F2D5C; border-color: #0F2D5C; }
+  .section-block.mid { background: var(--color-background-secondary); }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .section-sub { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+  .nav-bar { display: flex; align-items: center; gap: 20px; padding: 10px 24px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); margin-bottom: 12px; background: var(--color-background-primary); }
+  .nav-logo { font-size: 13px; font-weight: 500; color: #0F2D5C; flex: 1; }
+  .nav-link { font-size: 11px; color: var(--color-text-secondary); }
+  .nav-cta { font-size: 11px; background: #E8611A; color: #fff; padding: 5px 12px; border-radius: 6px; }
+  .hero-block { background: #0F2D5C; border-radius: var(--border-radius-lg); padding: 32px 28px; margin-bottom: 12px; color: #fff; }
+  .hero-tag { font-size: 10px; background: rgba(232,97,26,0.25); color: #E8611A; border: 0.5px solid #E8611A; border-radius: 4px; padding: 2px 8px; display: inline-block; margin-bottom: 12px; letter-spacing: 0.05em; }
+  .hero-h { font-size: 20px; font-weight: 500; line-height: 1.35; color: #fff; margin-bottom: 10px; }
+  .hero-h span { color: #E8611A; }
+  .hero-sub { font-size: 12px; color: rgba(255,255,255,0.65); line-height: 1.6; margin-bottom: 18px; max-width: 460px; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-primary { font-size: 11px; background: #E8611A; color: #fff; padding: 8px 16px; border-radius: 6px; }
+  .btn-ghost { font-size: 11px; border: 0.5px solid rgba(255,255,255,0.35); color: rgba(255,255,255,0.8); padding: 8px 16px; border-radius: 6px; }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .pill { font-size: 10px; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.55); border: 0.5px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 3px 10px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 18px; background: var(--color-background-primary); }
+  .card-icon { width: 28px; height: 28px; border-radius: 6px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; }
+  .card-title { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+  .card-sub { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stat-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 14px 16px; }
+  .stat-num { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .stat-label { font-size: 10px; color: var(--color-text-secondary); margin-top: 2px; }
+  .vertical-tab { display: flex; gap: 0; margin-bottom: 12px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+  .vtab-nav { width: 160px; background: var(--color-background-secondary); border-right: 0.5px solid var(--color-border-tertiary); flex-shrink: 0; }
+  .vtab-item { font-size: 11px; padding: 12px 16px; color: var(--color-text-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); cursor: pointer; }
+  .vtab-item.active { color: #0F2D5C; background: var(--color-background-primary); font-weight: 500; border-left: 2px solid #E8611A; }
+  .vtab-content { flex: 1; padding: 20px 22px; background: var(--color-background-primary); }
+  .vtab-content .section-title { font-size: 14px; margin-bottom: 8px; }
+  .vtab-content .section-sub { font-size: 12px; }
+  .process-row { display: flex; align-items: stretch; gap: 0; margin-bottom: 12px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; background: var(--color-background-primary); }
+  .process-step { flex: 1; padding: 14px 12px; border-right: 0.5px solid var(--color-border-tertiary); text-align: center; }
+  .process-step:last-child { border-right: none; }
+  .step-num { font-size: 10px; color: #E8611A; font-weight: 500; margin-bottom: 4px; }
+  .step-name { font-size: 11px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+  .step-sub { font-size: 10px; color: var(--color-text-secondary); }
+  .cta-block { background: #0F2D5C; border-radius: var(--border-radius-lg); padding: 28px 28px; text-align: center; }
+  .cta-h { font-size: 16px; font-weight: 500; color: #fff; margin-bottom: 8px; }
+  .cta-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 18px; }
+  .cta-btns { display: flex; gap: 10px; justify-content: center; }
+  .divider-label { font-size: 10px; color: var(--color-text-secondary); text-align: center; margin: 6px 0 12px; letter-spacing: 0.05em; }
+  .icp-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .icp-card { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 18px; background: var(--color-background-primary); }
+  .icp-badge { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 10px; }
+  .edu-badge { background: #E8F3FF; color: #185FA5; }
+  .film-badge { background: #FAF0E6; color: #854F0B; }
+  .pol-badge { background: #EAF3DE; color: #3B6D11; }
+  .belief-block { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); background: var(--color-background-primary); margin-bottom: 10px; }
+  .belief-num { font-size: 18px; font-weight: 500; color: #E8611A; opacity: 0.4; flex-shrink: 0; min-width: 24px; }
+  .page-label { font-size: 10px; color: var(--color-text-secondary); border-left: 2px solid #E8611A; padding-left: 8px; margin-bottom: 12px; }
+</style>
+
+<div style="max-width: 680px; padding: 0 0 16px;">
+
+  <div style="font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 0.5px solid var(--color-border-tertiary);">
+    GeodishaDigital.com — Website Design Blueprint
+  </div>
+
+  <!-- NAV -->
+  <div class="label">1 — Navigation</div>
+  <div class="nav-bar">
+    <span class="nav-logo">GeoDisha Digital</span>
+    <span class="nav-link">Who We Serve</span>
+    <span class="nav-link">Services</span>
+    <span class="nav-link">How We Work</span>
+    <span class="nav-link">Results</span>
+    <span class="nav-link">About</span>
+    <span class="nav-cta">Get Started</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="label">2 — Hero Section (education-first anchor)</div>
+  <div class="hero-block">
+    <div class="hero-tag">Intelligence-Led Growth · Analytics-First</div>
+    <div class="hero-h">Most institutions don't struggle with marketing.<br>They struggle with <span>predictability, perception,</span> and conversion.</div>
+    <div class="hero-sub">GeoDisha Digital is an analytics-backed growth partner for educational institutions — helping you turn visibility into credibility, and enquiries into enrollments.</div>
+    <div class="btn-row">
+      <span class="btn-primary">Request an Intelligence Preview</span>
+      <span class="btn-ghost">See How It Works</span>
+    </div>
+    <div class="pill-row">
+      <span class="pill">Universities & Colleges</span>
+      <span class="pill">Film & Entertainment</span>
+      <span class="pill">Political Campaigns</span>
+    </div>
+  </div>
+
+  <!-- TRUST BAR -->
+  <div class="label">3 — Social Proof / Trust Bar</div>
+  <div class="section-block mid" style="text-align: center;">
+    <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 10px;">Trusted by institutions, film teams & campaigns across India</div>
+    <div style="display: flex; gap: 20px; justify-content: center; align-items: center; flex-wrap: wrap;">
+      <div style="width: 80px; height: 22px; background: var(--color-border-tertiary); border-radius: 4px; opacity: 0.5;"></div>
+      <div style="width: 90px; height: 22px; background: var(--color-border-tertiary); border-radius: 4px; opacity: 0.5;"></div>
+      <div style="width: 70px; height: 22px; background: var(--color-border-tertiary); border-radius: 4px; opacity: 0.5;"></div>
+      <div style="width: 85px; height: 22px; background: var(--color-border-tertiary); border-radius: 4px; opacity: 0.5;"></div>
+    </div>
+  </div>
+
+  <!-- WHO WE SERVE -->
+  <div class="label">4 — Who We Serve (3 verticals)</div>
+  <div class="icp-row">
+    <div class="icp-card" style="border-top: 2px solid #185FA5;">
+      <span class="icp-badge edu-badge">Education</span>
+      <div class="card-title">Universities & Colleges</div>
+      <div class="card-sub">Intelligence-led admissions marketing. Turn enquiries into enrollments with data, not guesswork.</div>
+      <div style="font-size: 11px; color: #185FA5; margin-top: 10px; cursor: pointer;">Explore →</div>
+    </div>
+    <div class="icp-card" style="border-top: 2px solid #BA7517;">
+      <span class="icp-badge film-badge">Entertainment</span>
+      <div class="card-title">Film & Productions</div>
+      <div class="card-sub">Data-driven film promotion. Cast intelligence, regional targeting, and box office prediction systems.</div>
+      <div style="font-size: 11px; color: #BA7517; margin-top: 10px; cursor: pointer;">Explore →</div>
+    </div>
+    <div class="icp-card" style="border-top: 2px solid #3B6D11;">
+      <span class="icp-badge pol-badge">Politics</span>
+      <div class="card-title">Political Campaigns</div>
+      <div class="card-sub">Voter intelligence, narrative strategy, and ground-to-digital campaign execution across constituencies.</div>
+      <div style="font-size: 11px; color: #3B6D11; margin-top: 10px; cursor: pointer;">Explore →</div>
+    </div>
+  </div>
+
+  <!-- CORE BELIEF -->
+  <div class="label">5 — Core Belief / Differentiator</div>
+  <div class="section-block mid">
+    <div style="font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 16px;">We don't start with campaigns. We start with intelligence.</div>
+    <div class="belief-block" style="margin-bottom: 8px;">
+      <span class="belief-num">01</span>
+      <div><div class="card-title">Demand & Intent Intelligence</div><div class="card-sub">Search signals, segment-level interest, competitive benchmarks — before a rupee is spent.</div></div>
+    </div>
+    <div class="belief-block" style="margin-bottom: 8px;">
+      <span class="belief-num">02</span>
+      <div><div class="card-title">Narrative & Credibility Engineering</div><div class="card-sub">Positioning aligned to demand, leadership visibility, proof-driven storytelling.</div></div>
+    </div>
+    <div class="belief-block">
+      <span class="belief-num">03</span>
+      <div><div class="card-title">Conversion & Growth Engine</div><div class="card-sub">Performance marketing, funnel design, automation — movement from interest to outcome.</div></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <div class="label">6 — Services (4 pillars)</div>
+  <div class="two-col">
+    <div class="card">
+      <div class="card-icon" style="background: #E6F1FB;"><i class="ti ti-chart-bar" style="color: #185FA5; font-size: 15px;"></i></div>
+      <div class="card-title">AdTech</div>
+      <div class="card-sub">Google, Meta, LinkedIn, Programmatic. Conversion tracking & attribution across every channel.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: #E1F5EE;"><i class="ti ti-settings" style="color: #0F6E56; font-size: 15px;"></i></div>
+      <div class="card-title">MarTech</div>
+      <div class="card-sub">CRM, automation, lead nurturing, funnel design, dashboards. Systems that make marketing intelligent.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: #FAEEDA;"><i class="ti ti-world" style="color: #854F0B; font-size: 15px;"></i></div>
+      <div class="card-title">Digital Experience</div>
+      <div class="card-sub">SEO, landing page optimisation, content strategy, long-form writing.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background: #FBEAF0;"><i class="ti ti-palette" style="color: #993556; font-size: 15px;"></i></div>
+      <div class="card-title">Branding</div>
+      <div class="card-sub">Visual identity, brand storytelling, motion graphics, thought leadership, digital PR.</div>
+    </div>
+  </div>
+
+  <!-- HOW WE WORK -->
+  <div class="label">7 — How We Work (engagement model)</div>
+  <div class="process-row">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-name">Intelligence</div>
+      <div class="step-sub">30-day diagnostics</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-name">Strategy</div>
+      <div class="step-sub">Roadmap & plan</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-name">Execution</div>
+      <div class="step-sub">Phased rollout</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-name">Optimise</div>
+      <div class="step-sub">Monthly reporting</div>
+    </div>
+  </div>
+
+  <!-- STATS TEASER -->
+  <div class="label">8 — Results / Proof Section</div>
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num" style="color: #0F2D5C;">3+</div><div class="stat-label">Verticals served</div></div>
+    <div class="stat-card"><div class="stat-num" style="color: #E8611A;">4</div><div class="stat-label">Service pillars</div></div>
+    <div class="stat-card"><div class="stat-num" style="color: #0F2D5C;">15+</div><div class="stat-label">Years expertise</div></div>
+    <div class="stat-card"><div class="stat-num" style="color: #E8611A;">0</div><div class="stat-label">Blind spends</div></div>
+  </div>
+  <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 12px; padding: 10px 14px; background: var(--color-background-secondary); border-radius: 8px; border-left: 2px solid #E8611A;">
+    ⚠ Replace placeholder stats with real client results (even anonymised). This section is critical for conversion.
+  </div>
+
+  <!-- VERTICAL TABS — who it's for -->
+  <div class="label">9 — Vertical Deep-Dive (tabbed)</div>
+  <div class="vertical-tab">
+    <div class="vtab-nav">
+      <div class="vtab-item active">Education</div>
+      <div class="vtab-item">Film</div>
+      <div class="vtab-item">Politics</div>
+    </div>
+    <div class="vtab-content">
+      <div class="section-title">Built for universities & institutions</div>
+      <div class="section-sub">Admission funnel diagnostics, program-level demand mapping, counselor dashboards, and enrollment conversion — designed for complex, long-cycle buying journeys where brand and performance must work together.</div>
+      <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <span style="font-size: 10px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 2px 8px; color: var(--color-text-secondary);">Demand intelligence</span>
+        <span style="font-size: 10px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 2px 8px; color: var(--color-text-secondary);">Brand positioning</span>
+        <span style="font-size: 10px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 2px 8px; color: var(--color-text-secondary);">Admissions marketing</span>
+        <span style="font-size: 10px; background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 4px; padding: 2px 8px; color: var(--color-text-secondary);">CRM & automation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FINAL CTA -->
+  <div class="label">10 — Final CTA</div>
+  <div class="cta-block">
+    <div class="cta-h">Build a growth system that thinks before it acts</div>
+    <div class="cta-sub">No blind spends. No random campaigns. Start with an intelligence preview.</div>
+    <div class="cta-btns">
+      <span class="btn-primary">Request an Intelligence Preview</span>
+      <span class="btn-ghost">Schedule a Conversation</span>
+    </div>
+  </div>
+
+</div>
