@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 export function WhoWeWork() {
   const bestFor = [
@@ -16,7 +17,7 @@ export function WhoWeWork() {
 
   return (
     <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <RevealSection>
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-3 text-balance">
             Who We Work Best With
@@ -28,7 +29,7 @@ export function WhoWeWork() {
 
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           <RevealSection delay={0.1}>
-            <div className="border border-primary/30 rounded-lg p-8 bg-primary/5">
+            <TiltCard className="border border-primary/30 rounded-lg p-8 bg-primary/5 h-full">
               <h3 className="text-xl font-semibold text-foreground mb-6">
                 Built For
               </h3>
@@ -49,11 +50,11 @@ export function WhoWeWork() {
                   </motion.div>
                 ))}
               </div>
-            </div>
+            </TiltCard>
           </RevealSection>
 
           <RevealSection delay={0.15}>
-            <div className="border border-destructive/30 rounded-lg p-8 bg-destructive/5">
+            <TiltCard className="border border-destructive/30 rounded-lg p-8 bg-destructive/5 h-full">
               <h3 className="text-xl font-semibold text-foreground mb-6">
                 Not For
               </h3>
@@ -74,10 +75,10 @@ export function WhoWeWork() {
                   </motion.div>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mt-6 pt-6 border-t border-border">
+              <p className="text-sm text-muted-foreground mt-6 pt-6">
                 This clarity protects outcomes—for both sides.
               </p>
-            </div>
+            </TiltCard>
           </RevealSection>
         </div>
       </div>

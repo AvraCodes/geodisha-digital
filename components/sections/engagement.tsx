@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 export function Engagement() {
   const steps = [
@@ -25,7 +26,7 @@ export function Engagement() {
 
   return (
     <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <RevealSection>
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-3 text-balance">
             How Engagement Typically Begins
@@ -43,34 +44,35 @@ export function Engagement() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
               viewport={{ once: true, margin: '-50px' }}
-              className="flex gap-6"
             >
-              <div className="flex-shrink-0">
-                <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary">
-                  <span className="text-background font-bold text-lg">{index + 1}</span>
+              <TiltCard className="flex gap-6 w-full p-4 rounded-lg hover:bg-black/10 transition-colors">
+                <div className="flex-shrink-0">
+                  <div className="flex items-center justify-center h-12 w-12 rounded-lg bg-primary">
+                    <span className="text-background font-bold text-lg">{index + 1}</span>
+                  </div>
                 </div>
-              </div>
-              <div className="flex-grow pt-1">
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {step.title}
-                </h3>
-                <p className="text-base text-muted-foreground">
-                  {step.description}
-                </p>
-              </div>
+                <div className="flex-grow pt-1">
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                    {step.title}
+                  </h3>
+                  <p className="text-base text-muted-foreground">
+                    {step.description}
+                  </p>
+                </div>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
 
         <RevealSection delay={0.4}>
-          <div className="bg-background border border-border rounded-lg p-8 text-center">
+          <TiltCard className="backdrop-blur-md bg-black/20 border border-white/10 rounded-lg p-8 text-center">
             <p className="text-lg font-semibold text-foreground">
               No blind spends. No random execution.
             </p>
             <p className="text-muted-foreground mt-2">
               Everything is grounded in data and measured against clear outcomes.
             </p>
-          </div>
+          </TiltCard>
         </RevealSection>
       </div>
     </section>

@@ -6,8 +6,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { Menu, X } from 'lucide-react'
-import { BackgroundGradientAnimation } from '@/components/animations/background-gradient'
-import { GlassButton } from '@/components/ui/glass-button'
+import { HoverButton } from '@/components/ui/hover-button'
 
 interface NavigationProps {
   className?: string
@@ -40,8 +39,8 @@ export function Navigation({ className = '' }: NavigationProps) {
         transition={{ duration: 0.6, ease: [0.25, 0.4, 0.25, 1] }}
         className={cn(
           'fixed top-0 left-0 right-0 z-50 transition-all duration-300 overflow-hidden',
-          isScrolled 
-            ? 'border-b border-border/50' 
+          isScrolled
+            ? 'border-b border-white/10'
             : 'bg-transparent',
           className
         )}
@@ -53,28 +52,21 @@ export function Navigation({ className = '' }: NavigationProps) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5 }}
-              className="absolute inset-0 z-0"
-            >
-              <BackgroundGradientAnimation 
-                interactive={false} 
-                containerClassName="absolute inset-0 opacity-80" 
-              />
-              <div className="absolute inset-0 backdrop-blur-[60px] bg-black/50" />
-            </motion.div>
+              className="absolute inset-0 z-0 backdrop-blur-xl bg-black/30 border-b border-white/10"
+            />
           )}
         </AnimatePresence>
 
-        <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between relative z-10">
+        <nav className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between relative z-10">
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Image
-              src="/logo.png"
+              src="/geodisha-logo.png"
               alt="Geo Disha Digital"
-              width={98}
-              height={32}
+              width={400}
+              height={120}
               loading="eager"
-              className="h-7 w-auto object-contain brightness-110"
-              style={{ mixBlendMode: 'screen' }}
+              className="h-24 w-auto object-contain brightness-110"
               priority
             />
           </Link>
@@ -100,9 +92,11 @@ export function Navigation({ className = '' }: NavigationProps) {
             >
               Contact
             </Link>
-            <GlassButton asChild size="sm" className="hidden sm:flex bg-orange-500/20 text-orange-500 border border-orange-500/50">
-              <Link href="#demo">Get Started</Link>
-            </GlassButton>
+            <Link href="#demo" className="hidden sm:flex">
+              <HoverButton className="bg-orange-500/20 text-orange-500 border border-orange-500/50 !py-2 !px-4 !text-sm">
+                Get Started
+              </HoverButton>
+            </Link>
 
             {/* Mobile menu button */}
             <button
@@ -126,7 +120,7 @@ export function Navigation({ className = '' }: NavigationProps) {
             transition={{ duration: 0.2 }}
             className="fixed inset-x-0 top-16 z-40 md:hidden"
           >
-            <div className="glass border-b border-border/50 px-6 py-8">
+            <div className="glass border-b border-white/10 px-6 py-8">
               <nav className="flex flex-col gap-4">
                 {navItems.map((item) => (
                   <Link
@@ -138,7 +132,7 @@ export function Navigation({ className = '' }: NavigationProps) {
                     {item.label}
                   </Link>
                 ))}
-                <div className="pt-4 border-t border-border/50 mt-4 flex flex-col gap-4">
+                <div className="pt-4 mt-4 flex flex-col gap-4">
                   <Link
                     href="#contact"
                     onClick={() => setIsMobileMenuOpen(false)}

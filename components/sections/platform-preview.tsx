@@ -22,7 +22,7 @@ export function PlatformPreview() {
                 real intelligence
               </span>
             </h2>
-            <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+            <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
               One unified system connecting demand signals, lead behavior, 
               channel performance, and conversion outcomes—in real time.
             </p>

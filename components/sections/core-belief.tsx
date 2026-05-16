@@ -15,7 +15,7 @@ export function CoreBelief() {
 
   return (
     <section id="approach" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <RevealSection>
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-3 text-balance">
             We Don&apos;t Start With Campaigns.
@@ -48,7 +48,7 @@ export function CoreBelief() {
         </RevealSection>
 
         <RevealSection delay={0.2}>
-          <div className="mt-12 pt-12 border-t border-border">
+          <div className="mt-12 pt-12">
             <p className="text-sm text-muted-foreground mb-6 font-medium">
               OUR FRAMEWORK
             </p>
@@ -62,7 +62,7 @@ export function CoreBelief() {
                   viewport={{ once: true }}
                   className="flex items-center gap-4"
                 >
-                  <div className="px-4 py-2 rounded-lg bg-background border border-border">
+                  <div className="px-4 py-2 rounded-lg backdrop-blur-md bg-black/20 border border-white/10">
                     <span className="font-medium text-foreground">{step}</span>
                   </div>
                   {index < flowSteps.length - 1 && (

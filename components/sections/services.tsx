@@ -3,7 +3,7 @@
 import { motion, type Variants } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
 import { SkewCard } from '@/components/ui/skew-card'
-import { BlurredCard } from '@/components/ui/blurred-card'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 export function Services() {
   const services = [
@@ -64,7 +64,7 @@ export function Services() {
   return (
     <section id="services" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden">
       
-      <div className="max-w-5xl mx-auto relative z-10">
+      <div className="max-w-7xl mx-auto relative z-10">
         <RevealSection>
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-3 text-balance">
             What We Actually Do
@@ -75,7 +75,7 @@ export function Services() {
         </RevealSection>
 
         <motion.div
-          className="grid sm:grid-cols-2 gap-8 mb-12"
+          className="grid sm:grid-cols-2 gap-x-16 gap-y-32 mb-16 pt-12"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -114,12 +114,12 @@ export function Services() {
         </motion.div>
 
         <RevealSection delay={0.4}>
-          <BlurredCard className="p-8 text-center border-white/20">
+          <TiltCard className="p-8 text-center border-white/10 backdrop-blur-md bg-black/20">
             <p className="text-lg text-foreground font-medium">
               We don&apos;t replace tools.{' '}
               <span className="text-primary">We make them intelligent.</span>
             </p>
-          </BlurredCard>
+          </TiltCard>
         </RevealSection>
       </div>
     </section>

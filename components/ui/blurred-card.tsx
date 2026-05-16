@@ -141,7 +141,7 @@ export const ShaderCanvas = ({ className }: { className?: string }) => {
   return <canvas ref={canvasRef} className={cn("absolute top-0 left-0 w-full h-full block z-0", className)} />;
 };
 
-import { BackgroundGradientAnimation } from '@/components/animations/background-gradient';
+
 
 export const BlurredCard = ({ children, className }: { children: React.ReactNode, className?: string }) => {
   return (
@@ -150,11 +150,7 @@ export const BlurredCard = ({ children, className }: { children: React.ReactNode
       "border border-white/10 group-hover:border-primary/40",
       className
     )}>
-      <BackgroundGradientAnimation 
-        interactive={false} 
-        containerClassName="absolute inset-0 opacity-40 group-hover:opacity-60 transition-opacity duration-500" 
-      />
-      <div className="relative z-10 w-full h-full backdrop-blur-[40px] bg-black/50">
+      <div className="relative z-10 w-full h-full backdrop-blur-[40px] bg-black/20">
         {children}
       </div>
     </div>

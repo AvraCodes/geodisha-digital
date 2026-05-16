@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Circle } from 'lucide-react'
-import { GlassButton } from '@/components/ui/glass-button'
+import { HoverButton } from '@/components/ui/hover-button'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -30,7 +30,7 @@ export function Hero() {
         style={{ opacity, y }}
         className="relative z-10 container mx-auto px-4 md:px-6"
       >
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-6xl mx-auto text-center">
 
           {/* badge */}
           <motion.div
@@ -71,7 +71,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
           >
-            <p className="text-base sm:text-lg md:text-xl text-white/40 mb-4 leading-relaxed font-light tracking-wide max-w-2xl mx-auto px-4">
+            <p className="text-base sm:text-lg md:text-xl text-white/40 mb-4 leading-relaxed font-light tracking-wide max-w-3xl mx-auto px-4">
               GeoDisha Digital is an analytics-backed growth partner that helps organizations
               design intelligence-led branding and demand systems—so visibility turns into
               credibility, and interest turns into outcomes.
@@ -85,7 +85,7 @@ export function Hero() {
             initial="hidden"
             animate="visible"
           >
-            <p className="text-sm sm:text-base text-white/25 mb-10 md:mb-14 font-light max-w-xl mx-auto">
+            <p className="text-sm sm:text-base text-white/25 mb-10 md:mb-14 font-light max-w-2xl mx-auto">
               We don&apos;t run campaigns in isolation.{' '}
               <span className="text-white/50 font-medium">We build systems that make growth predictable.</span>
             </p>
@@ -99,12 +99,16 @@ export function Hero() {
             animate="visible"
             className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8"
           >
-            <GlassButton asChild size="lg" className="bg-orange-500/20 text-orange-500 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)]">
-              <a href="#solutions">See How It Works</a>
-            </GlassButton>
-            <GlassButton asChild size="lg" className="bg-white/5 text-white/70 border border-white/10 hover:border-white/20">
-              <a href="#approach">Explore Our Approach</a>
-            </GlassButton>
+            <a href="#solutions">
+              <HoverButton className="bg-orange-500/20 text-orange-500 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)]">
+                See How It Works
+              </HoverButton>
+            </a>
+            <a href="#approach">
+              <HoverButton className="bg-white/5 text-white/70 border border-white/10 hover:border-white/20">
+                Explore Our Approach
+              </HoverButton>
+            </a>
           </motion.div>
 
           {/* trust strip */}

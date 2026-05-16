@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 export function Nurturing() {
   const stages = [
@@ -22,7 +23,7 @@ export function Nurturing() {
 
   return (
     <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <RevealSection>
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4 text-balance">
             How We Think About Leads & Nurturing
@@ -33,7 +34,7 @@ export function Nurturing() {
         </RevealSection>
 
         <RevealSection delay={0.1}>
-          <div className="mb-12 p-8 border border-border rounded-lg bg-muted/30">
+          <TiltCard className="mb-12 p-8 border border-white/10 rounded-lg backdrop-blur-md bg-black/20">
             <p className="text-base text-foreground leading-relaxed mb-6">
               GeoDisha treats marketing as a pre-sales intelligence system. We observe:
             </p>
@@ -44,10 +45,10 @@ export function Nurturing() {
                 </li>
               ))}
             </ul>
-            <p className="text-lg font-semibold text-primary border-t border-border pt-6">
+            <p className="text-lg font-semibold text-primary pt-6">
               Sales is activated only when behavior proves intent—not when a form is filled.
             </p>
-          </div>
+          </TiltCard>
         </RevealSection>
 
         <div className="grid lg:grid-cols-2 gap-12">
@@ -86,7 +87,7 @@ export function Nurturing() {
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-muted-foreground mt-6 pt-6 border-t border-border">
+              <p className="text-sm text-muted-foreground mt-6 pt-6">
                 No forced jumps. No assumption-based scoring.
               </p>
             </div>
@@ -108,14 +109,15 @@ export function Nurturing() {
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: i * 0.08 }}
                     viewport={{ once: true }}
-                    className="p-4 border border-border rounded-lg bg-background"
                   >
-                    <h4 className="font-medium text-foreground mb-1">{channel.name}</h4>
-                    <p className="text-sm text-muted-foreground">{channel.role}</p>
+                    <TiltCard className="p-4 border border-white/10 rounded-lg backdrop-blur-md bg-black/20 h-full">
+                      <h4 className="font-medium text-foreground mb-1">{channel.name}</h4>
+                      <p className="text-sm text-muted-foreground">{channel.role}</p>
+                    </TiltCard>
                   </motion.div>
                 ))}
               </div>
-              <p className="text-sm text-muted-foreground mt-8 pt-6 border-t border-border">
+              <p className="text-sm text-muted-foreground mt-8 pt-6">
                 No channel is scaled without evidence.
               </p>
             </div>

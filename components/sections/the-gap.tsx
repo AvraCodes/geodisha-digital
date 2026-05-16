@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 export function TheGap() {
   const problems = [
@@ -33,7 +34,7 @@ export function TheGap() {
 
   return (
     <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <RevealSection>
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-4 text-balance">
             What Most Organizations Experience
@@ -54,20 +55,21 @@ export function TheGap() {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="flex gap-4"
             >
-              <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-1">
-                <div className="w-2 h-2 rounded-full bg-primary" />
-              </div>
-              <p className="text-base text-foreground leading-relaxed">
-                {problem}
-              </p>
+              <TiltCard className="flex gap-4 p-4 border border-white/10 rounded-lg backdrop-blur-md bg-black/20">
+                <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-1">
+                  <div className="w-2 h-2 rounded-full bg-primary" />
+                </div>
+                <p className="text-base text-foreground leading-relaxed">
+                  {problem}
+                </p>
+              </TiltCard>
             </motion.div>
           ))}
         </motion.div>
 
         <RevealSection delay={0.4}>
-          <div className="border-t border-border pt-12">
+          <TiltCard className="border border-white/10 rounded-lg p-8 backdrop-blur-md bg-black/20">
             <h3 className="text-xl font-semibold text-foreground mb-3">
               The Bridge
             </h3>
@@ -76,7 +78,7 @@ export function TheGap() {
               <span className="text-foreground font-medium">designed intelligence</span>
               —the logic that connects data, decisions, and outcomes.
             </p>
-          </div>
+          </TiltCard>
         </RevealSection>
       </div>
     </section>

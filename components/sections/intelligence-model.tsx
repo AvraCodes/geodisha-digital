@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 export function IntelligenceModel() {
   const layers = [
@@ -62,7 +63,7 @@ export function IntelligenceModel() {
 
   return (
     <section id="intelligence-model" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <RevealSection>
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-3 text-balance">
             The GeoDisha Intelligence Model
@@ -86,8 +87,8 @@ export function IntelligenceModel() {
             <motion.div
               key={layer.number}
               variants={itemVariants}
-              className="border border-border rounded-lg p-8 bg-muted/30 hover:bg-muted/50 transition-colors"
             >
+              <TiltCard className="border border-white/10 rounded-lg p-8 backdrop-blur-md bg-black/20 hover:bg-black/30 transition-colors h-full">
               <div className="flex gap-4 mb-6">
                 <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center">
                   <span className="text-background font-bold text-lg">{layer.number}</span>
@@ -119,6 +120,7 @@ export function IntelligenceModel() {
                   </p>
                 </div>
               </div>
+              </TiltCard>
             </motion.div>
           ))}
         </motion.div>

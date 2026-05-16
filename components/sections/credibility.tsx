@@ -2,6 +2,7 @@
 
 import { motion, type Variants } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
+import { TiltCard } from '@/components/ui/tilt-card'
 
 export function Credibility() {
   const reasons = [
@@ -33,7 +34,7 @@ export function Credibility() {
 
   return (
     <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <RevealSection>
           <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-12 text-balance">
             Why Clients Choose GeoDisha
@@ -51,27 +52,28 @@ export function Credibility() {
             <motion.div
               key={index}
               variants={itemVariants}
-              className="flex gap-4 p-6 border border-border rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors"
             >
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
-                <span className="text-background font-semibold text-sm">{index + 1}</span>
-              </div>
-              <p className="text-base text-foreground leading-relaxed">
-                {reason}
-              </p>
+              <TiltCard className="flex gap-4 p-6 border border-white/10 rounded-lg bg-black/20 hover:bg-black/30 backdrop-blur-md transition-colors h-full">
+                <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
+                  <span className="text-background font-semibold text-sm">{index + 1}</span>
+                </div>
+                <p className="text-base text-foreground leading-relaxed">
+                  {reason}
+                </p>
+              </TiltCard>
             </motion.div>
           ))}
         </motion.div>
 
         <RevealSection delay={0.4}>
-          <div className="bg-muted/30 border border-border rounded-lg p-8">
+          <TiltCard className="bg-black/20 backdrop-blur-md border border-white/10 rounded-lg p-8">
             <p className="text-sm text-muted-foreground mb-4 font-medium">
               SOCIAL PROOF
             </p>
             <p className="text-foreground">
               Logos, case studies, or anonymized metrics can live here.
             </p>
-          </div>
+          </TiltCard>
         </RevealSection>
       </div>
     </section>

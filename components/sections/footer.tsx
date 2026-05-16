@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { RevealSection } from '@/components/animations/reveal-section'
 import { ArrowUpRight, Linkedin, Twitter, Github } from 'lucide-react'
-import { GlassButton } from '@/components/ui/glass-button'
+import { HoverButton } from '@/components/ui/hover-button'
 
 const footerLinks = {
   solutions: [
@@ -31,7 +31,7 @@ export function Footer() {
   return (
     <footer id="about" className="relative pt-32 pb-12 overflow-hidden bg-transparent">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-t from-secondary/30 to-background" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none" />
       <div className="absolute inset-0 grid-pattern opacity-10" />
       
       {/* Top glow */}
@@ -40,7 +40,7 @@ export function Footer() {
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         {/* CTA Section */}
         <RevealSection>
-          <div className="glass rounded-2xl p-12 md:p-16 text-center mb-20 relative overflow-hidden">
+          <div className="backdrop-blur-2xl bg-white/5 border border-white/10 rounded-2xl p-12 md:p-16 text-center mb-20 relative overflow-hidden shadow-2xl">
             {/* Background glow */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent" />
             
@@ -53,17 +53,17 @@ export function Footer() {
                 your brand credible, and your conversions measurable.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
-                <GlassButton asChild size="default" className="bg-orange-500/20 text-orange-500 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)]">
-                  <a href="#demo" className="inline-flex items-center gap-2">
+                <a href="#demo" className="inline-flex items-center gap-2">
+                  <HoverButton className="bg-orange-500/20 text-orange-500 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] inline-flex items-center gap-2">
                     Request an Intelligence Preview
                     <ArrowUpRight className="w-4 h-4" />
-                  </a>
-                </GlassButton>
-                <GlassButton asChild size="default" className="bg-white/5 text-white/70 border border-white/10 hover:border-white/20">
-                  <a href="#contact">
+                  </HoverButton>
+                </a>
+                <a href="#contact">
+                  <HoverButton className="bg-white/5 text-white/70 border border-white/10 hover:border-white/20">
                     Schedule a Conversation
-                  </a>
-                </GlassButton>
+                  </HoverButton>
+                </a>
               </div>
             </div>
           </div>
@@ -75,12 +75,11 @@ export function Footer() {
           <div className="col-span-2">
             <Link href="/" className="inline-block mb-6">
               <Image
-                src="/logo.png"
+                src="/geodisha-logo.png"
                 alt="Geo Disha Digital"
-                width={123}
-                height={40}
-                className="h-9 w-auto object-contain brightness-110"
-                style={{ mixBlendMode: 'screen' }}
+                width={240}
+                height={80}
+                className="h-16 w-auto object-contain brightness-110"
               />
             </Link>
             <p className="text-sm text-muted-foreground max-w-xs mb-6">
@@ -157,7 +156,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-muted-foreground">
             &copy; {new Date().getFullYear()} Geo Disha Digital. All rights reserved.
           </p>
