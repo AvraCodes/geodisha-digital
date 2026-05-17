@@ -71,12 +71,12 @@ export function Hero() {
       <div
         className="absolute inset-0 z-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a72ca2f3-9dd1-4fe4-84ba-fe86468a5237_3840w.webp?w=800&q=80)] opacity-25 pointer-events-none"
         style={{
-          backgroundPosition: '85% center',
-          backgroundSize: '145%',
+          backgroundPosition: '60% center',
+          backgroundSize: '160%',
           backgroundRepeat: 'no-repeat',
           maskImage: 'linear-gradient(180deg, transparent, black 15%, black 85%, transparent)',
           WebkitMaskImage: 'linear-gradient(180deg, transparent, black 15%, black 85%, transparent)',
-          filter: 'hue-rotate(320deg) saturate(1.6) contrast(1.1)',
+          filter: 'hue-rotate(320deg) saturate(1.8) contrast(1.1)',
         }}
       />
 
