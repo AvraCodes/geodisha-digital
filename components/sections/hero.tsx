@@ -66,12 +66,13 @@ export function Hero() {
         .delay-500 { animation-delay: 0.5s; }
       `}</style>
 
-      {/* Background Image with Gradient Mask */}
+      {/* Background Image with Gradient Mask & Red Hue Shift */}
       <div 
-        className="absolute inset-0 z-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a72ca2f3-9dd1-4fe4-84ba-fe86468a5237_3840w.webp?w=800&q=80)] bg-cover bg-center opacity-15 pointer-events-none"
+        className="absolute inset-0 z-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a72ca2f3-9dd1-4fe4-84ba-fe86468a5237_3840w.webp?w=800&q=80)] bg-cover bg-center opacity-25 pointer-events-none"
         style={{
           maskImage: 'linear-gradient(180deg, transparent, black 15%, black 85%, transparent)',
           WebkitMaskImage: 'linear-gradient(180deg, transparent, black 15%, black 85%, transparent)',
+          filter: 'hue-rotate(320deg) saturate(1.6) contrast(1.1)',
         }}
       />
 
