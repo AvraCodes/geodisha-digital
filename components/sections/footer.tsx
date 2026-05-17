@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useRef, useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 // -------------------------------------------------------------------------
-// 1. DYNAMIC TEXT HOVER EFFECT (Aceternity UI Primitive in Orangish Gradient)
+// 1. DYNAMIC TEXT HOVER EFFECT (Orangish Gradient Theme)
 // -------------------------------------------------------------------------
 export const TextHoverEffect = ({
   text,
@@ -47,28 +47,12 @@ export const TextHoverEffect = ({
       className={cn("select-none uppercase cursor-pointer", className)}
     >
       <defs>
-        {/* Resting state orange gradient */}
-        <linearGradient
-          id="orangeGradient"
-          gradientUnits="userSpaceOnUse"
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="0%"
-        >
-          <stop offset="0%" stopColor="#f97316" stopOpacity="0.4" />
-          <stop offset="50%" stopColor="#ea580c" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="#ff4500" stopOpacity="0.4" />
-        </linearGradient>
-
-        {/* Hover multi-stop orangish gradient */}
         <linearGradient
           id="textGradient"
           gradientUnits="userSpaceOnUse"
-          x1="0%"
-          y1="0%"
-          x2="100%"
-          y2="0%"
+          cx="50%"
+          cy="50%"
+          r="25%"
         >
           {hovered && (
             <>
@@ -76,7 +60,7 @@ export const TextHoverEffect = ({
               <stop offset="25%" stopColor="#f97316" />
               <stop offset="50%" stopColor="#eab308" />
               <stop offset="75%" stopColor="#ea580c" />
-              <stop offset="100%" stopColor="#ff4500" />
+              <stop offset="100%" stopColor="#ff7f50" />
             </>
           )}
         </linearGradient>
@@ -102,29 +86,25 @@ export const TextHoverEffect = ({
           />
         </mask>
       </defs>
-
-      {/* Hover background state */}
       <text
         x="50%"
         y="50%"
         textAnchor="middle"
         dominantBaseline="middle"
         strokeWidth="0.3"
-        className="fill-transparent stroke-zinc-800 font-[helvetica] text-7xl font-bold dark:stroke-zinc-800"
+        className="fill-transparent stroke-neutral-200 font-[helvetica] text-7xl font-bold dark:stroke-neutral-800"
         style={{ opacity: hovered ? 0.7 : 0 }}
       >
         {text}
       </text>
-
-      {/* resting stroke animated orange gradient */}
       <motion.text
         x="50%"
         y="50%"
         textAnchor="middle"
         dominantBaseline="middle"
-        stroke="url(#orangeGradient)"
         strokeWidth="0.3"
-        className="fill-transparent font-[helvetica] text-7xl font-bold"
+        className="fill-transparent stroke-[#f97316] font-[helvetica] text-7xl font-bold 
+        dark:stroke-[#f9731699]"
         initial={{ strokeDashoffset: 1000, strokeDasharray: 1000 }}
         animate={{
           strokeDashoffset: 0,
@@ -137,8 +117,6 @@ export const TextHoverEffect = ({
       >
         {text}
       </motion.text>
-
-      {/* Masked reveal on hover */}
       <text
         x="50%"
         y="50%"
@@ -156,7 +134,7 @@ export const TextHoverEffect = ({
 };
 
 // -------------------------------------------------------------------------
-// 2. DARK THEMATIC BACKGROUND GRADIENT
+// 2. DARKENED RED-ORANGE BACKDROP GRADIENT (Matching Website Theme)
 // -------------------------------------------------------------------------
 export const FooterBackgroundGradient = () => {
   return (
@@ -171,15 +149,12 @@ export const FooterBackgroundGradient = () => {
 };
 
 // -------------------------------------------------------------------------
-// 3. MINIMALIST FOOTER EXPORT
+// 3. EXPORTED COMPACT FOOTER WRAPPER
 // -------------------------------------------------------------------------
 export function Footer() {
   return (
     <footer className="relative w-full h-[35vh] md:h-[45vh] flex items-center justify-center overflow-hidden bg-background z-20">
-      {/* Background Gradient */}
       <FooterBackgroundGradient />
-
-      {/* Large SVG TextHoverEffect */}
       <div className="relative w-full h-full max-w-6xl z-10 flex items-center justify-center px-4">
         <TextHoverEffect text="GeoDisha" />
       </div>
