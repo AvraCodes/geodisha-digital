@@ -63,8 +63,8 @@ export function Navigation({ className = '' }: NavigationProps) {
             <Image
               src="/geodisha-logo.png"
               alt="Geo Disha Digital"
-              width={460}
-              height={140}
+              width={400}
+              height={120}
               loading="eager"
               className="h-28 w-auto object-contain brightness-110"
               priority
