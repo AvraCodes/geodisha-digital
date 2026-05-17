@@ -2,10 +2,11 @@
 
 import React from 'react'
 import { motion } from 'framer-motion'
-import { 
-  ArrowRight, 
-  Target, 
-  Crown, 
+import {
+  ArrowRight,
+  Play,
+  Target,
+  Crown,
   Star,
   Hexagon,
   Triangle,
@@ -31,8 +32,8 @@ const CLIENTS = [
 // --- SUB-COMPONENTS ---
 const StatItem = ({ value, label }: { value: string; label: string }) => (
   <div className="flex flex-col items-center justify-center transition-transform hover:-translate-y-1 cursor-default">
-    <span className="text-xs font-bold text-white sm:text-sm md:text-base whitespace-nowrap">{value}</span>
-    <span className="text-[8px] uppercase tracking-wider text-zinc-500 font-medium sm:text-[9px] text-balance text-center mt-1">
+    <span className="text-base font-bold text-white sm:text-lg">{value}</span>
+    <span className="text-[9px] uppercase tracking-wider text-zinc-500 font-medium sm:text-[10px] text-balance text-center">
       {label}
     </span>
   </div>
@@ -66,23 +67,25 @@ export function Hero() {
         .delay-500 { animation-delay: 0.5s; }
       `}</style>
 
-      {/* Background Image with Gradient Mask & Red Hue Shift */}
-      {/* Mask uses ellipse at 70% 50% to naturally and completely fade out the left column objects */}
-      <div 
-        className="absolute inset-0 z-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a72ca2f3-9dd1-4fe4-84ba-fe86468a5237_3840w.webp?w=800&q=80)] bg-cover bg-[position:80%_center] opacity-25 pointer-events-none"
+      {/* Background Image with Gradient Mask & Red Hue Shift (Positioned to cut off left lantern) */}
+      <div
+        className="absolute inset-0 z-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a72ca2f3-9dd1-4fe4-84ba-fe86468a5237_3840w.webp?w=800&q=80)] opacity-25 pointer-events-none"
         style={{
-          maskImage: 'radial-gradient(ellipse at 75% 50%, black 20%, transparent 70%)',
-          WebkitMaskImage: 'radial-gradient(ellipse at 75% 50%, black 20%, transparent 70%)',
+          backgroundPosition: '85% center',
+          backgroundSize: '145%',
+          backgroundRepeat: 'no-repeat',
+          maskImage: 'linear-gradient(180deg, transparent, black 15%, black 85%, transparent)',
+          WebkitMaskImage: 'linear-gradient(180deg, transparent, black 15%, black 85%, transparent)',
           filter: 'hue-rotate(320deg) saturate(1.6) contrast(1.1)',
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 w-full pt-20 pb-12 sm:px-8 md:pt-24 md:pb-20 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 items-center">
-          
+
           {/* --- LEFT COLUMN --- */}
           <div className="lg:col-span-7 flex flex-col justify-center space-y-8">
-            
+
             {/* Badge */}
             <div className="animate-fade-in delay-100">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-md transition-colors hover:bg-white/10">
@@ -93,33 +96,32 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Heading with TextEffect Animation */}
-            <div className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl font-medium tracking-tighter leading-[0.95] flex flex-col gap-2">
-              <TextEffect per="word" preset="blur" delay={0.2} className="text-white block">
+            <h1
+              className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-medium tracking-tighter leading-[0.95]"
+              style={{
+                maskImage: 'linear-gradient(180deg, black 0%, black 85%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 85%, transparent 100%)'
+              }}
+            >
+              <TextEffect per="word" preset="blur" delay={0.15} className="block text-white">
                 Predictable Growth
               </TextEffect>
-              <TextEffect 
-                per="word" 
-                preset="blur" 
-                delay={0.5} 
-                className="block"
-                segmentWrapperClassName="bg-gradient-to-br from-white via-white to-orange-400 bg-clip-text text-transparent"
-              >
+              <TextEffect per="word" preset="blur" delay={0.45} className="bg-gradient-to-br from-white via-white to-orange-400 bg-clip-text text-transparent block">
                 Built on Intelligence.
               </TextEffect>
-            </div>
+            </h1>
 
             {/* Description */}
-            <div className="animate-fade-in delay-300 space-y-4 max-w-xl text-base sm:text-lg text-zinc-400 leading-relaxed font-light">
-              <p>
+            <div className="space-y-4 max-w-xl text-base sm:text-lg text-zinc-400 leading-relaxed font-light">
+              <TextEffect per="word" preset="slide" delay={0.65} className="text-zinc-400 block font-light leading-relaxed">
                 Most organizations don’t struggle with marketing — they struggle with predictability.
-              </p>
-              <p>
+              </TextEffect>
+              <TextEffect per="word" preset="slide" delay={0.85} className="text-zinc-400 block font-light leading-relaxed">
                 GeoDisha Digital builds analytics-backed branding, positioning, and demand systems that transform visibility into credibility and attention into measurable business outcomes.
-              </p>
-              <p className="text-sm text-zinc-500">
+              </TextEffect>
+              <TextEffect per="word" preset="slide" delay={1.05} className="text-sm text-zinc-500 block font-light leading-relaxed">
                 We don’t run disconnected campaigns. We engineer intelligent growth systems designed to scale consistently.
-              </p>
+              </TextEffect>
             </div>
 
             {/* CTA Buttons */}
@@ -130,7 +132,7 @@ export function Hero() {
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </HoverButton>
               </a>
-              
+
               <a href="#approach">
                 <HoverButton className="bg-white/5 text-white/70 border border-white/10 hover:border-white/20 group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                   Explore Our Approach
@@ -141,7 +143,7 @@ export function Hero() {
 
           {/* --- RIGHT COLUMN --- */}
           <div className="lg:col-span-5 space-y-6 lg:mt-6">
-            
+
             {/* Stats Card */}
             <TiltCard className="animate-fade-in delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 p-8 backdrop-blur-xl shadow-2xl">
               {/* Card Glow Effect */}
@@ -175,7 +177,7 @@ export function Hero() {
                 <div className="grid grid-cols-5 gap-2 items-center text-center">
                   <StatItem value="Analytics" label="Driven Execution" />
                   <div className="w-px h-8 bg-white/10 mx-auto" />
-                  <StatItem value="Intelligence-Led" label="Brand Strategy" />
+                  <StatItem value="Intelligence led" label="Brand Strategy" />
                   <div className="w-px h-8 bg-white/10 mx-auto" />
                   <StatItem value="100%" label="Predictable" />
                 </div>
@@ -200,8 +202,8 @@ export function Hero() {
             {/* Marquee Card */}
             <TiltCard className="animate-fade-in delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 py-8 backdrop-blur-xl">
               <h3 className="mb-6 px-8 text-sm font-medium text-zinc-400">Trusted by Industry Leaders</h3>
-              
-              <div 
+
+              <div
                 className="relative flex overflow-hidden"
                 style={{
                   maskImage: 'linear-gradient(to right, transparent, black 20%, black 80%, transparent)',
@@ -211,7 +213,7 @@ export function Hero() {
                 <div className="animate-marquee flex gap-12 whitespace-nowrap px-4">
                   {/* Triple list for seamless loop */}
                   {[...CLIENTS, ...CLIENTS, ...CLIENTS].map((client, i) => (
-                    <div 
+                    <div
                       key={i}
                       className="flex items-center gap-2 opacity-50 transition-all hover:opacity-100 hover:scale-105 cursor-default grayscale hover:grayscale-0"
                     >

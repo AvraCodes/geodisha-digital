@@ -28,9 +28,9 @@ type TextEffectProps = {
 };
 
 const defaultStaggerTimes: Record<'char' | 'word' | 'line', number> = {
-  char: 0.04,
-  word: 0.2,
-  line: 0.3,
+  char: 0.03,
+  word: 0.05,
+  line: 0.1,
 };
 
 const defaultContainerVariants: Variants = {
@@ -38,11 +38,11 @@ const defaultContainerVariants: Variants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2,
+      staggerChildren: 0.05,
     },
   },
   exit: {
-    transition: { staggerChildren: 0.08, staggerDirection: -1 },
+    transition: { staggerChildren: 0.05, staggerDirection: -1 },
   },
 };
 
@@ -61,17 +61,9 @@ const presetVariants: Record<
   blur: {
     container: defaultContainerVariants,
     item: {
-      hidden: { opacity: 0, filter: 'blur(12px)', y: 10 },
-      visible: { 
-        opacity: 1, 
-        filter: 'blur(0px)', 
-        y: 0,
-        transition: {
-          duration: 1.2,
-          ease: [0.25, 0.4, 0.25, 1],
-        }
-      },
-      exit: { opacity: 0, filter: 'blur(12px)', y: 10 },
+      hidden: { opacity: 0, filter: 'blur(12px)' },
+      visible: { opacity: 1, filter: 'blur(0px)' },
+      exit: { opacity: 0, filter: 'blur(12px)' },
     },
   },
   shake: {
@@ -205,7 +197,7 @@ export function TextEffect({
   };
 
   return (
-    <AnimatePresence>
+    <AnimatePresence mode='popLayout'>
       {trigger && (
         <MotionTag
           initial='hidden'
