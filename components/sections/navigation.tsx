@@ -57,7 +57,7 @@ export function Navigation({ className = '' }: NavigationProps) {
           )}
         </AnimatePresence>
 
-        <nav className="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between relative z-10">
+        <nav className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between relative z-10">
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Image
@@ -66,7 +66,7 @@ export function Navigation({ className = '' }: NavigationProps) {
               width={400}
               height={120}
               loading="eager"
-              className="h-28 w-auto object-contain brightness-110"
+              className="h-36 w-auto object-contain brightness-110"
               priority
             />
           </Link>
