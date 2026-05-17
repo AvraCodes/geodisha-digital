@@ -4,7 +4,6 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { 
   ArrowRight, 
-  Play, 
   Target, 
   Crown, 
   Star,
@@ -17,6 +16,7 @@ import {
 } from 'lucide-react'
 import { HoverButton } from '@/components/ui/hover-button'
 import { TiltCard } from '@/components/ui/tilt-card'
+import { TextEffect } from '@/components/ui/text-effect'
 
 // --- MOCK BRANDS ---
 const CLIENTS = [
@@ -31,8 +31,8 @@ const CLIENTS = [
 // --- SUB-COMPONENTS ---
 const StatItem = ({ value, label }: { value: string; label: string }) => (
   <div className="flex flex-col items-center justify-center transition-transform hover:-translate-y-1 cursor-default">
-    <span className="text-base font-bold text-white sm:text-lg">{value}</span>
-    <span className="text-[9px] uppercase tracking-wider text-zinc-500 font-medium sm:text-[10px] text-balance text-center">
+    <span className="text-xs font-bold text-white sm:text-sm md:text-base whitespace-nowrap">{value}</span>
+    <span className="text-[8px] uppercase tracking-wider text-zinc-500 font-medium sm:text-[9px] text-balance text-center mt-1">
       {label}
     </span>
   </div>
@@ -67,11 +67,12 @@ export function Hero() {
       `}</style>
 
       {/* Background Image with Gradient Mask & Red Hue Shift */}
+      {/* Mask uses ellipse at 70% 50% to naturally and completely fade out the left column objects */}
       <div 
-        className="absolute inset-0 z-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a72ca2f3-9dd1-4fe4-84ba-fe86468a5237_3840w.webp?w=800&q=80)] bg-cover bg-center opacity-25 pointer-events-none"
+        className="absolute inset-0 z-0 bg-[url(https://hoirqrkdgbmvpwutwuwj.supabase.co/storage/v1/object/public/assets/assets/a72ca2f3-9dd1-4fe4-84ba-fe86468a5237_3840w.webp?w=800&q=80)] bg-cover bg-[position:80%_center] opacity-25 pointer-events-none"
         style={{
-          maskImage: 'linear-gradient(180deg, transparent, black 15%, black 85%, transparent)',
-          WebkitMaskImage: 'linear-gradient(180deg, transparent, black 15%, black 85%, transparent)',
+          maskImage: 'radial-gradient(ellipse at 75% 50%, black 20%, transparent 70%)',
+          WebkitMaskImage: 'radial-gradient(ellipse at 75% 50%, black 20%, transparent 70%)',
           filter: 'hue-rotate(320deg) saturate(1.6) contrast(1.1)',
         }}
       />
@@ -92,19 +93,21 @@ export function Hero() {
               </div>
             </div>
 
-            {/* Heading */}
-            <h1 
-              className="animate-fade-in delay-200 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-medium tracking-tighter leading-[0.95]"
+            {/* Heading with TextEffect Animation */}
+            <div 
+              className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-medium tracking-tighter leading-[0.95] flex flex-col gap-2"
               style={{
                 maskImage: 'linear-gradient(180deg, black 0%, black 85%, transparent 100%)',
                 WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 85%, transparent 100%)'
               }}
             >
-              Predictable Growth<br />
-              <span className="bg-gradient-to-br from-white via-white to-orange-400 bg-clip-text text-transparent">
+              <TextEffect per="word" preset="blur" delay={0.2} className="text-white block">
+                Predictable Growth
+              </TextEffect>
+              <TextEffect per="word" preset="blur" delay={0.5} className="bg-gradient-to-br from-white via-white to-orange-400 bg-clip-text text-transparent block">
                 Built on Intelligence.
-              </span>
-            </h1>
+              </TextEffect>
+            </div>
 
             {/* Description */}
             <div className="animate-fade-in delay-300 space-y-4 max-w-xl text-base sm:text-lg text-zinc-400 leading-relaxed font-light">
@@ -172,7 +175,7 @@ export function Hero() {
                 <div className="grid grid-cols-5 gap-2 items-center text-center">
                   <StatItem value="Analytics" label="Driven Execution" />
                   <div className="w-px h-8 bg-white/10 mx-auto" />
-                  <StatItem value="Intel-Led" label="Brand Strategy" />
+                  <StatItem value="Intelligence-Led" label="Brand Strategy" />
                   <div className="w-px h-8 bg-white/10 mx-auto" />
                   <StatItem value="100%" label="Predictable" />
                 </div>
