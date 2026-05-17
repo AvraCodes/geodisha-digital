@@ -103,8 +103,17 @@ export function Hero() {
                 WebkitMaskImage: 'linear-gradient(180deg, black 0%, black 85%, transparent 100%)'
               }}
             >
-              <TextEffect per="word" preset="blur" delay={0.15} className="bg-gradient-to-br from-white via-white to-orange-400 bg-clip-text text-transparent block">
-                {`Predictable Growth\nBuilt on intelligence.`}
+              <TextEffect per="word" preset="blur" delay={0.15} className="block text-white">
+                Predictable Growth
+              </TextEffect>
+              <TextEffect 
+                per="word" 
+                preset="blur" 
+                delay={0.45} 
+                className="block"
+                segmentWrapperClassName="bg-gradient-to-br from-white via-white to-orange-400 bg-clip-text text-transparent"
+              >
+                Built on intelligence.
               </TextEffect>
             </h1>
 
