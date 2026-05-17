@@ -23,24 +23,24 @@ const STYLES = `
   -webkit-font-smoothing: antialiased;
   background-color: #050100;
   
-  /* Dynamic Variables adjusted to fit GeoDisha's orange/red/gold theme */
-  --pill-bg-1: rgba(255, 255, 255, 0.03);
-  --pill-bg-2: rgba(255, 255, 255, 0.01);
+  /* Dynamic Variables adjusted to fit GeoDisha's orange/red/gold theme with increased brightness */
+  --pill-bg-1: rgba(255, 255, 255, 0.05);
+  --pill-bg-2: rgba(255, 255, 255, 0.02);
   --pill-shadow: rgba(0, 0, 0, 0.6);
-  --pill-highlight: rgba(249, 115, 22, 0.15);
+  --pill-highlight: rgba(249, 115, 22, 0.25);
   --pill-inset-shadow: rgba(0, 0, 0, 0.8);
-  --pill-border: rgba(249, 115, 22, 0.12);
+  --pill-border: rgba(249, 115, 22, 0.25);
   
-  --pill-bg-1-hover: rgba(249, 115, 22, 0.08);
-  --pill-bg-2-hover: rgba(239, 68, 68, 0.02);
-  --pill-border-hover: rgba(249, 115, 22, 0.35);
-  --pill-shadow-hover: rgba(249, 115, 22, 0.15);
-  --pill-highlight-hover: rgba(255, 255, 255, 0.2);
+  --pill-bg-1-hover: rgba(249, 115, 22, 0.15);
+  --pill-bg-2-hover: rgba(239, 68, 68, 0.05);
+  --pill-border-hover: rgba(249, 115, 22, 0.6);
+  --pill-shadow-hover: rgba(249, 115, 22, 0.35);
+  --pill-highlight-hover: rgba(255, 255, 255, 0.3);
 }
 
 @keyframes footer-breathe {
-  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.9; }
 }
 
 @keyframes footer-scroll-marquee {
@@ -66,22 +66,22 @@ const STYLES = `
   animation: footer-heartbeat 2s cubic-bezier(0.25, 1, 0.5, 1) infinite;
 }
 
-/* Theme-adaptive Grid Background */
+/* Theme-adaptive Grid Background - Increased brightness and definition */
 .footer-bg-grid {
   background-size: 60px 60px;
   background-image: 
-    linear-gradient(to right, rgba(249, 115, 22, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(249, 115, 22, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(249, 115, 22, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(249, 115, 22, 0.08) 1px, transparent 1px);
   mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
 }
 
-/* Theme-adaptive Aurora Glow (Warm Deep Orange & Red) */
+/* Theme-adaptive Aurora Glow (Warm Deep Orange & Red - Significantly brighter) */
 .footer-aurora {
   background: radial-gradient(
     circle at 50% 50%, 
-    rgba(249, 115, 22, 0.15) 0%, 
-    rgba(239, 68, 68, 0.08) 40%, 
+    rgba(249, 115, 22, 0.38) 0%, 
+    rgba(239, 68, 68, 0.22) 40%, 
     transparent 75%
   );
 }
@@ -108,26 +108,26 @@ const STYLES = `
   color: var(--foreground);
 }
 
-/* Giant Background Text Masking */
+/* Giant Background Text Masking - Brighter definition on the GeoDisha text */
 .footer-giant-bg-text {
   font-size: 20vw;
   line-height: 0.75;
   font-weight: 900;
   letter-spacing: -0.05em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(249, 115, 22, 0.05);
-  background: linear-gradient(180deg, rgba(249, 115, 22, 0.12) 0%, transparent 60%);
+  -webkit-text-stroke: 1px rgba(249, 115, 22, 0.16);
+  background: linear-gradient(180deg, rgba(249, 115, 22, 0.25) 0%, transparent 60%);
   -webkit-background-clip: text;
   background-clip: text;
 }
 
-/* Metallic Text Glow */
+/* Metallic Text Glow - Boosted drop-shadow */
 .footer-text-glow {
-  background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.4) 100%);
+  background: linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.5) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0px 0px 20px rgba(249, 115, 22, 0.15));
+  filter: drop-shadow(0px 0px 30px rgba(249, 115, 22, 0.45));
 }
 `;
 
