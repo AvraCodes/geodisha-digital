@@ -57,16 +57,16 @@ export function Navigation({ className = '' }: NavigationProps) {
           )}
         </AnimatePresence>
 
-        <nav className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between relative z-10">
+        <nav className="max-w-7xl mx-auto px-6 h-28 flex items-center justify-between relative z-10">
           {/* Logo */}
           <Link href="/" className="flex items-center">
             <Image
               src="/geodisha-logo.png"
               alt="Geo Disha Digital"
-              width={400}
-              height={120}
+              width={460}
+              height={140}
               loading="eager"
-              className="h-24 w-auto object-contain brightness-110"
+              className="h-28 w-auto object-contain brightness-110"
               priority
             />
           </Link>
