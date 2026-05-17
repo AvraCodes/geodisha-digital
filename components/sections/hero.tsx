@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { Circle } from 'lucide-react'
 import { HoverButton } from '@/components/ui/hover-button'
+import { TextHoverEffect } from '@/components/ui/text-hover-effect'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -53,15 +54,18 @@ export function Hero() {
             initial="hidden"
             animate="visible"
           >
-            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 md:mb-8 tracking-tight leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold mb-2 tracking-tight leading-[1.1]">
               <span className="bg-clip-text text-transparent bg-gradient-to-b from-white to-white/80">
                 Most organizations don&apos;t struggle with marketing.
               </span>
               <br />
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-300 via-amber-200 to-orange-300">
-                They struggle with predictability.
+                They struggle with
               </span>
             </h1>
+            <div className="h-[6rem] sm:h-[10rem] md:h-[14rem] lg:h-[18rem] w-full -mt-2 sm:-mt-4 md:-mt-6 select-none">
+              <TextHoverEffect text="PREDICTABILITY" />
+            </div>
           </motion.div>
 
           {/* subhead */}
