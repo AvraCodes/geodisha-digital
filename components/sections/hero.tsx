@@ -94,7 +94,7 @@ export function Hero() {
             </div>
 
             {/* Heading with TextEffect Animation */}
-            <div className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-medium tracking-tighter leading-[0.95] flex flex-col gap-2">
+            <div className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl font-medium tracking-tighter leading-[0.95] flex flex-col gap-2">
               <TextEffect per="word" preset="blur" delay={0.2} className="text-white block">
                 Predictable Growth
               </TextEffect>
