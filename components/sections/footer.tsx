@@ -98,10 +98,10 @@ export function Footer() {
               <Image
                 src={data.company.logo}
                 alt="GeoDisha logo"
-                width={180}
-                height={55}
+                width={360}
+                height={110}
                 loading="lazy"
-                className="h-11 w-auto object-contain brightness-115"
+                className="h-22 w-auto object-contain brightness-115"
               />
             </Link>
 
