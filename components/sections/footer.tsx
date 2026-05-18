@@ -1,5 +1,4 @@
 import {
-  Dribbble,
   Facebook,
   Github,
   Instagram,
@@ -7,72 +6,74 @@ import {
   MapPin,
   Phone,
   Twitter,
+  Linkedin,
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 const data = {
-  facebookLink: 'https://facebook.com/mvpblocks',
-  instaLink: 'https://instagram.com/mvpblocks',
-  twitterLink: 'https://twitter.com/mvpblocks',
-  githubLink: 'https://github.com/mvpblocks',
-  dribbbleLink: 'https://dribbble.com/mvpblocks',
+  linkedinLink: 'https://linkedin.com/company/geodisha',
+  twitterLink: 'https://twitter.com/geodisha',
+  instaLink: 'https://instagram.com/geodisha',
+  githubLink: 'https://github.com/geodisha',
   services: {
-    webdev: '/web-development',
-    webdesign: '/web-design',
-    marketing: '/marketing',
-    googleads: '/google-ads',
+    education: '/solutions/education',
+    entertainment: '/solutions/entertainment',
+    healthcare: '/solutions/healthcare',
+    retail: '/solutions/retail',
+    fnb: '/solutions/food-and-beverage',
   },
   about: {
-    history: '/company-history',
-    team: '/meet-the-team',
-    handbook: '/employee-handbook',
-    careers: '/careers',
+    approach: '/approach',
+    intelligence: '/intelligence',
+    aboutUs: '/about',
+    careers: '/about#contact',
   },
   help: {
-    faqs: '/faqs',
-    support: '/support',
-    livechat: '/live-chat',
+    faqs: '/about#contact',
+    support: '/about#contact',
+    livechat: '/about#contact',
   },
   contact: {
-    email: 'hello@mvpblocks.com',
-    phone: '+91 8637373116',
-    address: 'Kolkata, West Bengal, India',
+    email: 'hello@geodisha.com',
+    phone: '+1 (555) 019-2834',
+    address: 'Silicon Valley, CA',
   },
   company: {
-    name: 'Mvpblocks',
+    name: 'GeoDisha Digital',
     description:
-      'Building beautiful and functional web experiences with modern technologies. We help startups and businesses create their digital presence.',
-    logo: '/logo.webp',
+      'Programmatic B2B geofencing and demand generation engines. We consolidate behavioral telemetry into predictable closed-loop sales pathways.',
+    logo: '/geodisha-logo.png',
   },
 };
 
 const socialLinks = [
-  { icon: Facebook, label: 'Facebook', href: data.facebookLink },
-  { icon: Instagram, label: 'Instagram', href: data.instaLink },
+  { icon: Linkedin, label: 'LinkedIn', href: data.linkedinLink },
   { icon: Twitter, label: 'Twitter', href: data.twitterLink },
+  { icon: Instagram, label: 'Instagram', href: data.instaLink },
   { icon: Github, label: 'GitHub', href: data.githubLink },
-  { icon: Dribbble, label: 'Dribbble', href: data.dribbbleLink },
 ];
 
 const aboutLinks = [
-  { text: 'Company History', href: data.about.history },
-  { text: 'Meet the Team', href: data.about.team },
-  { text: 'Employee Handbook', href: data.about.handbook },
-  { text: 'Careers', href: data.about.careers },
+  { text: 'Our Approach', href: data.about.approach },
+  { text: 'Intelligence Model', href: data.about.intelligence },
+  { text: 'About GeoDisha', href: data.about.aboutUs },
+  { text: 'Careers & Team', href: data.about.careers },
 ];
 
 const serviceLinks = [
-  { text: 'Web Development', href: data.services.webdev },
-  { text: 'Web Design', href: data.services.webdesign },
-  { text: 'Marketing', href: data.services.marketing },
-  { text: 'Google Ads', href: data.services.googleads },
+  { text: 'Higher Education', href: data.services.education },
+  { text: 'Film & Entertainment', href: data.services.entertainment },
+  { text: 'Healthcare & RCM', href: data.services.healthcare },
+  { text: 'Retail Brands', href: data.services.retail },
+  { text: 'Food & Beverage', href: data.services.fnb },
 ];
 
 const helpfulLinks = [
-  { text: 'FAQs', href: data.help.faqs },
-  { text: 'Support', href: data.help.support },
-  { text: 'Live Chat', href: data.help.livechat, hasIndicator: true },
+  { text: 'Platform FAQs', href: data.help.faqs },
+  { text: 'Customer Support', href: data.help.support },
+  { text: 'Live Agent Chat', href: data.help.livechat, hasIndicator: true },
 ];
 
 const contactInfo = [
@@ -94,14 +95,14 @@ export function Footer() {
           {/* Brand Info */}
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
             <Link href="/" className="flex items-center gap-3">
-              <img
-                src={data.company.logo || '/placeholder.svg'}
-                alt="logo"
-                className="h-10 w-auto object-contain brightness-115 rounded-full"
+              <Image
+                src={data.company.logo}
+                alt="GeoDisha logo"
+                width={180}
+                height={55}
+                loading="lazy"
+                className="h-11 w-auto object-contain brightness-115"
               />
-              <span className="text-2xl font-bold tracking-tight text-white">
-                {data.company.name}
-              </span>
             </Link>
 
             <p className="text-zinc-400 mt-6 max-w-md text-sm leading-relaxed font-light sm:max-w-xs">
@@ -133,7 +134,7 @@ export function Footer() {
                 {aboutLinks.map(({ text, href }) => (
                   <li key={text}>
                     <Link
-                      className="text-zinc-400 hover:text-white transition-colors duration-300 font-light"
+                      className="text-zinc-400 hover:text-white hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.4)] transition-all duration-300 ease-out font-light block w-fit mx-auto sm:mx-0"
                       href={href}
                     >
                       {text}
@@ -143,14 +144,14 @@ export function Footer() {
               </ul>
             </div>
 
-            {/* Column 2: Services */}
+            {/* Column 2: Solutions */}
             <div className="text-center sm:text-left">
-              <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Our Services</p>
+              <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Solutions</p>
               <ul className="mt-6 space-y-3.5 text-sm">
                 {serviceLinks.map(({ text, href }) => (
                   <li key={text}>
                     <Link
-                      className="text-zinc-400 hover:text-white transition-colors duration-300 font-light"
+                      className="text-zinc-400 hover:text-white hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.4)] transition-all duration-300 ease-out font-light block w-fit mx-auto sm:mx-0"
                       href={href}
                     >
                       {text}
@@ -169,16 +170,17 @@ export function Footer() {
                     <Link
                       href={href}
                       className={cn(
+                        "transition-all duration-300 ease-out font-light block w-fit mx-auto sm:mx-0",
                         hasIndicator
-                          ? 'group flex justify-center gap-1.5 sm:justify-start items-center'
-                          : 'text-zinc-400 hover:text-white transition-colors duration-300 font-light'
+                          ? 'group flex justify-center gap-1.5 sm:justify-start items-center hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.4)]'
+                          : 'text-zinc-400 hover:text-white hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.4)]'
                       )}
                     >
-                      <span className="text-zinc-400 group-hover:text-white transition-colors duration-300 font-light">
+                      <span className="text-zinc-400 group-hover:text-white transition-colors duration-300">
                         {text}
                       </span>
                       {hasIndicator && (
-                        <span className="relative flex size-2">
+                        <span className="relative flex size-2 shrink-0">
                           <span className="bg-orange-500 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75" />
                           <span className="bg-orange-500 relative inline-flex size-2 rounded-full" />
                         </span>
@@ -222,7 +224,7 @@ export function Footer() {
             </p>
 
             <p className="text-zinc-500 mt-4 text-xs font-light sm:order-first sm:mt-0">
-              &copy; 2026 {data.company.name}
+              &copy; {new Date().getFullYear()} {data.company.name}
             </p>
           </div>
         </div>
