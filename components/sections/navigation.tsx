@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { ChevronDown } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const AnimatedNavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
   const defaultTextColor = 'text-zinc-400 group-hover:text-white transition-colors duration-300';
@@ -13,10 +13,14 @@ const AnimatedNavLink = ({ href, children }: { href: string; children: React.Rea
   const textSizeClass = 'text-sm';
 
   return (
-    <Link href={href} className={cn("group relative inline-block overflow-hidden h-5 flex items-center whitespace-nowrap", textSizeClass)}>
-      <div className="flex flex-col transition-transform duration-500 ease-out transform group-hover:-translate-y-1/2">
-        <span className={defaultTextColor}>{children}</span>
-        <span className={hoverTextColor}>{children}</span>
+    <Link href={href} className={cn("group relative inline-block overflow-hidden h-8 whitespace-nowrap", textSizeClass)}>
+      <div className="flex flex-col transition-transform duration-500 ease-out transform group-hover:-translate-y-full">
+        <span className={cn("h-8 flex items-center justify-center leading-none", defaultTextColor)}>
+          {children}
+        </span>
+        <span className={cn("h-8 flex items-center justify-center leading-none", hoverTextColor)}>
+          {children}
+        </span>
       </div>
     </Link>
   );
@@ -61,14 +65,14 @@ export function Navigation() {
   }, [isOpen]);
 
   const logoElement = (
-    <Link href="/" className="flex items-center gap-3 shrink-0">
+    <Link href="/" className="flex items-center gap-3 shrink-0 py-1">
       <Image
         src="/geodisha-logo.png"
         alt="GeoDisha logo"
-        width={320}
-        height={90}
+        width={400}
+        height={120}
         loading="eager"
-        className="h-10 w-auto object-contain brightness-110"
+        className="h-14 md:h-16 w-auto object-contain brightness-115 transition-all duration-300"
         priority
       />
     </Link>
@@ -83,15 +87,15 @@ export function Navigation() {
   ];
 
   const loginButtonElement = (
-    <Link href="/about#contact" className="w-full sm:w-auto shrink-0">
-      <button className="px-5 py-2 sm:px-5 text-xs font-mono font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-zinc-300 rounded-full hover:border-orange-500/50 hover:text-white hover:bg-orange-500/10 transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
+    <Link href="/about#contact" className="w-full sm:w-auto shrink-0 flex items-center">
+      <button className="px-5 py-2 text-xs font-mono font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-zinc-300 rounded-full hover:border-orange-500/50 hover:text-white hover:bg-orange-500/10 transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
         LogIn
       </button>
     </Link>
   );
 
   const signupButtonElement = (
-    <div className="relative group w-full sm:w-auto shrink-0">
+    <div className="relative group w-full sm:w-auto shrink-0 flex items-center">
        <div className="absolute inset-0 -m-1.5 rounded-full
                      hidden sm:block
                      bg-orange-500
@@ -99,7 +103,7 @@ export function Navigation() {
                      transition-all duration-300 ease-out
                      group-hover:opacity-40 group-hover:blur-lg group-hover:-m-2.5"></div>
        <Link href="/about#contact" className="w-full sm:w-auto">
-         <button className="relative z-10 px-6 py-2 sm:px-6 text-xs font-mono font-bold tracking-wider uppercase text-black bg-gradient-to-br from-orange-400 to-amber-500 rounded-full hover:from-orange-500 hover:to-amber-600 shadow-[0_0_15px_rgba(249,115,22,0.3)] transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
+         <button className="relative z-10 px-6 py-2.5 text-xs font-mono font-bold tracking-wider uppercase text-black bg-gradient-to-br from-orange-400 to-amber-500 rounded-full hover:from-orange-500 hover:to-amber-600 shadow-[0_0_15px_rgba(249,115,22,0.3)] transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
            Signup
          </button>
        </Link>
@@ -110,14 +114,14 @@ export function Navigation() {
     <header className={cn(
       "fixed top-6 left-1/2 transform -translate-x-1/2 z-50",
       "flex flex-col items-center",
-      "px-6 py-3 backdrop-blur-xl",
+      "px-8 py-3.5 backdrop-blur-xl",
       headerShapeClass,
       "border border-white/10 bg-black/60 shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
-      "w-[calc(100%-2rem)] md:w-fit md:min-w-[900px] lg:min-w-[1024px] xl:min-w-[1140px]",
+      "w-[calc(100%-2rem)] md:w-fit md:min-w-[960px] lg:min-w-[1080px] xl:min-w-[1200px]",
       "transition-all duration-300 ease-in-out"
     )}>
 
-      <div className="flex items-center justify-between w-full gap-x-6 sm:gap-x-10">
+      <div className="flex items-center justify-between w-full gap-x-8 sm:gap-x-12">
         <div className="flex items-center">
            {logoElement}
         </div>
@@ -126,9 +130,9 @@ export function Navigation() {
           {/* Render Home link */}
           <AnimatedNavLink href="/">Home</AnimatedNavLink>
 
-          {/* Solutions Dropdown Menu */}
+          {/* Solutions Dropdown Menu aligned perfectly with h-8 height */}
           <div 
-            className="relative py-2 group cursor-pointer"
+            className="relative h-8 flex items-center group cursor-pointer"
             onMouseEnter={() => setIsDropdownOpen(true)}
             onMouseLeave={() => setIsDropdownOpen(false)}
           >
@@ -168,7 +172,7 @@ export function Navigation() {
           ))}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-3 shrink-0">
+        <div className="hidden sm:flex items-center gap-3.5 shrink-0">
           {loginButtonElement}
           {signupButtonElement}
         </div>
