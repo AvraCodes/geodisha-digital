@@ -1,3 +1,6 @@
+'use client'
+
+import { useState } from 'react'
 import { SmoothScroll } from '@/components/animations/smooth-scroll'
 import { Navigation } from '@/components/sections/navigation'
 import { BackgroundGradientAnimation } from '@/components/animations/background-gradient'
@@ -14,7 +17,11 @@ import { Engagement } from '@/components/sections/engagement'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { Footer } from '@/components/sections/footer'
 
+export type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
+
 export default function Home() {
+  const [selectedVertical, setSelectedVertical] = useState<VerticalType>('general')
+
   return (
     <SmoothScroll>
       <main className="relative min-h-screen bg-background overflow-x-hidden">
@@ -25,27 +32,29 @@ export default function Home() {
         
         <Navigation />
         
-        <Hero />
+        <Hero 
+          selectedVertical={selectedVertical} 
+        />
         
-        <PlatformPreview />
+        <PlatformPreview vertical={selectedVertical} />
         
-        <TheGap />
+        <TheGap vertical={selectedVertical} />
         
-        <CoreBelief />
+        <CoreBelief vertical={selectedVertical} />
         
-        <IntelligenceModel />
+        <IntelligenceModel vertical={selectedVertical} />
         
-        <Services />
+        <Services vertical={selectedVertical} />
         
-        <Nurturing />
+        <Nurturing vertical={selectedVertical} />
         
-        <WhoWeWork />
+        <WhoWeWork vertical={selectedVertical} />
         
-        <Credibility />
+        <Credibility vertical={selectedVertical} />
         
-        <Engagement />
+        <Engagement vertical={selectedVertical} />
         
-        <FinalCTA />
+        <FinalCTA vertical={selectedVertical} />
         
         <Footer />
       </main>
