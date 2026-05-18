@@ -143,7 +143,7 @@ export function Navigation() {
         "flex flex-col items-center",
         "px-8 py-0 backdrop-blur-xl", // No top/bottom padding to let logo touch the edges!
         headerShapeClass,
-        "border border-white/10 bg-black/60 shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
+        "border border-white/10 bg-black/35 shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
         "w-[calc(100%-2rem)] md:w-full md:max-w-5xl lg:max-w-6xl",
         "transition-[border-radius] duration-300 ease-in-out"
       )}
