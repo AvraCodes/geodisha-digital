@@ -3,7 +3,7 @@
 import React, { ReactNode } from 'react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { Calendar, LucideIcon, MapIcon, Eye, Target, Zap, PhoneCall, Award, Users, Shield, TrendingUp, Sparkles } from 'lucide-react'
+import { Calendar, LucideIcon, MapIcon, Eye, Target, Zap, PhoneCall, Shield, Users, Sparkles, Award } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { VerticalType } from '@/lib/types'
 import { interactiveFeaturesContent } from '@/lib/verticals/content'
@@ -29,7 +29,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
   const activeTags = mapTags[vertical]
 
   return (
-    <section className="relative py-24 bg-transparent border-t border-white/5 overflow-hidden z-10">
+    <section className="relative py-24 bg-transparent border-t border-white/5 overflow-hidden z-10 font-sans">
       
       {/* Dynamic visual aura background */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[120px] pointer-events-none" />
@@ -197,30 +197,38 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
               </motion.p>
             </AnimatePresence>
 
-            {/* Overlapping glowing indicator rings */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 justify-items-center py-6 border-t border-white/5">
-              <CircularUI
+            {/* Overlapping glowing indicator rings replaced by Telemetry Micro-Widgets */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 justify-items-center py-6 border-t border-white/5 w-full">
+              <TelemetryWidget
+                type="intent"
                 label="Attributed Intent"
                 icon={Users}
-                circles={[{ pattern: 'border' }, { pattern: 'border' }]}
+                value="94.2%"
+                subText="INTENT SCORE"
               />
 
-              <CircularUI
+              <TelemetryWidget
+                type="sync"
                 label="Campaign Sync"
                 icon={Sparkles}
-                circles={[{ pattern: 'none' }, { pattern: 'primary' }]}
+                value="ACTIVE"
+                subText="12ms OUTBOUND"
               />
 
-              <CircularUI
+              <TelemetryWidget
+                type="match"
                 label="Conversion Match"
                 icon={Award}
-                circles={[{ pattern: 'blue' }, { pattern: 'none' }]}
+                value="98.7%"
+                subText="COHORT INDEX"
               />
 
-              <CircularUI
+              <TelemetryWidget
+                type="loop"
                 label="Closed Loop"
                 icon={Shield}
-                circles={[{ pattern: 'primary' }, { pattern: 'none' }]}
+                value="SECURE"
+                subText="VERIFIED PING"
               />
             </div>
           </FeatureCard>
@@ -267,39 +275,69 @@ const CardHeading = ({ icon: Icon, title, description }: CardHeadingProps) => (
   </div>
 )
 
-interface CircleConfig {
-  pattern: 'none' | 'border' | 'primary' | 'blue'
-}
-
-interface CircularUIProps {
+interface TelemetryWidgetProps {
+  type: 'intent' | 'sync' | 'match' | 'loop'
   label: string
   icon: LucideIcon
-  circles: CircleConfig[]
-  className?: string
+  value: string
+  subText: string
 }
 
-const CircularUI = ({ label, icon: Icon, circles, className }: CircularUIProps) => (
-  <div className={cn("flex flex-col items-center gap-4 group/item cursor-pointer", className)}>
-    <div className="bg-gradient-to-b from-white/10 size-fit rounded-2xl to-transparent p-px group-hover/item:scale-105 transition-transform duration-300">
-      <div className="bg-gradient-to-b from-zinc-900/90 to-black relative flex aspect-square w-fit items-center -space-x-4 rounded-[15px] p-5 shadow-2xl">
-        
-        {/* Floating background icon */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-10 group-hover/item:opacity-25 transition-opacity">
-          <Icon className="w-8 h-8 text-orange-400" />
-        </div>
+const TelemetryWidget = ({ type, label, icon: Icon, value, subText }: TelemetryWidgetProps) => {
+  return (
+    <div className="flex flex-col items-center gap-3 group/widget w-full max-w-[150px] cursor-pointer">
+      <div className="bg-gradient-to-b from-white/10 to-transparent p-px rounded-2xl w-full flex justify-center group-hover/widget:scale-105 transition-all duration-300">
+        <div className="bg-gradient-to-b from-zinc-900/90 to-black relative flex flex-col items-center justify-center w-full aspect-square rounded-[15px] p-4 shadow-2xl overflow-hidden">
+          
+          {/* Inner Widget Visuals */}
+          {type === 'intent' && (
+            <div className="relative w-16 h-16 flex items-center justify-center mb-1">
+              <svg className="absolute w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                <circle className="text-white/5" stroke="currentColor" strokeWidth="2.5" fill="none" cx="18" cy="18" r="15" />
+                <circle className="text-orange-500" stroke="currentColor" strokeWidth="2.5" strokeDasharray="100" strokeDashoffset="25" strokeLinecap="round" fill="none" cx="18" cy="18" r="15" />
+              </svg>
+              <div className="flex flex-col items-center justify-center z-10">
+                <Icon className="w-3.5 h-3.5 text-orange-400 animate-pulse mb-0.5" />
+                <span className="text-[11px] font-bold text-white font-mono leading-none">{value}</span>
+              </div>
+            </div>
+          )}
 
-        {circles.map((circle, i) => (
-          <div
-            key={i}
-            className={cn('size-11 rounded-full border border-white/10 shadow-xl relative z-[2] transition-colors', {
-              'border-orange-500 bg-orange-500/10 shadow-orange-500/10': circle.pattern === 'none',
-              'border-orange-500 bg-[repeating-linear-gradient(-45deg,rgba(255,255,255,0.06),rgba(255,255,255,0.06)_1.5px,transparent_1.5px,transparent_4.5px)]': circle.pattern === 'border',
-              'border-orange-400 bg-[repeating-linear-gradient(-45deg,rgba(249,115,22,0.15),rgba(249,115,22,0.15)_1.5px,transparent_1.5px,transparent_4.5px)]': circle.pattern === 'primary',
-              'z-10 border-blue-500 bg-[repeating-linear-gradient(-45deg,rgba(59,130,246,0.2),rgba(59,130,246,0.2)_1.5px,transparent_1.5px,transparent_4.5px)]': circle.pattern === 'blue',
-            })}></div>
-        ))}
+          {type === 'sync' && (
+            <div className="w-16 h-16 flex items-end justify-center gap-1 pb-2.5 mb-1 relative">
+              <Icon className="w-3.5 h-3.5 text-orange-400 absolute top-1 right-1 opacity-45" />
+              <div className="w-1.5 h-6 bg-orange-500/80 rounded-full animate-[pulse_1s_infinite_alternate]" />
+              <div className="w-1.5 h-11 bg-amber-500 rounded-full animate-[pulse_1.2s_infinite_alternate]" style={{ animationDelay: '0.2s' }} />
+              <div className="w-1.5 h-4 bg-orange-400 rounded-full animate-[pulse_0.8s_infinite_alternate]" style={{ animationDelay: '0.4s' }} />
+              <div className="w-1.5 h-8 bg-amber-600 rounded-full animate-[pulse_1.1s_infinite_alternate]" style={{ animationDelay: '0.1s' }} />
+            </div>
+          )}
+
+          {type === 'match' && (
+            <div className="relative w-16 h-16 flex items-center justify-center mb-1 border border-white/5 rounded-xl bg-white/5 overflow-hidden">
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(249,115,22,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(249,115,22,0.05)_1px,transparent_1px)] bg-[size:8px_8px]" />
+              <div className="absolute w-8 h-8 rounded-full border border-dashed border-orange-500/40 animate-ping" />
+              <div className="absolute w-5 h-5 rounded-full border border-orange-500/60 flex items-center justify-center">
+                <Icon className="w-3 h-3 text-orange-400" />
+              </div>
+            </div>
+          )}
+
+          {type === 'loop' && (
+            <div className="relative w-16 h-16 flex items-center justify-center mb-1">
+              <div className="absolute inset-0 rounded-full border border-dashed border-orange-500/30 animate-[spin_10s_linear_infinite]" />
+              <div className="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center z-10">
+                <Icon className="w-5 h-5 text-orange-400" />
+              </div>
+            </div>
+          )}
+
+          {/* Metric Label */}
+          <span className="text-[10px] font-mono font-bold tracking-wider text-white mt-1 leading-none">{type === 'sync' ? value : subText}</span>
+          <span className="text-[8px] font-mono text-zinc-500 mt-0.5 leading-none">{type === 'sync' ? subText : label}</span>
+        </div>
       </div>
+      <span className="text-zinc-400 text-xs tracking-wider font-mono text-center group-hover/widget:text-orange-400 transition-colors">{label}</span>
     </div>
-    <span className="text-zinc-400 text-xs tracking-wider font-mono text-center group-hover/item:text-orange-400 transition-colors">{label}</span>
-  </div>
-)
+  )
+}
