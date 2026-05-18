@@ -93,14 +93,14 @@ export function Navigation() {
   }, []);
 
   const logoElement = (
-    <Link href="/" className="flex items-center gap-3 shrink-0 py-0.5">
+    <Link href="/" className="flex items-center gap-3 shrink-0 py-1">
       <Image
         src="/geodisha-logo.png"
         alt="GeoDisha logo"
-        width={480}
-        height={140}
+        width={360}
+        height={110}
         loading="eager"
-        className="h-16 md:h-20 w-auto object-contain brightness-115 transition-all duration-300"
+        className="h-10 md:h-12 w-auto object-contain brightness-115 transition-all duration-300"
         priority
       />
     </Link>
@@ -116,7 +116,7 @@ export function Navigation() {
 
   const loginButtonElement = (
     <Link href="/about#contact" className="w-full sm:w-auto shrink-0 flex items-center">
-      <button className="px-4.5 py-2 text-xs font-mono font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-zinc-300 rounded-full hover:border-orange-500/50 hover:text-white hover:bg-orange-500/10 transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
+      <button className="px-5 py-2 text-xs font-mono font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-zinc-300 rounded-full hover:border-orange-500/50 hover:text-white hover:bg-orange-500/10 transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
         LogIn
       </button>
     </Link>
@@ -131,7 +131,7 @@ export function Navigation() {
                      transition-all duration-300 ease-out
                      group-hover:opacity-40 group-hover:blur-lg group-hover:-m-2"></div>
        <Link href="/about#contact" className="w-full sm:w-auto">
-         <button className="relative z-10 px-5 py-2 text-xs font-mono font-bold tracking-wider uppercase text-black bg-gradient-to-br from-orange-400 to-amber-500 rounded-full hover:from-orange-500 hover:to-amber-600 shadow-[0_0_15px_rgba(249,115,22,0.3)] transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
+         <button className="relative z-10 px-5.5 py-2 text-xs font-mono font-bold tracking-wider uppercase text-black bg-gradient-to-br from-orange-400 to-amber-500 rounded-full hover:from-orange-500 hover:to-amber-600 shadow-[0_0_15px_rgba(249,115,22,0.3)] transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
            Signup
          </button>
        </Link>
@@ -146,19 +146,19 @@ export function Navigation() {
       className={cn(
         "fixed top-6 left-1/2 z-50",
         "flex flex-col items-center",
-        "px-6 py-2.5 backdrop-blur-xl",
+        "px-8 py-3.5 backdrop-blur-xl",
         headerShapeClass,
         "border border-white/10 bg-black/60 shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
-        "w-[calc(100%-2rem)] md:w-fit md:max-w-4xl lg:max-w-5xl",
+        "w-[calc(100%-2rem)] md:w-full md:max-w-5xl lg:max-w-6xl",
         "transition-[border-radius] duration-300 ease-in-out"
       )}
     >
-      <div className="flex items-center justify-between w-full gap-x-6 lg:gap-x-8">
+      <div className="flex items-center justify-between w-full gap-x-8 lg:gap-x-12">
         <div className="flex items-center">
            {logoElement}
         </div>
 
-        <nav className="hidden md:flex items-center space-x-5 text-sm">
+        <nav className="hidden md:flex items-center space-x-6 text-sm">
           {/* Render Home link */}
           <AnimatedNavLink href="/">Home</AnimatedNavLink>
 
@@ -204,7 +204,7 @@ export function Navigation() {
           ))}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-2.5 shrink-0">
+        <div className="hidden sm:flex items-center gap-3 shrink-0">
           {loginButtonElement}
           {signupButtonElement}
         </div>
