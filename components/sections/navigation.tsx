@@ -8,20 +8,15 @@ import { ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const AnimatedNavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
-  const defaultTextColor = 'text-zinc-400 group-hover:text-white transition-colors duration-300';
-  const hoverTextColor = 'text-orange-400 font-medium';
-  const textSizeClass = 'text-sm';
-
   return (
-    <Link href={href} className={cn("group relative inline-block overflow-hidden h-8 whitespace-nowrap", textSizeClass)}>
-      <div className="flex flex-col transition-transform duration-500 ease-out transform group-hover:-translate-y-full">
-        <span className={cn("h-8 flex items-center justify-center leading-none", defaultTextColor)}>
-          {children}
-        </span>
-        <span className={cn("h-8 flex items-center justify-center leading-none", hoverTextColor)}>
-          {children}
-        </span>
-      </div>
+    <Link 
+      href={href} 
+      className={cn(
+        "relative inline-block text-sm text-zinc-400 hover:text-orange-400 transition-all duration-300 ease-out whitespace-nowrap",
+        "hover:scale-110 hover:drop-shadow-[0_0_8px_rgba(249,115,22,0.6)] font-medium"
+      )}
+    >
+      {children}
     </Link>
   );
 };
@@ -169,7 +164,7 @@ export function Navigation() {
             onMouseEnter={() => setIsDropdownOpen(true)}
             onMouseLeave={() => setIsDropdownOpen(false)}
           >
-            <div className="text-sm font-medium text-zinc-400 group-hover:text-white flex items-center gap-1 transition-colors duration-300 whitespace-nowrap">
+            <div className="text-sm font-medium text-zinc-400 group-hover:text-orange-400 group-hover:scale-110 group-hover:drop-shadow-[0_0_8px_rgba(249,115,22,0.6)] flex items-center gap-1 transition-all duration-300 ease-out whitespace-nowrap">
               Solutions
               <ChevronDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-180 text-orange-500" />
             </div>
