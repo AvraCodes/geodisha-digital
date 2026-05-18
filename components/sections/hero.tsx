@@ -23,7 +23,7 @@ import {
 import { HoverButton } from '@/components/ui/hover-button'
 import { TiltCard } from '@/components/ui/tilt-card'
 
-type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
+import type { VerticalType } from '@/lib/types'
 
 const CLIENTS = [
   { name: 'Acme Corp', icon: Hexagon },

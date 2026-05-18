@@ -4,46 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
 import { HoverButton } from '@/components/ui/hover-button'
 
-type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
-
-const ctaContent = {
-  general: {
-    title: 'Build a Growth System That Thinks Before It Acts',
-    sub: "Let's explore how intelligence can transform your growth trajectory.",
-    btn1: 'Request an Intelligence Preview',
-    btn2: 'Schedule a Conversation'
-  },
-  education: {
-    title: 'Let’s Build a Predictable Growth & Reputation System',
-    sub: 'Ready to transform your university admission funnel and institutional positioning?',
-    btn1: 'Request a University Intelligence Preview',
-    btn2: 'Schedule a Conversation'
-  },
-  film: {
-    title: 'Launch Your Next Film With Predictable Data',
-    sub: 'Ready to stop guessing regional pull and start driving opening box office velocity?',
-    btn1: 'Get a Film Promotion Blueprint',
-    btn2: 'Schedule a Consultation'
-  },
-  rcm: {
-    title: 'Ready to Build a Smarter Growth Engine?',
-    sub: "Let's talk about building a billing marketing system where sales reps speak less—and close more.",
-    btn1: 'Request an RCM Funnel Diagnostic',
-    btn2: 'Schedule a Conversation'
-  },
-  fnb: {
-    title: 'Turn Hungry Searches Into Loyal Customers',
-    sub: 'Ready to optimize your Google Business Profiles and geofenced paid ads to drive walk-ins?',
-    btn1: 'Request F&B Marketing Audit',
-    btn2: 'Schedule a Conversation'
-  },
-  retail: {
-    title: 'Ready to Turn Retail Marketing Into Measurable Growth?',
-    sub: 'Let’s build an omnichannel conversion strategy that delivers actual transactional sales—not vanity excuses.',
-    btn1: 'Request Omnichannel Retail Audit',
-    btn2: 'Schedule a Conversation'
-  }
-}
+import type { VerticalType } from '@/lib/types'
+import { ctaContent } from '@/lib/verticals/content'
 
 interface FinalCTAProps {
   vertical?: VerticalType

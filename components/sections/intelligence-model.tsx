@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
 import { TiltCard } from '@/components/ui/tilt-card'
 
-type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
+import type { VerticalType } from '@/lib/types'
 
 const modelContent = {
   general: {

@@ -5,7 +5,7 @@ import { RevealSection } from '@/components/animations/reveal-section'
 import { SkewCard } from '@/components/ui/skew-card'
 import { TiltCard } from '@/components/ui/tilt-card'
 
-type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
+import type { VerticalType } from '@/lib/types'
 
 const servicesContent = {
   general: {

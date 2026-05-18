@@ -4,40 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { ContainerScroll } from '@/components/ui/container-scroll'
 import { DashboardMockup } from '@/components/ui/dashboard-mockup'
 
-type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
-
-const previewContent = {
-  general: {
-    badge: 'Intelligence Command',
-    title: 'Every decision backed by real intelligence',
-    desc: 'One unified system connecting demand signals, lead behavior, channel performance, and conversion outcomes—in real time.'
-  },
-  education: {
-    badge: 'Admissions Control Center',
-    title: 'Every admission backed by real intelligence',
-    desc: 'One unified command dashboard connecting program demand mapping, applicant lifecycle qualification, and counseling team readiness—in real time.'
-  },
-  film: {
-    badge: 'Cinematic Velocity Monitor',
-    title: 'Opening weekend velocity backed by live sentiment',
-    desc: 'Live diagnostics for directors & producers tracking trailer velocity, regional audience heatmaps, and spend efficiency—without PPT decks.'
-  },
-  rcm: {
-    badge: 'RCM Diagnostics Suite',
-    title: 'Practice acquisition backed by behavioral analytics',
-    desc: 'Pre-sales diagnostic system verifying billing practice size, practitioner commercial intent, and closed-loop Zoho/HubSpot pipeline growth.'
-  },
-  fnb: {
-    badge: 'F&B Order Engine',
-    title: 'Local food orders backed by radius discovery',
-    desc: 'Unified local performance dashboard mapping Google Business Profile actions, peak-hour ad conversions, and repeat customer ordering loops.'
-  },
-  retail: {
-    badge: 'Omnichannel Conversion Command',
-    title: 'Checkout transactions backed by location intelligence',
-    desc: 'Omnichannel conversion-first metrics displaying e-commerce checkout velocities, geofenced store visits, and ad ROAS mapping—in real time.'
-  }
-}
+import type { VerticalType } from '@/lib/types'
+import { previewContent } from '@/lib/verticals/content'
 
 interface PlatformPreviewProps {
   vertical?: VerticalType

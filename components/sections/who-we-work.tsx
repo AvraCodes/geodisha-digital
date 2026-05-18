@@ -4,82 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
 import { TiltCard } from '@/components/ui/tilt-card'
 
-type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
-
-const partnersContent = {
-  general: {
-    title: 'Who We Work Best With',
-    sub: 'Clarity on our ideal partnership',
-    bestFor: [
-      'Universities, institutions, and complex organizations',
-      'Healthcare, professional services, and trust-led businesses',
-      'Teams focused on long-term brand and conversion quality'
-    ],
-    notFor: [
-      'Organizations chasing cheap leads or short-term spikes'
-    ]
-  },
-  education: {
-    title: 'Who This Is Built For',
-    sub: 'Clarity of our higher education ICP',
-    bestFor: [
-      'Universities & Deemed Universities',
-      'Autonomous Institutions & Large Colleges',
-      'Institutions focused on long-term brand + enrollment quality'
-    ],
-    notFor: [
-      'Institutions looking only for cheap leads or short-term campaigns'
-    ]
-  },
-  film: {
-    title: 'Who We Partner With',
-    sub: 'Clarity on our cinematic scope',
-    bestFor: [
-      'Producers and directors seeking opening weekend predictability',
-      'Film marketing heads wanting real-time sentiment diagnostics',
-      'Production houses releasing theatrical or high-budget OTT films'
-    ],
-    notFor: [
-      'Teams looking only for organic social spamming without spend analysis'
-    ]
-  },
-  rcm: {
-    title: 'Ideal Practice Partners',
-    sub: 'Firms that gain the most efficiency',
-    bestFor: [
-      'Revenue Cycle Management and medical billing firms',
-      'Credentialing and prior authorization specialists',
-      'Healthcare service providers selling complex, trust-based solutions'
-    ],
-    notFor: [
-      'Firms wanting high volumes of raw practitioner calls without qualifying practice scale'
-    ]
-  },
-  fnb: {
-    title: 'Ideal Food & Beverage Partners',
-    sub: 'F&B brands engineered to scale',
-    bestFor: [
-      'Quick Service Restaurants (QSR) & cafe chains',
-      'Casual and fine dining restaurants with seasonal peak demand',
-      'Multi-location bakeries, dessert brands, & cloud kitchen chains'
-    ],
-    notFor: [
-      'Single-seat roadside eateries with no online reservation or pickup delivery setup'
-    ]
-  },
-  retail: {
-    title: 'Ideal Retail Brand Partners',
-    sub: 'Retailers who want growth, not guesswork',
-    bestFor: [
-      'E-commerce and DTC retail brands wanting direct digital checkouts',
-      'Brick-and-mortar retail stores looking to increase geofenced physical footfall',
-      'Retail teams looking to scale marketing with absolute clarity and ROI control'
-    ],
-    notFor: [
-      'Drop shippers or brands relying solely on third-party marketplace discount sales'
-    ]
-  }
-}
+import type { VerticalType } from '@/lib/types'
+import { partnersContent } from '@/lib/verticals/content'
 
 interface WhoWeWorkProps {
   vertical?: VerticalType

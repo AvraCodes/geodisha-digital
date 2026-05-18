@@ -15,42 +15,25 @@ import { Credibility } from '@/components/sections/credibility'
 import { Engagement } from '@/components/sections/engagement'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { Footer } from '@/components/sections/footer'
+import type { VerticalType } from '@/lib/types'
 
-export default function RetailSolution() {
+export default function SolutionPageClient({ verticalId }: { verticalId: VerticalType }) {
   return (
     <SmoothScroll>
       <main className="relative min-h-screen bg-background overflow-x-hidden">
-        <BackgroundGradientAnimation 
-          interactive={true} 
-          containerClassName="fixed inset-0 z-0" 
-        />
-        
+        <BackgroundGradientAnimation interactive containerClassName="fixed inset-0 z-0" />
         <Navigation />
-        
-        <Hero 
-          selectedVertical="retail" 
-        />
-        
-        <PlatformPreview vertical="retail" />
-        
-        <TheGap vertical="retail" />
-        
-        <CoreBelief vertical="retail" />
-        
-        <IntelligenceModel vertical="retail" />
-        
-        <Services vertical="retail" />
-        
-        <Nurturing vertical="retail" />
-        
-        <WhoWeWork vertical="retail" />
-        
-        <Credibility vertical="retail" />
-        
-        <Engagement vertical="retail" />
-        
-        <FinalCTA vertical="retail" />
-        
+        <Hero selectedVertical={verticalId} />
+        <PlatformPreview vertical={verticalId} />
+        <TheGap vertical={verticalId} />
+        <CoreBelief vertical={verticalId} />
+        <IntelligenceModel vertical={verticalId} />
+        <Services vertical={verticalId} />
+        <Nurturing vertical={verticalId} />
+        <WhoWeWork vertical={verticalId} />
+        <Credibility vertical={verticalId} />
+        <Engagement vertical={verticalId} />
+        <FinalCTA vertical={verticalId} />
         <Footer />
       </main>
     </SmoothScroll>

@@ -4,82 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
 import { TiltCard } from '@/components/ui/tilt-card'
 
-type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
-
-const beliefContent = {
-  general: {
-    title1: "We Don't Start With Campaigns.",
-    title2: "We Start With Intelligence.",
-    intro: "Before any spend is scaled, GeoDisha decodes:",
-    items: [
-      'Demand and intent signals',
-      'Market perception and credibility gaps',
-      'Competitive positioning',
-      'Conversion and decision behavior'
-    ],
-    question: "Where should you invest, how much, and why?"
-  },
-  education: {
-    title1: "We Don't Start With Campaigns.",
-    title2: "We Start With Intelligence.",
-    intro: "Before spending a single rupee, we decode:",
-    items: [
-      'Demand, search & city-wise interest mapping',
-      'University-level brand perception & credibility gaps',
-      'Competitor positioning & admissions gaps',
-      'Conversion & counseling enrollment behavior'
-    ],
-    question: "Where should the university invest, how much, and why?"
-  },
-  film: {
-    title1: "We Don't Start With Hype.",
-    title2: "We Start With Data.",
-    intro: "Before launching promotional media, we analyze:",
-    items: [
-      'Cast Power Index & audience overlap',
-      'Actor & director historical performance',
-      'Regional strength & dubbing impact',
-      'Social sentiment vs box office correlations'
-    ],
-    question: "Where should the theatrical or streaming spend be allocated, how much, and why?"
-  },
-  rcm: {
-    title1: "We Don't Start With Outreach.",
-    title2: "We Start With Intent.",
-    intro: "Before launching lead campaigns, we map:",
-    items: [
-      'Healthcare practice sizes & geographic distribution',
-      'Decision maker searching behaviors & search query data',
-      'Common RCM pain points & practice objections',
-      'Digital touchpoints and CRM qualification paths'
-    ],
-    question: "Which practices represent real, serious commercial intent and how do we target them?"
-  },
-  fnb: {
-    title1: "We Don't Start With Broad Ads.",
-    title2: "We Start With Local Pull.",
-    intro: "Before spending on culinary media, we study:",
-    items: [
-      'Geographic search queries "near me"',
-      'Cuisine preference variations by outlet location',
-      'Competitor ratings & local review benchmarks',
-      'Peak hour dining & order patterns'
-    ],
-    question: "Where is the highest search intent for dining, and how do we capture it locally?"
-  },
-  retail: {
-    title1: "We Don't Start With Awareness.",
-    title2: "We Start With Checkout.",
-    intro: "Before investing in digital impressions, we optimize:",
-    items: [
-      'Buyer location & store proximity data',
-      'Search query transaction intent indices',
-      'Checkout funnel drop-off triggers',
-      'Omnichannel purchase conversion paths'
-    ],
-    question: "Which customer actions signal absolute readiness to buy, online or in-store?"
-  }
-}
+import type { VerticalType } from '@/lib/types'
+import { beliefContent } from '@/lib/verticals/content'
 
 interface CoreBeliefProps {
   vertical?: VerticalType

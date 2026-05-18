@@ -4,70 +4,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { RevealSection } from '@/components/animations/reveal-section'
 import { TiltCard } from '@/components/ui/tilt-card'
 
-type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
-
-const credibilityContent = {
-  general: {
-    title: 'Why Clients Choose GeoDisha',
-    reasons: [
-      'Analytics-first, not campaign-first thinking',
-      'Deep understanding of complex B2B buying journeys',
-      'Experience across branding, demand, and conversion',
-      'Outcome thinking—not vanity metrics'
-    ],
-    proof: 'Logos, anonymized case snapshots, or metrics can live here.'
-  },
-  education: {
-    title: 'Why Institutions Work With Us',
-    reasons: [
-      'Analytics-first admissions approach',
-      'Education-only strategic specialization',
-      'Proven experience across institutional branding + admissions',
-      'Clear outcome thinking (enrollments, not vanity metrics)'
-    ],
-    proof: 'University logos, anonymized enrollment case snapshots, and application lift metrics live here.'
-  },
-  film: {
-    title: 'Why Film Teams Work With Us',
-    reasons: [
-      'Live analytics-led film promotion models',
-      'Deep box office and OTT streaming demand tracking',
-      'Vetted actor-crew-demographic performance indices',
-      'Opening box office velocity focus—not just trailer views'
-    ],
-    proof: 'Star sentiment metrics, regional prioritizations, and live promotion charts live here.'
-  },
-  rcm: {
-    title: 'Why RCM Leaders Trust Us',
-    reasons: [
-      'Analytics-driven medical practice filters',
-      'Deep understanding of complex healthcare provider lifecycles',
-      'Advanced API mapping between CRM systems & ad channels',
-      'Lead-readiness scoring designed to maximize sales time'
-    ],
-    proof: 'Medical billing pipelines, practice manager intent triggers, and sales efficiency statistics live here.'
-  },
-  fnb: {
-    title: 'Why Restaurant Brands Partner With Us',
-    reasons: [
-      'Precision local radius demand analysis and GBP optimization',
-      'Deep menu-driven ordering funnel mapping',
-      'Customer retention and brand repeat ordering systems',
-      'Direct order growth and restaurant seat conversion metrics'
-    ],
-    proof: 'Cuisine search trends, geofenced ad impressions, and direct checkout growth metrics live here.'
-  },
-  retail: {
-    title: 'Why Retailers Scale With Us',
-    reasons: [
-      'Precision location intelligence and buyer geofencing',
-      'Closed-loop digital-to-physical store conversion tracking',
-      'Advanced e-commerce remarketing & cart LTV lifecycles setup',
-      'ROAS (Return on Ad Spend) and checkout conversion focus'
-    ],
-    proof: 'Transactional retail maps, cart recovery lifts, and offline footfall metrics live here.'
-  }
-}
+import type { VerticalType } from '@/lib/types'
+import { credibilityContent } from '@/lib/verticals/content'
 
 interface CredibilityProps {
   vertical?: VerticalType
