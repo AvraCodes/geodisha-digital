@@ -126,3 +126,512 @@ export const ctaContent: Record<VerticalType, { title: string; sub: string; btn1
   fnb: { title: 'Turn Hungry Searches Into Loyal Customers', sub: 'Ready to optimize your Google Business Profiles and geofenced paid ads to drive walk-ins?', btn1: 'Request F&B Marketing Audit', btn2: 'Schedule a Conversation' },
   retail: { title: 'Ready to Turn Retail Marketing Into Measurable Growth?', sub: "Let's build an omnichannel conversion strategy that delivers actual transactional sales—not vanity excuses.", btn1: 'Request Omnichannel Retail Audit', btn2: 'Schedule a Conversation' },
 }
+
+// ── Services ────────────────────────────────────────────────────────────────
+export interface ServiceItem {
+  category: string
+  items: string[]
+}
+
+export interface ServicesContentBlock {
+  title: string
+  sub: string
+  services: ServiceItem[]
+  bottom: string
+}
+
+export const servicesContent: Record<VerticalType, ServicesContentBlock> = {
+  general: {
+    title: 'What We Actually Do',
+    sub: 'What We Do (And Where It Fits)',
+    services: [
+      {
+        category: 'Intelligence & Strategy',
+        items: [
+          'Market and demand intelligence reports',
+          'Competitive and perception benchmarking',
+          'Funnel and lifecycle diagnostics'
+        ]
+      },
+      {
+        category: 'Branding & Reputation',
+        items: [
+          'Brand positioning and messaging systems',
+          'Leadership and institutional visibility',
+          'Content and social ecosystems'
+        ]
+      },
+      {
+        category: 'Growth & Demand Generation',
+        items: [
+          'Paid media strategy and execution',
+          'Landing pages and microsites',
+          'Lead nurturing and automation journeys'
+        ]
+      },
+      {
+        category: 'Conversion & Sales Enablement',
+        items: [
+          'CRM integration (Zoho, HubSpot, Salesforce)',
+          'Funnel reporting and optimization',
+          'Sales and counselor dashboards'
+        ]
+      }
+    ],
+    bottom: "We don’t replace tools. We make them intelligent."
+  },
+  education: {
+    title: 'What We Do (And Where It Fits)',
+    sub: 'University Strategic Solutions',
+    services: [
+      {
+        category: 'Intelligence & Strategy',
+        items: [
+          'University intelligence reports',
+          'Market & competitor benchmarking',
+          'Admission funnel diagnostics'
+        ]
+      },
+      {
+        category: 'Branding & Reputation',
+        items: [
+          'Institutional branding & positioning',
+          'PR, media & leadership visibility',
+          'Social media strategy & content ecosystems'
+        ]
+      },
+      {
+        category: 'Admissions Marketing',
+        items: [
+          'Paid ads (search, social, program-led)',
+          'Landing pages & microsites with chatbots',
+          'Lead nurturing & automation journeys'
+        ]
+      },
+      {
+        category: 'Conversion & Counseling Support',
+        items: [
+          'CRM integration (Zoho, HubSpot, Salesforce)',
+          'Funnel optimization & reporting',
+          'Counselor enablement & dashboards'
+        ]
+      }
+    ],
+    bottom: "We don’t replace systems. We make systems work."
+  },
+  film: {
+    title: 'Precision Movie Promotion Capabilities',
+    sub: 'Box Office & Streaming Acceleration Systems',
+    services: [
+      {
+        category: 'Stage 0-1: Intake & Sentiment',
+        items: [
+          'Cast Power Index and crew overlap scoring',
+          'Regional dubbing & language priority matrices',
+          'Social listening and box office sentiment modeling'
+        ]
+      },
+      {
+        category: 'Stage 2-3: Strategy & Blueprinting',
+        items: [
+          '90-day Digital Promotion blueprint',
+          'Teaser, trailer, song, and reel release sequencing',
+          'Audience personas with targeted platform setups'
+        ]
+      },
+      {
+        category: 'Stage 4-5: Execution & Dashboard',
+        items: [
+          'Live real-time analytics dashboards for directors & producers',
+          'Performance paid regional campaign scaling',
+          'Data-vetted creator and influencer activation'
+        ]
+      },
+      {
+        category: 'Stage 6: Post-Release Learning',
+        items: [
+          'Film performance box office analytics audit',
+          'Audience intelligence database archival',
+          'Key recommendations for future crew and star casting'
+        ]
+      }
+    ],
+    bottom: "We replace slide decks with active dashboard control."
+  },
+  rcm: {
+    title: 'Pre-Sales Growth Solutions',
+    sub: 'RCM & Healthcare Systems Setup',
+    services: [
+      {
+        category: 'Diagnostics & Setup',
+        items: [
+          'Billing search query volume and RCM intelligence reports',
+          'Funnel diagnostics & existing website review',
+          'Competitor medical billing reputation audit'
+        ]
+      },
+      {
+        category: 'Targeting & Ads',
+        items: [
+          'Practice-size specific geofenced campaigns',
+          'Decision-maker intent paid search campaigns',
+          'Commercial copy and landing page deployment'
+        ]
+      },
+      {
+        category: 'Qualification & Nurturing',
+        items: [
+          'Behavioral page return & dwell analytics',
+          'Contextual healthcare collections nurturing campaigns',
+          'Research vs buy intent logic filtering'
+        ]
+      },
+      {
+        category: 'Systems Integration',
+        items: [
+          'Bidirectional CRM routing webhook setups',
+          'Sales accepted opportunity tracking',
+          'Ad-to-Closed Closed-Loop attribution modeling'
+        ]
+      }
+    ],
+    bottom: "We help medical billing companies turn marketing data into sales clarity."
+  },
+  fnb: {
+    title: 'Local Diner Acquisition Solutions',
+    sub: 'Local SEO & Direct Reservation Pipelines',
+    services: [
+      {
+        category: 'Local Search SEO',
+        items: [
+          'Google Business Profile optimization near me',
+          'Menu category tagging and geo-based keyword setup',
+          'Online rating review generation & active reputation'
+        ]
+      },
+      {
+        category: 'Paid Geofenced Ads',
+        items: [
+          'Peak hours ordering geofenced social campaigns',
+          'Cuisine-specific local search ads',
+          'Programmatic menu promotions'
+        ]
+      },
+      {
+        category: 'Direct Ordering Channels',
+        items: [
+          'Restaurant customized landing pages',
+          'Menu-based ordering funnel optimizations',
+          'Chatbot-led reservations systems'
+        ]
+      },
+      {
+        category: 'Loyalty Retention',
+        items: [
+          'SMS/WhatsApp remarketing loyalty setups',
+          'Frequency & recency buyer analytics mapping',
+          'Exclusive diner retargeting campaigns'
+        ]
+      }
+    ],
+    bottom: "We turn local search volume into direct menu checkouts."
+  },
+  retail: {
+    title: 'Omnichannel Conversion Solutions',
+    sub: 'High-Impact Retail Digital Operations',
+    services: [
+      {
+        category: 'Intent Mapping',
+        items: [
+          'Geographic radius purchase query diagnostics',
+          'Omnichannel customer pathway audits',
+          'Competitor product pricing and catalog benchmark'
+        ]
+      },
+      {
+        category: 'Store Proximity Ads',
+        items: [
+          'Location-intelligence geofenced footfall ads',
+          'Transaction-intent search keyword campaigns',
+          'Store locator landing page optimizations'
+        ]
+      },
+      {
+        category: 'Checkout Conversions',
+        items: [
+          'E-commerce checkout friction audits',
+          'Product description copywriting A/B tests',
+          'Aggregator margin impact calculations'
+        ]
+      },
+      {
+        category: 'LTV & Cart Remarketing',
+        items: [
+          'Dynamic product display retargeting',
+          'Abandoned checkout automated triggers',
+          'Customer purchase frequency lifecycles setup'
+        ]
+      }
+    ],
+    bottom: "Because sustainable retail scaling is doing what works."
+  }
+}
+
+// ── Intelligence Model ───────────────────────────────────────────────────────
+export interface ModelLayer {
+  number: string
+  title: string
+  analyze: string[]
+  outcome: string
+}
+
+export interface ModelContentBlock {
+  title: string
+  sub: string
+  desc: string
+  layers: ModelLayer[]
+}
+
+export const modelContent: Record<VerticalType, ModelContentBlock> = {
+  general: {
+    title: 'The GeoDisha Intelligence Model',
+    sub: 'An Analytics-Backed Growth Framework',
+    desc: 'Our model is industry-agnostic by design, because buyer behavior follows patterns—regardless of sector.',
+    layers: [
+      {
+        number: '1',
+        title: 'Demand & Intent Intelligence',
+        analyze: [
+          'Search and demand signals',
+          'Geographic and segment-level interest',
+          'Offering-level pull (programs, services, content)',
+          'Competitive and reputation benchmarks'
+        ],
+        outcome: 'A clear understanding of current perception, real demand, and where change is required.'
+      },
+      {
+        number: '2',
+        title: 'Narrative & Credibility Engineering',
+        analyze: [
+          'Clear positioning aligned to actual demand',
+          'Leadership and institutional visibility',
+          'Proof-driven storytelling (outcomes, process, credibility)',
+          'Media, content, and search alignment'
+        ],
+        outcome: 'A coherent, credible narrative—consistent across digital, media, and discovery channels.'
+      },
+      {
+        number: '3',
+        title: 'Conversion & Growth Engine',
+        analyze: [
+          'Performance marketing (search, social, program- or service-led)',
+          'Funnel design and lead quality logic',
+          'Automation across email, WhatsApp, webinars, and content',
+          'Conversion optimization across enquiry, application, or sales stages'
+        ],
+        outcome: 'Movement from interest → intent → conversion, with visibility at every step.'
+      }
+    ]
+  },
+  education: {
+    title: 'The Analytics-Backed Admissions Model',
+    sub: 'Admissions & Reputation Growth Framework',
+    desc: 'We help universities construct predictable admissions pipelines aligned to modern student decision behavior.',
+    layers: [
+      {
+        number: '1',
+        title: 'Brand & Demand Intelligence',
+        analyze: [
+          'Search & demand analysis',
+          'State and city-wise interest mapping',
+          'Program-level pull (Engineering, Management, Emerging programs)',
+          'Competitive & reputation analysis'
+        ],
+        outcome: 'Clear understanding of what image exists today — and what must change.'
+      },
+      {
+        number: '2',
+        title: 'Narrative & Brand Engineering',
+        analyze: [
+          'University-level brand positioning',
+          'Leadership (VC/Director/Dean) visibility strategy',
+          'Research, innovation & student success storytelling',
+          'PR, media & reputation alignment'
+        ],
+        outcome: 'A coherent, credible public narrative across digital, media, and search.'
+      },
+      {
+        number: '3',
+        title: 'Admissions Growth Engine',
+        analyze: [
+          'Paid media (search, social, performance campaigns)',
+          'Lead quality scoring & funnel design',
+          'Automation across email, WhatsApp, SMS, webinars, videos',
+          'Application and enrollment conversion optimization'
+        ],
+        outcome: 'Movement from enquiries → paid applications → enrollments.'
+      }
+    ]
+  },
+  film: {
+    title: 'The Data-Driven Film Promotion Blueprint',
+    sub: 'Opening Weekend Velocity Framework',
+    desc: 'Our system replaces traditional media hype with precision sentiment tracking and targeted regional campaigns.',
+    layers: [
+      {
+        number: '1',
+        title: 'Intake & Market Pull Intelligence',
+        analyze: [
+          'Cast & crew audience overlap and pull',
+          'Director & genre historical baseline benchmarks',
+          'Language & dubbing impact on targeted regions',
+          'Social listening vs box office correlation modelling'
+        ],
+        outcome: 'A clear Cast Power Index, risk mapping, and Region Priority Matrix before any spend.'
+      },
+      {
+        number: '2',
+        title: 'Segmentation & Campaign Blueprinting',
+        analyze: [
+          'Audience segmentation (primary ticket buyers vs social amplifiers)',
+          'Platform mix, timing, and platform behavior priority setup',
+          'Teaser / trailer drop velocity logic & creative hooks',
+          'Song, reel, and actor content deployment sequencing'
+        ],
+        outcome: 'A detailed 90-day Digital Promotion Blueprint removing all blind spots.'
+      },
+      {
+        number: '3',
+        title: 'Campaign Execution & Live Dashboards',
+        analyze: [
+          'Performance-driven paid regional campaigns',
+          'Creator and influencer data-led selection',
+          'Real-time automated dashboard views for directors & producers',
+          'Post-release performance audits and learning bank archive'
+        ],
+        outcome: 'Active momentum, complete transparency on spend-to-ROI, and dynamic adjustments.'
+      }
+    ]
+  },
+  rcm: {
+    title: 'The 6-Stage Medical Billing Funnel',
+    sub: 'Healthcare Lead Qualification Model',
+    desc: 'We convert your marketing channels into a pre-sales qualification system so your sales reps speak to true buyers.',
+    layers: [
+      {
+        number: '1',
+        title: 'Awareness & Demand Capture',
+        analyze: [
+          'Search and RCM demand signaling queries',
+          'Segment-level practitioner interest mapping',
+          'Competitor reputation and billing benchmarks',
+          'Primary billing friction points by practice type'
+        ],
+        outcome: 'Accurate mapping of high-intent practitioners actively looking to optimize collections.'
+      },
+      {
+        number: '2',
+        title: 'Qualification & Nurture System',
+        analyze: [
+          'Content consumption depth and dwell times',
+          'Service-specific page return behaviors',
+          'Problem context & operational clarity engagement',
+          'Lead suitability filters (Researchers vs buyers)'
+        ],
+        outcome: 'Prospects educated on billing challenges and pre-qualified before pricing calls.'
+      },
+      {
+        number: '3',
+        title: 'Sales Enablement & CRM Integration',
+        analyze: [
+          'Commercial intent actions (Pricing explores, fit checks)',
+          'Bidirectional CRM syncing (HubSpot, Zoho, Salesforce)',
+          'Lead routing logic and automated practice alerts',
+          'Closed-loop campaign-to-revenue attribution models'
+        ],
+        outcome: 'Triggering sales reps only when intent is validated, reducing sales cycle lengths.'
+      }
+    ]
+  },
+  fnb: {
+    title: 'The F&B Local SEO & Ad Pipeline',
+    sub: 'Local Discovery & Direct Order Engine',
+    desc: 'Target local searches and capture nearby diners when they are looking for your culinary offerings.',
+    layers: [
+      {
+        number: '1',
+        title: 'Local Search SEO Optimization',
+        analyze: [
+          'Google Business Profile and category keywords',
+          'Local keyword queries ("near me", cuisine-specific)',
+          'Menu and categories indexing by store branch',
+          'Review generation & local reputation scores'
+        ],
+        outcome: 'Maximized walk-ins, phone calls, and direct navigation requests.'
+      },
+      {
+        number: '2',
+        title: 'Paid Local Ads Setup',
+        analyze: [
+          'Google, Facebook, and Instagram local geofencing',
+          'Peak hour and seasonal dining demand variations',
+          'Menu-based programmatic targeting campaigns',
+          'Dynamic creative A/B testing variations'
+        ],
+        outcome: 'Reaching high-intent consumers precisely when they are ready to dine or place an order.'
+      },
+      {
+        number: '3',
+        title: 'Diner Retention & Order Conversion',
+        analyze: [
+          'Diner lifetime value and frequency of visits',
+          'Review collection & active online reputation',
+          'Direct online ordering patterns versus aggregator portals',
+          'SMS/WhatsApp loyalty promotional response rates'
+        ],
+        outcome: 'Increased customer repeat rate, decreasing dependency on third-party food platforms.'
+      }
+    ]
+  },
+  retail: {
+    title: 'The Omnichannel Retail Conversion Engine',
+    sub: 'Revenue-First Conversion Architecture',
+    desc: 'Stop making generic digital noise. Guide active buyer interest straight to checkout, online or offline.',
+    layers: [
+      {
+        number: '1',
+        title: 'Intent Discovery & Local Mapping',
+        analyze: [
+          'Location intelligence & store proximity data',
+          'Search query transactional intent signals',
+          'Omnichannel purchase pathways (Search to store)',
+          'Competitor product and positioning gaps'
+        ],
+        outcome: 'Reaching the right buyer in the right geographic radius precisely when they want to buy.'
+      },
+      {
+        number: '2',
+        title: 'Digital conversion & Funnel optimization',
+        analyze: [
+          'Landing page conversion rates and checkout friction points',
+          'A/B test variations of purchase hooks',
+          'Product page copy resonance and load speeds',
+          'Aggregator dependency reduction metrics'
+        ],
+        outcome: 'A high-fidelity digital shopping journey optimized to convert traffic to paying customers.'
+      },
+      {
+        number: '3',
+        title: 'Retargeting & LTV Engineering',
+        analyze: [
+          'Cart abandonment behavioral cues & email triggers',
+          'Customer repeat buyer rates and purchase cycles',
+          'Dynamic search & social product retargeting',
+          'ROAS (Return on Ad Spend) efficiency metrics'
+        ],
+        outcome: 'Maximized direct sales revenue, higher repeat rate, and sustainable retail scaling.'
+      }
+    ]
+  }
+}
+
