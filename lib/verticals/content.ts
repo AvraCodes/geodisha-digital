@@ -635,3 +635,77 @@ export const modelContent: Record<VerticalType, ModelContentBlock> = {
   }
 }
 
+// ── Features Content ─────────────────────────────────────────────────────────
+export interface FeatureCardCopy {
+  metric?: string
+  title: string
+  desc: string
+}
+
+export interface FeaturesContentBlock {
+  title: string
+  subtitle: string
+  card1: FeatureCardCopy
+  card2: FeatureCardCopy
+  card3: FeatureCardCopy
+  card4: FeatureCardCopy
+  card5: FeatureCardCopy
+}
+
+export const featuresContent: Record<VerticalType, FeaturesContentBlock> = {
+  general: {
+    title: 'Platform Capabilities',
+    subtitle: 'High-Impact Performance Architecture',
+    card1: { metric: '100%', title: 'Closed-Loop Attribution', desc: 'Verify exact spend-to-revenue pathways down to sales accepted opportunities.' },
+    card2: { title: 'Signal-First Tracking', desc: 'We capture active user dwell-time and return behaviors to qualify true intent before routing to sales.' },
+    card3: { title: 'Live Performance Dashboards', desc: 'Replace static slide decks with dynamic dashboard control tracking customer lifecycles.' },
+    card4: { title: 'Zero Vanity Metrics', desc: 'Eliminate price-shoppers and garbage inquiries by scoring commercial intent before triggering sales alerts.' },
+    card5: { title: 'Precision Audience Mapping', desc: 'Direct intent routing that connects highly qualified buyers with your specialized solutions.' }
+  },
+  education: {
+    title: 'Admissions Capabilities',
+    subtitle: 'Predictable Recruitment Architecture',
+    card1: { metric: '100%', title: 'Verified Enrollment Lift', desc: 'Eliminate cheap database sweeps. Target and enroll students with genuine academic fit.' },
+    card2: { title: 'Program-Level Pull', desc: 'Observe state and city-wise program demand to align admissions budget with active student interest.' },
+    card3: { title: 'Live Application Tracker', desc: 'Real-time dashboard charting enquiry to paid application velocity and enrollment stages.' },
+    card4: { title: 'Authority Positioning', desc: 'Establish Dean, VC, and research visibility to stand out in competitive program categories.' },
+    card5: { title: 'Immediate Counselor Routing', desc: 'Trigger counselor alerts with full prospect context when intent scores cross critical admission thresholds.' }
+  },
+  film: {
+    title: 'Cinematic Velocity Capabilities',
+    subtitle: 'Opening Weekend Acceleration Engine',
+    card1: { metric: '100%', title: 'Intake Pull Indexing', desc: 'Vet cast and crew audience overlap to prioritize geofenced paid regional budgets before release.' },
+    card2: { title: 'Sentiment Analysis', desc: 'Observe real-time social sentiment signals to adjust campaign hooks and assets during the promotion cycle.' },
+    card3: { title: 'Velocity-Driven Campaigns', desc: 'Automate teaser, song, trailer, and reel drop campaigns to compound online ticket buzz.' },
+    card4: { title: 'Vetted Creator Mapping', desc: 'Perform data-vetted influencer campaigns to map creator outreach to verified regional ticket sales.' },
+    card5: { title: 'Ticket Buyer Segmentation', desc: 'Distinguish active theater-goers from passive social media followers to optimize target campaigns.' }
+  },
+  rcm: {
+    title: 'Healthcare Sales Capabilities',
+    subtitle: 'Practitioner Intent Architecture',
+    card1: { metric: '100%', title: 'Decision Maker Qualified', desc: 'Connect exclusively with practice managers and billing heads pre-vetted for practice-type and volume.' },
+    card2: { title: 'Dwell-Time RCM Profiling', desc: 'Observe returning behaviors on service pages to profile practitioners actively seeking billing optimization.' },
+    card3: { title: 'Cycle Reduction Tracking', desc: 'Live dashboard charting practice lead progression from pricing exploration to secure webhook CRM sync.' },
+    card4: { title: 'HIPAA-Aligned Routing', desc: 'Construct secure, encrypted pipelines that routing qualified opportunities directly to Salesforce or Zoho.' },
+    card5: { title: 'Billing Consultation Match', desc: 'Trigger practice consultant alerts with complete practice diagnostics for first-contact resonance.' }
+  },
+  fnb: {
+    title: 'Local Discovery Capabilities',
+    subtitle: 'Diner Acquisition Engine',
+    card1: { metric: '4.2x', title: 'GBP Visibility Lift', desc: 'Index cuisine and menu tags directly to drive Google Business Profile discovery near me.' },
+    card2: { title: 'Geofenced Peak Ads', desc: 'Deliver programmatic local ads during dinner hours, tailored by weather and local traffic variables.' },
+    card3: { title: 'Direct Order Pipelines', desc: 'Minimize third-party aggregator margins with restaurant customized, high-conversion reservation funnels.' },
+    card4: { title: 'Active Rating Reputation', desc: 'Trigger SMS and WhatsApp checkout hooks to generate and publish positive local diner reviews.' },
+    card5: { title: 'Diner Frequency Retention', desc: 'Observe diner frequency and repeat order lifecycles to deploy loyalty remarketing automation.' }
+  },
+  retail: {
+    title: 'Omnichannel Brand Capabilities',
+    subtitle: 'Revenue-First Brand Operations',
+    card1: { metric: '280%', title: 'Average ROAS Lift', desc: 'Replace vanity engagement with localized transactional sales online and offline.' },
+    card2: { title: 'Footfall Intent Mapping', desc: 'Attribute online geofenced ad spend directly to brick-and-mortar retail store checkins.' },
+    card3: { title: 'Cart Abandonment Audits', desc: 'Diagnose checkout friction points and deploy behavior-triggered catalog offers automatically.' },
+    card4: { title: 'Inventory-Ad Sync', desc: 'Dynamically scale paid channel budgets based on real-time local branch item inventory volumes.' },
+    card5: { title: 'Dynamic Product Display', desc: 'Remarket to high-dwell-time product explorers with automated tailwind email and SMS alerts.' }
+  }
+}
+
