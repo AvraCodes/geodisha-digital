@@ -11,6 +11,8 @@ import { CoreBelief } from '@/components/sections/core-belief'
 import { IntelligenceModel } from '@/components/sections/intelligence-model'
 import { Services } from '@/components/sections/services'
 import { Features } from '@/components/sections/features'
+import { SectionWithMockup } from '@/components/sections/section-with-mockup'
+import { InteractiveFeatures } from '@/components/sections/interactive-features'
 import { Nurturing } from '@/components/sections/nurturing'
 import { WhoWeWork } from '@/components/sections/who-we-work'
 import { Credibility } from '@/components/sections/credibility'
@@ -48,6 +50,10 @@ export default function Home() {
         <Services vertical={selectedVertical} />
         
         <Features vertical={selectedVertical} />
+        
+        <SectionWithMockup vertical={selectedVertical} />
+        
+        <InteractiveFeatures vertical={selectedVertical} />
         
         <Nurturing vertical={selectedVertical} />
         

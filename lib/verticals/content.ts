@@ -709,3 +709,83 @@ export const featuresContent: Record<VerticalType, FeaturesContentBlock> = {
   }
 }
 
+// ── Interactive Features Content ──────────────────────────────────────────────
+export interface InteractiveFeaturesCopy {
+  card1: { title: string; desc: string }
+  card2: { title: string; desc: string }
+  card3: { desc: string }
+}
+
+export const interactiveFeaturesContent: Record<VerticalType, InteractiveFeaturesCopy> = {
+  general: {
+    card1: { title: "Real-time Intent Tracking", desc: "Advanced behavioral capture. Instantly identify your highest-value accounts active now." },
+    card2: { title: "Attribution Calendars", desc: "Marketing touchpoint sequencer. Map exact paths from first touch to closed revenue." },
+    card3: { desc: "Smart account prioritization with automated sales alerts for immediate outbound routing." }
+  },
+  education: {
+    card1: { title: "Regional Demand Mapping", desc: "Geofenced student intent. Instantly locate regions with emerging interest for specific degrees." },
+    card2: { title: "Admissions Scheduling", desc: "Direct counselor sync. Schedule immediate follow-up callbacks with highly qualified applicants." },
+    card3: { desc: "Smart program-matching engine with automated notification queues for counsellor outreach." }
+  },
+  film: {
+    card1: { title: "Regional Hype Geofencing", desc: "Track sentiment velocity. Locate theater zones with explosive pre-booking interest." },
+    card2: { title: "Programmatic Drop Schedule", desc: "Teaser and song sequencing. Schedule programmatic asset launches to peak on opening day." },
+    card3: { desc: "Smart creator retargeting engine with automated booking prompts for high-intent ticket buyers." }
+  },
+  rcm: {
+    card1: { title: "Practice Proximity Intel", desc: "Target local practices. Pinpoint healthcare facilities searching for billing optimization." },
+    card2: { title: "Consultation Schedules", desc: "Practitioner-convenient calendars. Secure billing discovery sessions directly inside practitioner CRM workflows." },
+    card3: { desc: "Smart practice diagnostics platform with automated compliance checks for practitioner onboarding." }
+  },
+  fnb: {
+    card1: { title: "Diner Location Geofencing", desc: "Local search capture. Instantly reach prospective diners within a 3-mile store radius." },
+    card2: { title: "Peak Dining Bookings", desc: "Automated dining reservations. Schedule dinner seats and capture pre-orders dynamically." },
+    card3: { desc: "Smart guest loyalty engine with automated promotional alerts tailored to dine-in history." }
+  },
+  retail: {
+    card1: { title: "Omnichannel Footfall Radar", desc: "Connect online ads to store visits. Track customers moving from search to real-world checkouts." },
+    card2: { title: "Restock Scheduling", desc: "Inventory-triggered ad calendars. Schedule ad budget spikes automatically when inventory is verified." },
+    card3: { desc: "Smart customer value optimization with automated catalog recommendations based on cart logs." }
+  }
+}
+
+// ── Mockup Section Content ────────────────────────────────────────────────────
+export interface MockupSectionCopy {
+  title: string
+  subtitle: string
+  desc: string
+}
+
+export const mockupSectionContent: Record<VerticalType, MockupSectionCopy> = {
+  general: {
+    title: "Unified Intelligence Hub",
+    subtitle: "Platform Command Center",
+    desc: "Replace disconnected tools with a single source of truth. The GeoDisha dashboard consolidates behavioral signals, geofenced attribution models, and conversion pathways. Run programmatic adjustments automatically based on real-time cohort value scores."
+  },
+  education: {
+    title: "Admissions & Counseling Radar",
+    subtitle: "Interactive Enrollment Monitor",
+    desc: "Track student enquiries, counselors' response times, and application stages in a unified lifecycle command panel. Identify counselor bottlenecks instantly and orchestrate automated sequences to capture student interest before competitors do."
+  },
+  film: {
+    title: "Box Office Momentum Panel",
+    subtitle: "Opening Weekend Acceleration Engine",
+    desc: "Monitor regional booking traction, trailer drop velocity, and live influencer ticket-correlation metrics. Automatically scale regional paid ad budgets across targeted cities to ensure maximum seat occupancy during key pre-release cycles."
+  },
+  rcm: {
+    title: "Practitioner Intake & CRM Sync",
+    subtitle: "HIPAA-Aligned Sales Platform",
+    desc: "Observe medical practitioner actions, billing diagnostics submissions, and practice profiling metrics securely. Route validated practice inquiries directly to specialized billing consultants while maintaining strict data pipelines."
+  },
+  fnb: {
+    title: "Peak Dining Discovery Command",
+    subtitle: "Diner Acquisition & Loyalty Hub",
+    desc: "Control your local geofencing limits, diner dining histories, and SMS/WhatsApp loyalty pushes from one dashboard. Measure restaurant table utilization and geofenced search-to-table return-on-ad-spend in real time."
+  },
+  retail: {
+    title: "Omnichannel Inventory & Ad Sync",
+    subtitle: "Revenue-First Retail Operations",
+    desc: "Verify physical store footfall counts, digital cart conversions, and geofenced branch product availability. Automatically direct online search traffic straight to physical checkouts while driving local inventory velocity."
+  }
+}
+

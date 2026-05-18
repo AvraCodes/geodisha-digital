@@ -10,6 +10,8 @@ import { CoreBelief } from '@/components/sections/core-belief'
 import { IntelligenceModel } from '@/components/sections/intelligence-model'
 import { Services } from '@/components/sections/services'
 import { Features } from '@/components/sections/features'
+import { SectionWithMockup } from '@/components/sections/section-with-mockup'
+import { InteractiveFeatures } from '@/components/sections/interactive-features'
 import { Nurturing } from '@/components/sections/nurturing'
 import { WhoWeWork } from '@/components/sections/who-we-work'
 import { Credibility } from '@/components/sections/credibility'
@@ -31,6 +33,8 @@ export default function SolutionPageClient({ verticalId }: { verticalId: Vertica
         <IntelligenceModel vertical={verticalId} />
         <Services vertical={verticalId} />
         <Features vertical={verticalId} />
+        <SectionWithMockup vertical={verticalId} />
+        <InteractiveFeatures vertical={verticalId} />
         <Nurturing vertical={verticalId} />
         <WhoWeWork vertical={verticalId} />
         <Credibility vertical={verticalId} />
