@@ -39,7 +39,7 @@ export function SectionWithMockup({
   const imageOrderClass = reverseLayout ? 'md:col-start-1' : ''
 
   return (
-    <section className="relative py-24 md:py-36 bg-black/40 overflow-hidden border-t border-white/5 z-10">
+    <section className="relative py-14 md:py-36 bg-black/40 overflow-hidden border-t border-white/5 z-10">
       
       {/* Glow Effects */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />

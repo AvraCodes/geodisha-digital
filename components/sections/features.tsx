@@ -15,7 +15,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
   const current = featuresContent[vertical]
 
   return (
-    <section id="features" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5 overflow-hidden">
+    <section id="features" className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5 overflow-hidden">
       <div className="max-w-7xl mx-auto relative z-10">
         
         {/* Section Header */}

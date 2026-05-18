@@ -193,33 +193,33 @@ export function DashboardMockup() {
   return (
     <div className="w-full h-full flex flex-col font-mono text-white select-none overflow-hidden bg-[#0a0a0f]">
       {/* ── top bar ───────────────────────────────────────────── */}
-      <div className="flex-none flex items-center justify-between px-4 py-2 border-b border-white/10 bg-[#0d0d14]">
-        <div className="flex items-center gap-3">
-          <div className="flex gap-1.5">
-            <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-            <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
-            <div className="w-2.5 h-2.5 rounded-full bg-green-400/80" />
+      <div className="flex-none flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-[#0d0d14]">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex gap-1.5 flex-none">
+            <div className="w-2 h-2 rounded-full bg-red-500/80" />
+            <div className="w-2 h-2 rounded-full bg-yellow-400/80" />
+            <div className="w-2 h-2 rounded-full bg-green-400/80" />
           </div>
-          <span className="text-[11px] text-white/40 tracking-widest uppercase">GeoDisha · Intelligence Command</span>
+          <span className="text-[10px] md:text-[11px] text-white/40 tracking-widest uppercase truncate">GeoDisha · Intelligence Command</span>
         </div>
-        <div className="flex items-center gap-4 text-[10px] text-white/30">
-          <span>Live · May 2026</span>
-          <span className="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30">● LIVE</span>
+        <div className="flex items-center gap-3 text-[9px] md:text-[10px] text-white/30 flex-none">
+          <span className="hidden sm:inline">Live · May 2026</span>
+          <span className="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold scale-90 md:scale-100">● LIVE</span>
         </div>
       </div>
 
       {/* ── body ──────────────────────────────────────────────── */}
-      <div className="flex-1 grid grid-cols-12 gap-0 min-h-0">
+      <div className="flex-1 flex flex-col md:grid md:grid-cols-12 gap-0 min-h-0 overflow-y-auto md:overflow-hidden">
 
-        {/* sidebar */}
-        <div className="col-span-2 border-r border-white/10 bg-[#0d0d14] flex flex-col py-3 gap-1 px-2 z-10">
+        {/* sidebar - horizontal tabs on mobile, vertical sidebar on desktop */}
+        <div className="flex-none md:col-span-2 border-b md:border-b-0 md:border-r border-white/10 bg-[#0d0d14] flex flex-row md:flex-col py-2 md:py-3 gap-1 px-3 md:px-2 z-10 overflow-x-auto md:overflow-x-visible scrollbar-none">
           {['Overview','Demand','Leads','Channels','Conversion','Reports'].map((item, i) => {
             const isActive = activeIndex === i
             return (
               <button
                 key={item}
                 onClick={() => setActiveIndex(i)}
-                className={`text-[10px] px-2 py-1.5 rounded cursor-pointer text-left transition-all duration-200 outline-none ${
+                className={`text-[9px] md:text-[10px] px-2.5 py-1.5 md:py-2 rounded cursor-pointer text-left transition-all duration-200 outline-none whitespace-nowrap md:whitespace-normal flex-none ${
                   isActive 
                     ? 'bg-orange-500/20 text-orange-400 border border-orange-500/30 shadow-[0_0_10px_rgba(249,115,22,0.15)] font-bold' 
                     : 'text-white/30 hover:text-white/60 hover:bg-white/5 border border-transparent'
@@ -232,10 +232,10 @@ export function DashboardMockup() {
         </div>
 
         {/* main content */}
-        <div className="col-span-10 flex flex-col min-h-0 overflow-hidden bg-[#09090e]">
+        <div className="flex-1 md:col-span-10 flex flex-col min-h-0 bg-[#09090e]">
 
-          {/* metric cards row */}
-          <div className="flex-none grid grid-cols-4 gap-px border-b border-white/10">
+          {/* metric cards row - grid-cols-2 on mobile, grid-cols-4 on desktop */}
+          <div className="flex-none grid grid-cols-2 md:grid-cols-4 gap-px border-b border-white/10">
             <AnimatePresence mode="wait">
               {current.metrics.map((m, i) => (
                 <motion.div
@@ -244,16 +244,16 @@ export function DashboardMockup() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ delay: i * 0.05, duration: 0.3 }}
-                  className="p-3 bg-[#0f0f18] border-r border-white/10 last:border-r-0"
+                  className="p-3 bg-[#0f0f18] border-r border-b md:border-b-0 border-white/10 last:border-r-0"
                 >
-                  <p className="text-[9px] text-white/40 mb-1 leading-tight">{m.label}</p>
-                  <div className="flex items-end justify-between">
-                    <span className="text-lg font-bold text-white leading-none">
-                      {m.value}<span className="text-[10px] font-normal text-white/50">{m.unit}</span>
+                  <p className="text-[8px] md:text-[9px] text-white/40 mb-1 leading-tight truncate">{m.label}</p>
+                  <div className="flex items-end justify-between gap-1">
+                    <span className="text-base md:text-lg font-bold text-white leading-none">
+                      {m.value}<span className="text-[9px] md:text-[10px] font-normal text-white/50">{m.unit}</span>
                     </span>
-                    <span className={`text-[9px] font-medium ${m.up ? 'text-orange-400' : 'text-red-400'}`}>{m.trend}</span>
+                    <span className={`text-[8px] md:text-[9px] font-medium ${m.up ? 'text-orange-400' : 'text-red-400'}`}>{m.trend}</span>
                   </div>
-                  <svg viewBox={`0 0 120 36`} className="w-full h-6 mt-1" preserveAspectRatio="none">
+                  <svg viewBox={`0 0 120 36`} className="w-full h-5 md:h-6 mt-1.5" preserveAspectRatio="none">
                     <polyline
                       points={sparkPoints(m.spark)}
                       fill="none"
@@ -269,13 +269,13 @@ export function DashboardMockup() {
             </AnimatePresence>
           </div>
 
-          {/* middle row */}
-          <div className="flex-1 grid grid-cols-5 gap-px min-h-0">
+          {/* middle row - vertical flex stack on mobile, horizontal grid on desktop */}
+          <div className="flex-1 flex flex-col md:grid md:grid-cols-5 gap-px min-h-0">
 
             {/* funnel */}
-            <div className="col-span-2 p-4 bg-[#0f0f18] border-r border-white/10 flex flex-col min-h-0">
-              <p className="text-[10px] text-white/40 uppercase tracking-widest mb-3">Lead Lifecycle Funnel</p>
-              <div className="flex-1 flex flex-col justify-center gap-2">
+            <div className="p-4 bg-[#0f0f18] border-b md:border-b-0 md:border-r border-white/10 flex flex-col min-h-[170px] md:min-h-0 md:col-span-2">
+              <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest mb-3">Lead Lifecycle Funnel</p>
+              <div className="flex-1 flex flex-col justify-center gap-1.5">
                 <AnimatePresence mode="wait">
                   {current.funnel.map((f, i) => (
                     <motion.div
@@ -287,24 +287,24 @@ export function DashboardMockup() {
                       className="flex items-center gap-2"
                     >
                       <div
-                        className="h-5 rounded-sm flex items-center px-2 transition-all duration-500"
-                        style={{ width: `${Math.max(f.pct, 8)}%`, backgroundColor: f.color + '33', borderLeft: `2px solid ${f.color}` }}
+                        className="h-4.5 rounded-sm flex items-center px-2 transition-all duration-500 min-w-0"
+                        style={{ width: `${Math.max(f.pct, 12)}%`, backgroundColor: f.color + '33', borderLeft: `2px solid ${f.color}` }}
                       >
-                        <span className="text-[8px] text-white/70 whitespace-nowrap overflow-hidden">{f.stage}</span>
+                        <span className="text-[7.5px] md:text-[8px] text-white/70 whitespace-nowrap overflow-hidden text-ellipsis">{f.stage}</span>
                       </div>
-                      <span className="text-[9px] text-white/40 flex-none">{f.value.toLocaleString()}</span>
+                      <span className="text-[8px] md:text-[9px] text-white/40 flex-none">{f.value.toLocaleString()}</span>
                     </motion.div>
                   ))}
                 </AnimatePresence>
               </div>
-              <p className="text-[9px] text-white/20 mt-2 pt-2 border-t border-white/10">No forced jumps. No assumption-based scoring.</p>
+              <p className="text-[7.5px] md:text-[9px] text-white/20 mt-2.5 pt-2 border-t border-white/10">No forced jumps. No assumption-based scoring.</p>
             </div>
 
             {/* channel table */}
-            <div className="col-span-3 p-4 bg-[#0f0f18] flex flex-col min-h-0">
-              <p className="text-[10px] text-white/40 uppercase tracking-widest mb-3">Channel Intelligence</p>
-              <div className="flex-1 overflow-hidden">
-                <table className="w-full text-[10px]">
+            <div className="p-4 bg-[#0f0f18] flex flex-col min-h-[220px] md:min-h-0 md:col-span-3">
+              <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest mb-3">Channel Intelligence</p>
+              <div className="flex-1 overflow-x-auto">
+                <table className="w-full text-[9px] md:text-[10px] min-w-[280px]">
                   <thead>
                     <tr className="border-b border-white/10">
                       <th className="text-left text-white/30 pb-2 font-normal">Channel</th>
@@ -324,14 +324,14 @@ export function DashboardMockup() {
                           transition={{ delay: i * 0.03, duration: 0.2 }}
                           className="border-b border-white/5"
                         >
-                          <td className="py-1.5 text-white/70 pr-3">
-                            <div className="flex items-center gap-1.5">
+                          <td className="py-1.5 text-white/70 pr-2 max-w-[90px] truncate">
+                            <div className="flex items-center gap-1.5 truncate">
                               {row.status === 'top' && <span className="w-1 h-1 rounded-full bg-orange-400 flex-none" />}
                               {row.channel}
                             </div>
                           </td>
-                          <td className="py-1.5 pr-3"><IntentBar value={row.intent} /></td>
-                          <td className="py-1.5 text-right text-orange-300">{row.leads}</td>
+                          <td className="py-1.5 pr-2"><IntentBar value={row.intent} /></td>
+                          <td className="py-1.5 text-right text-orange-300 font-bold">{row.leads}</td>
                           <td className="py-1.5 text-right text-white/50">{row.cpl}</td>
                         </motion.tr>
                       ))}
@@ -339,13 +339,13 @@ export function DashboardMockup() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-[9px] text-white/20 mt-2 pt-2 border-t border-white/10">{current.bottomText}</p>
+              <p className="text-[7.5px] md:text-[9px] text-white/20 mt-2.5 pt-2 border-t border-white/10 truncate">{current.bottomText}</p>
             </div>
           </div>
 
-          {/* bottom bar */}
-          <div className="flex-none flex items-center justify-between px-4 py-2 border-t border-white/10 bg-[#0d0d14]">
-            <div className="flex items-center gap-4">
+          {/* bottom bar - hide list on small viewports, center single note */}
+          <div className="flex-none flex items-center justify-between px-4 py-2.5 border-t border-white/10 bg-[#0d0d14]">
+            <div className="hidden md:flex items-center gap-4">
               {['Data → Intelligence', 'Intelligence → Strategy', 'Strategy → Execution', 'Execution → Outcomes'].map((step, i) => (
                 <div key={step} className="flex items-center gap-1.5">
                   <div className="w-1.5 h-1.5 rounded-full bg-orange-500" style={{ opacity: 1 - i * 0.2 }} />
@@ -353,7 +353,7 @@ export function DashboardMockup() {
                 </div>
               ))}
             </div>
-            <span className="text-[9px] text-orange-400/60">Analytics-First · Intelligence-Led</span>
+            <span className="text-[8.5px] md:text-[9px] text-orange-400/60 font-bold mx-auto md:mx-0">Analytics-First · Intelligence-Led</span>
           </div>
         </div>
       </div>

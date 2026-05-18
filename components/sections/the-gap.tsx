@@ -15,7 +15,7 @@ export function TheGap({ vertical = 'general' }: TheGapProps) {
   const current = gapContent[vertical]
 
   return (
-    <section id="approach" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
+    <section id="approach" className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <RevealSection>
           <AnimatePresence mode="wait">

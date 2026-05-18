@@ -15,7 +15,7 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
   const current = ctaContent[vertical]
 
   return (
-    <section className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5">
+    <section className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5">
       <div className="max-w-5xl mx-auto text-center">
         <RevealSection>
           <AnimatePresence mode="wait">

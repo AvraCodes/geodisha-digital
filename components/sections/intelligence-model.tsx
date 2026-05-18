@@ -35,7 +35,7 @@ export function IntelligenceModel({ vertical = 'general' }: IntelligenceModelPro
   }
 
   return (
-    <section id="intelligence-model" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
+    <section id="intelligence-model" className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <RevealSection>
           <AnimatePresence mode="wait">

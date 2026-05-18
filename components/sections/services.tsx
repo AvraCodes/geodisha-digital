@@ -36,7 +36,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
   }
 
   return (
-    <section id="services" className="relative py-24 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden border-t border-white/5">
+    <section id="services" className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden border-t border-white/5">
       <div className="max-w-7xl mx-auto relative z-10">
         <RevealSection>
           <AnimatePresence mode="wait">

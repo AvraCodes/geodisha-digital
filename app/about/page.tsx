@@ -115,8 +115,8 @@ export default function AboutPage() {
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-zinc-400">Call Us</h4>
-                    <a href="tel:+15550192834" className="text-base font-light text-white hover:text-orange-400 transition-colors">
-                      +1 (555) 019-2834
+                    <a href="tel:+918637373116" className="text-base font-light text-white hover:text-orange-400 transition-colors">
+                      +91 8637373116
                     </a>
                   </div>
                 </div>
@@ -128,7 +128,7 @@ export default function AboutPage() {
                   <div>
                     <h4 className="text-sm font-semibold text-zinc-400">Office Location</h4>
                     <p className="text-base font-light text-white">
-                      Silicon Valley, CA
+                      Kolkata, West Bengal, India
                     </p>
                   </div>
                 </div>

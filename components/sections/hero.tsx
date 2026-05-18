@@ -241,7 +241,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                   </div>
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-none">
+                <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.1] sm:leading-none">
                   {current.headline[0]} <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">
                     {current.headline[1]}
@@ -319,12 +319,14 @@ export function Hero({ selectedVertical }: HeroProps) {
 
                     <div className="h-px w-full bg-white/10 mb-6" />
 
-                    {/* Mini Stats Grid */}
-                    <div className="grid grid-cols-5 gap-2 items-center text-center">
+                    {/* Mini Stats Grid - Stacks vertically on mobile, horizontally on tablet/desktop */}
+                    <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4 sm:gap-2 items-center text-center">
                       <StatItem value={current.stat1Val} label={current.stat1Label} />
-                      <div className="w-px h-8 bg-white/10 mx-auto" />
+                      <div className="hidden sm:block w-px h-8 bg-white/10 mx-auto" />
+                      <div className="sm:hidden w-full h-px bg-white/10" />
                       <StatItem value={current.stat2Val} label={current.stat2Label} />
-                      <div className="w-px h-8 bg-white/10 mx-auto" />
+                      <div className="hidden sm:block w-px h-8 bg-white/10 mx-auto" />
+                      <div className="sm:hidden w-full h-px bg-white/10" />
                       <StatItem value={current.stat3Val} label={current.stat3Label} />
                     </div>
 

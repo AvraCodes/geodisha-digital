@@ -36,9 +36,9 @@ const data = {
     livechat: '/about#contact',
   },
   contact: {
-    email: 'hello@geodisha.com',
-    phone: '+1 (555) 019-2834',
-    address: 'Silicon Valley, CA',
+    email: 'hello@geodishadigital.com',
+    phone: '+91 8637373116',
+    address: 'Kolkata, West Bengal, India',
   },
   company: {
     name: 'GeoDisha Digital',
@@ -84,12 +84,12 @@ const contactInfo = [
 
 export function Footer() {
   return (
-    <footer className="bg-zinc-950/40 border-t border-white/5 mt-24 w-full place-self-end rounded-t-3xl relative z-10 overflow-hidden font-sans">
+    <footer className="bg-zinc-950/40 border-t border-white/5 mt-16 w-full place-self-end rounded-t-3xl relative z-10 overflow-hidden font-sans">
       
       {/* Decorative Aura Background */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
 
-      <div className="mx-auto max-w-screen-xl px-6 pt-16 pb-12 sm:px-8 lg:px-12 lg:pt-20 lg:pb-16 relative z-10">
+      <div className="mx-auto max-w-screen-xl px-6 pt-12 pb-6 sm:px-8 lg:px-12 lg:pt-14 lg:pb-8 relative z-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           
           {/* Brand Info */}
@@ -125,12 +125,12 @@ export function Footer() {
           </div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2 lg:pt-8">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2 lg:pt-3">
             
             {/* Column 1: About */}
             <div className="text-center sm:text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">About Us</p>
-              <ul className="mt-6 space-y-4 text-sm">
+              <ul className="mt-6 space-y-3 text-sm">
                 {aboutLinks.map(({ text, href }) => (
                   <li key={text}>
                     <Link
@@ -147,7 +147,7 @@ export function Footer() {
             {/* Column 2: Solutions */}
             <div className="text-center sm:text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Solutions</p>
-              <ul className="mt-6 space-y-4 text-sm">
+              <ul className="mt-6 space-y-3 text-sm">
                 {serviceLinks.map(({ text, href }) => (
                   <li key={text}>
                     <Link
@@ -164,7 +164,7 @@ export function Footer() {
             {/* Column 3: Help */}
             <div className="text-center sm:text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Helpful Links</p>
-              <ul className="mt-6 space-y-4 text-sm">
+              <ul className="mt-6 space-y-3 text-sm">
                 {helpfulLinks.map(({ text, href, hasIndicator }) => (
                   <li key={text}>
                     <Link
@@ -194,7 +194,7 @@ export function Footer() {
             {/* Column 4: Contact */}
             <div className="text-center sm:text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Contact Us</p>
-              <ul className="mt-6 space-y-4 text-sm">
+              <ul className="mt-6 space-y-3 text-sm">
                 {contactInfo.map(({ icon: Icon, text, isAddress }) => (
                   <li key={text}>
                     <div className="flex items-center justify-center gap-2 sm:justify-start">
@@ -217,7 +217,7 @@ export function Footer() {
         </div>
 
         {/* Footer Base */}
-        <div className="mt-16 border-t border-white/5 pt-8">
+        <div className="mt-10 border-t border-white/5 pt-6">
           <div className="text-center sm:flex sm:justify-between sm:text-left">
             <p className="text-xs text-zinc-500 font-light">
               <span className="block sm:inline">All rights reserved.</span>
