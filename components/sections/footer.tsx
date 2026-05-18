@@ -89,27 +89,27 @@ export function Footer() {
       {/* Decorative Aura Background */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
 
-      <div className="mx-auto max-w-screen-xl px-6 pt-16 pb-8 sm:px-8 lg:px-12 lg:pt-24 relative z-10">
+      <div className="mx-auto max-w-screen-xl px-6 pt-16 pb-12 sm:px-8 lg:px-12 lg:pt-20 lg:pb-16 relative z-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           
           {/* Brand Info */}
-          <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <Link href="/" className="flex items-center gap-3">
+          <div className="flex flex-col items-center sm:items-start text-center sm:text-left justify-start">
+            <Link href="/" className="flex items-center">
               <Image
                 src={data.company.logo}
                 alt="GeoDisha logo"
                 width={500}
                 height={150}
                 loading="lazy"
-                className="h-32 w-auto object-contain brightness-115"
+                className="h-32 w-auto object-contain brightness-115 -ml-4" // slight offset correction for branding alignment
               />
             </Link>
 
-            <p className="text-zinc-400 mt-6 max-w-md text-sm leading-relaxed font-light sm:max-w-xs">
+            <p className="text-zinc-400 mt-2 max-w-md text-sm leading-relaxed font-light sm:max-w-xs">
               {data.company.description}
             </p>
 
-            <ul className="mt-8 flex justify-center gap-6 sm:justify-start">
+            <ul className="mt-6 flex justify-center gap-6 sm:justify-start">
               {socialLinks.map(({ icon: Icon, label, href }) => (
                 <li key={label}>
                   <Link
@@ -125,16 +125,16 @@ export function Footer() {
           </div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2 lg:pt-8">
             
             {/* Column 1: About */}
             <div className="text-center sm:text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">About Us</p>
-              <ul className="mt-6 space-y-3.5 text-sm">
+              <ul className="mt-6 space-y-4 text-sm">
                 {aboutLinks.map(({ text, href }) => (
                   <li key={text}>
                     <Link
-                      className="text-zinc-400 hover:text-white hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.4)] transition-all duration-300 ease-out font-light block w-fit mx-auto sm:mx-0"
+                      className="text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)] transition-all duration-300 font-light block w-fit mx-auto sm:mx-0"
                       href={href}
                     >
                       {text}
@@ -147,11 +147,11 @@ export function Footer() {
             {/* Column 2: Solutions */}
             <div className="text-center sm:text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Solutions</p>
-              <ul className="mt-6 space-y-3.5 text-sm">
+              <ul className="mt-6 space-y-4 text-sm">
                 {serviceLinks.map(({ text, href }) => (
                   <li key={text}>
                     <Link
-                      className="text-zinc-400 hover:text-white hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.4)] transition-all duration-300 ease-out font-light block w-fit mx-auto sm:mx-0"
+                      className="text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)] transition-all duration-300 font-light block w-fit mx-auto sm:mx-0"
                       href={href}
                     >
                       {text}
@@ -164,19 +164,19 @@ export function Footer() {
             {/* Column 3: Help */}
             <div className="text-center sm:text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Helpful Links</p>
-              <ul className="mt-6 space-y-3.5 text-sm">
+              <ul className="mt-6 space-y-4 text-sm">
                 {helpfulLinks.map(({ text, href, hasIndicator }) => (
                   <li key={text}>
                     <Link
                       href={href}
                       className={cn(
-                        "transition-all duration-300 ease-out font-light block w-fit mx-auto sm:mx-0",
+                        "transition-all duration-300 font-light block w-fit mx-auto sm:mx-0",
                         hasIndicator
-                          ? 'group flex justify-center gap-1.5 sm:justify-start items-center hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.4)]'
-                          : 'text-zinc-400 hover:text-white hover:scale-105 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.4)]'
+                          ? 'group flex justify-center gap-1.5 sm:justify-start items-center hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)]'
+                          : 'text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)]'
                       )}
                     >
-                      <span className="text-zinc-400 group-hover:text-white transition-colors duration-300">
+                      <span className="text-zinc-400 group-hover:text-orange-400 transition-colors duration-300">
                         {text}
                       </span>
                       {hasIndicator && (
@@ -194,7 +194,7 @@ export function Footer() {
             {/* Column 4: Contact */}
             <div className="text-center sm:text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Contact Us</p>
-              <ul className="mt-6 space-y-3.5 text-sm">
+              <ul className="mt-6 space-y-4 text-sm">
                 {contactInfo.map(({ icon: Icon, text, isAddress }) => (
                   <li key={text}>
                     <div className="flex items-center justify-center gap-2 sm:justify-start">
