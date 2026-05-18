@@ -1,4 +1,5 @@
 import {
+  Dribbble,
   Facebook,
   Github,
   Instagram,
@@ -6,79 +7,72 @@ import {
   MapPin,
   Phone,
   Twitter,
-  Linkedin,
 } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 const data = {
-  facebookLink: 'https://facebook.com',
-  instaLink: 'https://instagram.com',
-  twitterLink: 'https://twitter.com',
-  linkedinLink: 'https://linkedin.com',
-  githubLink: 'https://github.com',
+  facebookLink: 'https://facebook.com/mvpblocks',
+  instaLink: 'https://instagram.com/mvpblocks',
+  twitterLink: 'https://twitter.com/mvpblocks',
+  githubLink: 'https://github.com/mvpblocks',
+  dribbbleLink: 'https://dribbble.com/mvpblocks',
   services: {
-    education: '/solutions/education',
-    entertainment: '/solutions/entertainment',
-    healthcare: '/solutions/healthcare',
-    retail: '/solutions/retail',
-    fnb: '/solutions/food-and-beverage',
+    webdev: '/web-development',
+    webdesign: '/web-design',
+    marketing: '/marketing',
+    googleads: '/google-ads',
   },
   about: {
-    approach: '/approach',
-    intelligence: '/intelligence',
-    aboutUs: '/about',
-    contact: '/about#contact',
+    history: '/company-history',
+    team: '/meet-the-team',
+    handbook: '/employee-handbook',
+    careers: '/careers',
   },
   help: {
-    faqs: '/about#contact',
-    support: '/about#contact',
-    livechat: '/about#contact',
+    faqs: '/faqs',
+    support: '/support',
+    livechat: '/live-chat',
   },
   contact: {
-    email: 'hello@geodishadigital.com',
-    phone: '+1 (555) 019-2834',
-    address: 'Silicon Valley, CA',
+    email: 'hello@mvpblocks.com',
+    phone: '+91 8637373116',
+    address: 'Kolkata, West Bengal, India',
   },
   company: {
-    name: 'GeoDisha Digital',
+    name: 'Mvpblocks',
     description:
-      'Programmatic B2B geofencing and demand generation engines. We consolidate behavioral telemetry into predictable closed-loop sales pathways.',
-    logo: '/geodisha-logo.png',
+      'Building beautiful and functional web experiences with modern technologies. We help startups and businesses create their digital presence.',
+    logo: '/logo.webp',
   },
 };
 
 const socialLinks = [
-  { icon: LinkedInIcon, label: 'LinkedIn', href: data.linkedinLink },
-  { icon: Twitter, label: 'Twitter', href: data.twitterLink },
+  { icon: Facebook, label: 'Facebook', href: data.facebookLink },
   { icon: Instagram, label: 'Instagram', href: data.instaLink },
+  { icon: Twitter, label: 'Twitter', href: data.twitterLink },
   { icon: Github, label: 'GitHub', href: data.githubLink },
+  { icon: Dribbble, label: 'Dribbble', href: data.dribbbleLink },
 ];
 
-function LinkedInIcon(props: React.ComponentProps<'svg'>) {
-  return <Linkedin {...props} />;
-}
-
 const aboutLinks = [
-  { text: 'Our Approach', href: data.about.approach },
-  { text: 'Intelligence Model', href: data.about.intelligence },
-  { text: 'About GeoDisha', href: data.about.aboutUs },
-  { text: 'Careers & Team', href: data.about.aboutUs },
+  { text: 'Company History', href: data.about.history },
+  { text: 'Meet the Team', href: data.about.team },
+  { text: 'Employee Handbook', href: data.about.handbook },
+  { text: 'Careers', href: data.about.careers },
 ];
 
 const serviceLinks = [
-  { text: 'Higher Education solutions', href: data.services.education },
-  { text: 'Film & Entertainment', href: data.services.entertainment },
-  { text: 'Healthcare & RCM Rader', href: data.services.healthcare },
-  { text: 'Retail Brands Footfall', href: data.services.retail },
-  { text: 'Food & Beverage Geofence', href: data.services.fnb },
+  { text: 'Web Development', href: data.services.webdev },
+  { text: 'Web Design', href: data.services.webdesign },
+  { text: 'Marketing', href: data.services.marketing },
+  { text: 'Google Ads', href: data.services.googleads },
 ];
 
 const helpfulLinks = [
-  { text: 'Platform FAQs', href: data.help.faqs },
-  { text: 'Customer Support', href: data.help.support },
-  { text: 'Live Agent Chat', href: data.help.livechat, hasIndicator: true },
+  { text: 'FAQs', href: data.help.faqs },
+  { text: 'Support', href: data.help.support },
+  { text: 'Live Chat', href: data.help.livechat, hasIndicator: true },
 ];
 
 const contactInfo = [
@@ -89,7 +83,7 @@ const contactInfo = [
 
 export function Footer() {
   return (
-    <footer className="bg-black/90 border-t border-white/5 mt-24 w-full place-self-end rounded-t-3xl relative z-10 overflow-hidden font-sans">
+    <footer className="bg-zinc-950/40 border-t border-white/5 mt-24 w-full place-self-end rounded-t-3xl relative z-10 overflow-hidden font-sans">
       
       {/* Decorative Aura Background */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
@@ -101,10 +95,13 @@ export function Footer() {
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
             <Link href="/" className="flex items-center gap-3">
               <img
-                src={data.company.logo}
-                alt="GeoDisha logo"
-                className="h-10 w-auto object-contain brightness-110"
+                src={data.company.logo || '/placeholder.svg'}
+                alt="logo"
+                className="h-10 w-auto object-contain brightness-115 rounded-full"
               />
+              <span className="text-2xl font-bold tracking-tight text-white">
+                {data.company.name}
+              </span>
             </Link>
 
             <p className="text-zinc-400 mt-6 max-w-md text-sm leading-relaxed font-light sm:max-w-xs">
@@ -148,7 +145,7 @@ export function Footer() {
 
             {/* Column 2: Services */}
             <div className="text-center sm:text-left">
-              <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Solutions</p>
+              <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Our Services</p>
               <ul className="mt-6 space-y-3.5 text-sm">
                 {serviceLinks.map(({ text, href }) => (
                   <li key={text}>
