@@ -88,77 +88,118 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
               />
             </CardHeader>
 
-            {/* Professional Grid District Map Canvas */}
-            <div className="relative flex-1 min-h-[300px] flex flex-col justify-between p-6 select-none overflow-hidden bg-black/40 border-t border-white/5">
+            {/* Real-time Circular Sweeping Radar Scope Dashboard */}
+            <div className="relative flex-1 min-h-[340px] flex flex-col justify-between p-6 select-none overflow-hidden bg-black/50 border-t border-white/5">
               
               {/* Map grid lines overlay */}
-              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
               
-              {/* Precision SVG district roads & geofence paths */}
-              <div className="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none">
-                <svg className="w-full h-full p-4" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  {/* District block outlines */}
-                  <rect x="30" y="40" width="80" height="60" rx="4" stroke="rgba(255,255,255,0.15)" strokeWidth="1" strokeDasharray="3 3" />
-                  <rect x="290" y="30" width="80" height="90" rx="4" stroke="rgba(255,255,255,0.15)" strokeWidth="1" strokeDasharray="3 3" />
-                  <rect x="40" y="200" width="120" height="70" rx="4" stroke="rgba(255,255,255,0.15)" strokeWidth="1" strokeDasharray="3 3" />
-
-                  {/* Primary Transit Corridors */}
-                  <path d="M 0 150 L 400 150" stroke="rgba(249,115,22,0.1)" strokeWidth="4" />
-                  <path d="M 180 0 L 180 300" stroke="rgba(249,115,22,0.1)" strokeWidth="4" />
-
-                  {/* Active Geofence Polygon boundary */}
-                  <polygon 
-                    points="120,80 280,60 320,220 150,240" 
-                    fill="rgba(249,115,22,0.03)" 
-                    stroke="rgba(249,115,22,0.4)" 
-                    strokeWidth="1.5" 
-                    strokeDasharray="4 4"
-                  />
+              {/* Concentric Radar Grid Circles and Crosshairs */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40">
+                <div className="relative w-[280px] h-[280px] flex items-center justify-center">
+                  {/* Grid concentric rings */}
+                  <div className="absolute w-[280px] h-[280px] rounded-full border border-orange-500/10 border-dashed" />
+                  <div className="absolute w-[200px] h-[200px] rounded-full border border-orange-500/15" />
+                  <div className="absolute w-[120px] h-[120px] rounded-full border border-orange-500/20 border-dashed" />
+                  <div className="absolute w-[40px] h-[40px] rounded-full border border-orange-500/30" />
                   
-                  {/* Connecting signal telemetry line */}
-                  <path d="M 120 80 Q 200 150 320 220" stroke="rgba(249,115,22,0.2)" strokeWidth="1" strokeDasharray="2 2" />
-                </svg>
+                  {/* Axis Crosshairs */}
+                  <div className="absolute top-0 bottom-0 w-px bg-orange-500/10" />
+                  <div className="absolute left-0 right-0 h-px bg-orange-500/10" />
+                  
+                  {/* Shaded Active Geofence Area Polygon on the radar */}
+                  <svg className="absolute w-full h-full" viewBox="0 0 280 280">
+                    <polygon 
+                      points="60,90 190,70 220,180 110,210" 
+                      fill="rgba(249,115,22,0.04)" 
+                      stroke="rgba(249,115,22,0.3)" 
+                      strokeWidth="1.5" 
+                      strokeDasharray="4 4"
+                    />
+                  </svg>
+                </div>
               </div>
 
-              {/* District Zone Labels */}
-              <div className="absolute top-8 left-8 text-[9px] font-mono tracking-widest text-zinc-500 uppercase">ZONE A_CORE</div>
-              <div className="absolute bottom-8 right-8 text-[9px] font-mono tracking-widest text-zinc-500 uppercase">ZONE B_RURAL</div>
+              {/* Conic Gradient Radar Sweeping Beam */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-60">
+                <div className="w-[280px] h-[280px] rounded-full bg-[conic-gradient(from_0deg,rgba(249,115,22,0.25)_0deg,transparent_120deg)] animate-[spin_5s_linear_infinite]" />
+              </div>
 
-              {/* Precision devices floating in geofenced area */}
+              {/* District Zone Labels & Live Telemetry Coordinates */}
+              <div className="absolute top-4 left-4 flex flex-col gap-0.5">
+                <div className="text-[9px] font-mono tracking-widest text-zinc-500 uppercase">SYS_STATUS: ACTIVE</div>
+                <div className="text-[8px] font-mono text-zinc-600">RANGE_LIMIT: 5.0 KM</div>
+              </div>
+              <div className="absolute top-4 right-4 flex flex-col items-end gap-0.5">
+                <div className="text-[9px] font-mono tracking-widest text-zinc-500 uppercase">LAT: 37.7749</div>
+                <div className="text-[8px] font-mono text-zinc-600">LNG: -122.4194</div>
+              </div>
+
+              {/* Dynamic Target Blips in Geofenced Area */}
               <div className="relative w-full h-[220px] flex items-center justify-center">
                 
-                {/* Geofence anchor A */}
+                {/* Target A: Enterprise HQ / Tag 0 */}
                 <motion.div
-                  animate={{ y: [0, -4, 0] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute top-1/4 left-1/3 flex flex-col items-center gap-1 z-10"
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute top-1/4 left-[60%] flex flex-col items-start gap-1 z-10"
                 >
-                  <div className="flex items-center gap-2 px-2 py-0.5 rounded border border-orange-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping" />
-                    <span className="text-[9px] text-orange-400 font-mono font-bold tracking-wider">{activeTags[0]}</span>
+                  <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-orange-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] backdrop-blur-md animate-[pulse_3s_infinite]">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
+                    </span>
+                    <div className="flex flex-col">
+                      <span className="text-[9px] text-orange-400 font-mono font-bold tracking-wider leading-none">{activeTags[0]}</span>
+                      <span className="text-[7px] text-zinc-500 font-mono leading-none mt-0.5">MATCH: 98% SCORE</span>
+                    </div>
                   </div>
-                  <div className="h-4 w-px bg-orange-500/30" />
                 </motion.div>
 
-                {/* Geofence anchor B */}
+                {/* Target B: High-Intent IP / Tag 1 */}
                 <motion.div
-                  animate={{ y: [0, 4, 0] }}
-                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                  className="absolute bottom-1/4 right-1/3 flex flex-col items-center gap-1 z-10"
+                  animate={{ scale: [1, 1.05, 1] }}
+                  transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                  className="absolute bottom-1/4 left-1/4 flex flex-col items-start gap-1 z-10"
                 >
-                  <div className="flex items-center gap-2 px-2 py-0.5 rounded border border-emerald-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="text-[9px] text-emerald-400 font-mono font-bold tracking-wider">{activeTags[1]}</span>
+                  <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-emerald-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] backdrop-blur-md animate-[pulse_2.5s_infinite]">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <div className="flex flex-col">
+                      <span className="text-[9px] text-emerald-400 font-mono font-bold tracking-wider leading-none">{activeTags[1]}</span>
+                      <span className="text-[7px] text-zinc-500 font-mono leading-none mt-0.5">ROUTE: CRM_SYNC</span>
+                    </div>
                   </div>
-                  <div className="h-4 w-px bg-emerald-500/30" />
                 </motion.div>
 
-                {/* Central server hub node */}
+                {/* Target C: CRM Sync Match / Tag 2 */}
+                {activeTags[2] && (
+                  <motion.div
+                    animate={{ scale: [1, 1.05, 1] }}
+                    transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                    className="absolute top-1/3 left-[15%] flex flex-col items-start gap-1 z-10"
+                  >
+                    <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-blue-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] backdrop-blur-md animate-[pulse_3.5s_infinite]">
+                      <span className="relative flex h-2 w-2">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                      </span>
+                      <div className="flex flex-col">
+                        <span className="text-[9px] text-blue-400 font-mono font-bold tracking-wider leading-none">{activeTags[2]}</span>
+                        <span className="text-[7px] text-zinc-500 font-mono leading-none mt-0.5">STATUS: CAPTURED</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Central server hub node (Center of the radar) */}
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
-                  <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/40 flex items-center justify-center shadow-[0_0_15px_rgba(249,115,22,0.2)]">
-                    <MapIcon className="w-4 h-4 text-orange-400" />
+                  <div className="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/40 flex items-center justify-center shadow-[0_0_20px_rgba(249,115,22,0.3)]">
+                    <MapIcon className="w-5 h-5 text-orange-400" />
                   </div>
-                  <span className="text-[8px] font-mono text-zinc-500 mt-1 uppercase tracking-widest">MAP_SERVER</span>
+                  <span className="text-[8px] font-mono text-zinc-400 mt-1.5 uppercase tracking-widest bg-black/75 px-1.5 py-0.5 rounded border border-white/5">MAP_SERVER</span>
                 </div>
               </div>
 
