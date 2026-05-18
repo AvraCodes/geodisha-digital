@@ -93,14 +93,14 @@ export function Navigation() {
   }, []);
 
   const logoElement = (
-    <Link href="/" className="h-16 flex items-center shrink-0 relative">
+    <Link href="/" className="h-20 flex items-center shrink-0 relative">
       <Image
         src="/geodisha-logo.png"
         alt="GeoDisha logo"
         width={400}
         height={120}
         loading="eager"
-        className="h-16 w-auto object-contain brightness-115 transition-all duration-300 scale-[1.1]"
+        className="h-20 w-auto object-contain brightness-115 transition-all duration-300 scale-[1.2]"
         priority
       />
     </Link>
@@ -153,8 +153,8 @@ export function Navigation() {
         "transition-[border-radius] duration-300 ease-in-out"
       )}
     >
-      {/* Set explicit h-16 on the row container */}
-      <div className="flex items-center justify-between w-full h-16 gap-x-8 lg:gap-x-12">
+      {/* Set explicit h-20 on the row container */}
+      <div className="flex items-center justify-between w-full h-20 gap-x-8 lg:gap-x-12">
         <div className="flex items-center h-full">
            {logoElement}
         </div>
