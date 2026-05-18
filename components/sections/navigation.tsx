@@ -93,14 +93,14 @@ export function Navigation() {
   }, []);
 
   const logoElement = (
-    <Link href="/" className="flex items-center gap-3 shrink-0 py-1">
+    <Link href="/" className="h-16 flex items-center shrink-0 relative">
       <Image
         src="/geodisha-logo.png"
         alt="GeoDisha logo"
-        width={360}
-        height={110}
+        width={400}
+        height={120}
         loading="eager"
-        className="h-10 md:h-12 w-auto object-contain brightness-115 transition-all duration-300"
+        className="h-16 w-auto object-contain brightness-115 transition-all duration-300 scale-[1.1]"
         priority
       />
     </Link>
@@ -146,15 +146,16 @@ export function Navigation() {
       className={cn(
         "fixed top-6 left-1/2 z-50",
         "flex flex-col items-center",
-        "px-8 py-3.5 backdrop-blur-xl",
+        "px-8 py-0 backdrop-blur-xl", // No top/bottom padding to let logo touch the edges!
         headerShapeClass,
         "border border-white/10 bg-black/60 shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
         "w-[calc(100%-2rem)] md:w-full md:max-w-5xl lg:max-w-6xl",
         "transition-[border-radius] duration-300 ease-in-out"
       )}
     >
-      <div className="flex items-center justify-between w-full gap-x-8 lg:gap-x-12">
-        <div className="flex items-center">
+      {/* Set explicit h-16 on the row container */}
+      <div className="flex items-center justify-between w-full h-16 gap-x-8 lg:gap-x-12">
+        <div className="flex items-center h-full">
            {logoElement}
         </div>
 
@@ -204,7 +205,7 @@ export function Navigation() {
           ))}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-3 shrink-0">
+        <div className="hidden sm:flex items-center gap-3 shrink-0 h-full">
           {loginButtonElement}
           {signupButtonElement}
         </div>
@@ -219,7 +220,7 @@ export function Navigation() {
       </div>
 
       <div className={`md:hidden flex flex-col items-center w-full transition-all ease-in-out duration-300 overflow-hidden
-                       ${isOpen ? 'max-h-[1000px] opacity-100 pt-4' : 'max-h-0 opacity-0 pt-0 pointer-events-none'}`}>
+                       ${isOpen ? 'max-h-[1000px] opacity-100 pt-4 pb-6' : 'max-h-0 opacity-0 pt-0 pb-0 pointer-events-none'}`}>
         <nav className="flex flex-col items-center space-y-4 text-base w-full">
           {navLinksData.map((link) => (
             <Link key={link.href} href={link.href} onClick={() => setIsOpen(false)} className="text-zinc-300 hover:text-white transition-colors w-full text-center py-1">
