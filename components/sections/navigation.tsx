@@ -38,12 +38,17 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [headerShapeClass, setHeaderShapeClass] = useState('rounded-full');
+  const [isVisible, setIsVisible] = useState(true);
+  
   const shapeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const lastScrollY = useRef(0);
 
+  // Toggle mobile menu
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
 
+  // Shape animation transition logic
   useEffect(() => {
     if (shapeTimeoutRef.current) {
       clearTimeout(shapeTimeoutRef.current);
@@ -64,15 +69,38 @@ export function Navigation() {
     };
   }, [isOpen]);
 
+  // Smart Hide-on-Scroll Down, Show-on-Scroll Up behavior
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      // Ignore very small scroll movements to prevent stuttering
+      if (Math.abs(currentScrollY - lastScrollY.current) < 5) return;
+
+      if (currentScrollY > lastScrollY.current && currentScrollY > 80) {
+        // Scrolling down & past threshold - hide navbar
+        setIsVisible(false);
+      } else {
+        // Scrolling up - show navbar
+        setIsVisible(true);
+      }
+      
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const logoElement = (
-    <Link href="/" className="flex items-center gap-3 shrink-0 py-1">
+    <Link href="/" className="flex items-center gap-3 shrink-0 py-0.5">
       <Image
         src="/geodisha-logo.png"
         alt="GeoDisha logo"
-        width={400}
-        height={120}
+        width={480}
+        height={140}
         loading="eager"
-        className="h-14 md:h-16 w-auto object-contain brightness-115 transition-all duration-300"
+        className="h-16 md:h-20 w-auto object-contain brightness-115 transition-all duration-300"
         priority
       />
     </Link>
@@ -88,7 +116,7 @@ export function Navigation() {
 
   const loginButtonElement = (
     <Link href="/about#contact" className="w-full sm:w-auto shrink-0 flex items-center">
-      <button className="px-5 py-2 text-xs font-mono font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-zinc-300 rounded-full hover:border-orange-500/50 hover:text-white hover:bg-orange-500/10 transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
+      <button className="px-4.5 py-2 text-xs font-mono font-bold tracking-wider uppercase border border-white/10 bg-white/5 text-zinc-300 rounded-full hover:border-orange-500/50 hover:text-white hover:bg-orange-500/10 transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
         LogIn
       </button>
     </Link>
@@ -96,14 +124,14 @@ export function Navigation() {
 
   const signupButtonElement = (
     <div className="relative group w-full sm:w-auto shrink-0 flex items-center">
-       <div className="absolute inset-0 -m-1.5 rounded-full
+       <div className="absolute inset-0 -m-1 rounded-full
                      hidden sm:block
                      bg-orange-500
                      opacity-25 filter blur-md pointer-events-none
                      transition-all duration-300 ease-out
-                     group-hover:opacity-40 group-hover:blur-lg group-hover:-m-2.5"></div>
+                     group-hover:opacity-40 group-hover:blur-lg group-hover:-m-2"></div>
        <Link href="/about#contact" className="w-full sm:w-auto">
-         <button className="relative z-10 px-6 py-2.5 text-xs font-mono font-bold tracking-wider uppercase text-black bg-gradient-to-br from-orange-400 to-amber-500 rounded-full hover:from-orange-500 hover:to-amber-600 shadow-[0_0_15px_rgba(249,115,22,0.3)] transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
+         <button className="relative z-10 px-5 py-2 text-xs font-mono font-bold tracking-wider uppercase text-black bg-gradient-to-br from-orange-400 to-amber-500 rounded-full hover:from-orange-500 hover:to-amber-600 shadow-[0_0_15px_rgba(249,115,22,0.3)] transition-all duration-300 w-full sm:w-auto whitespace-nowrap">
            Signup
          </button>
        </Link>
@@ -111,26 +139,30 @@ export function Navigation() {
   );
 
   return (
-    <header className={cn(
-      "fixed top-6 left-1/2 transform -translate-x-1/2 z-50",
-      "flex flex-col items-center",
-      "px-8 py-3.5 backdrop-blur-xl",
-      headerShapeClass,
-      "border border-white/10 bg-black/60 shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
-      "w-[calc(100%-2rem)] md:w-fit md:min-w-[960px] lg:min-w-[1080px] xl:min-w-[1200px]",
-      "transition-all duration-300 ease-in-out"
-    )}>
-
-      <div className="flex items-center justify-between w-full gap-x-8 sm:gap-x-12">
+    <motion.header 
+      initial={{ y: 0, x: "-50%" }}
+      animate={{ y: isVisible ? 0 : -140, x: "-50%" }}
+      transition={{ duration: 0.35, ease: "easeInOut" }}
+      className={cn(
+        "fixed top-6 left-1/2 z-50",
+        "flex flex-col items-center",
+        "px-6 py-2.5 backdrop-blur-xl",
+        headerShapeClass,
+        "border border-white/10 bg-black/60 shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
+        "w-[calc(100%-2rem)] md:w-fit md:max-w-4xl lg:max-w-5xl",
+        "transition-[border-radius] duration-300 ease-in-out"
+      )}
+    >
+      <div className="flex items-center justify-between w-full gap-x-6 lg:gap-x-8">
         <div className="flex items-center">
            {logoElement}
         </div>
 
-        <nav className="hidden md:flex items-center space-x-6 text-sm">
+        <nav className="hidden md:flex items-center space-x-5 text-sm">
           {/* Render Home link */}
           <AnimatedNavLink href="/">Home</AnimatedNavLink>
 
-          {/* Solutions Dropdown Menu aligned perfectly with h-8 height */}
+          {/* Solutions Dropdown Menu */}
           <div 
             className="relative h-8 flex items-center group cursor-pointer"
             onMouseEnter={() => setIsDropdownOpen(true)}
@@ -172,7 +204,7 @@ export function Navigation() {
           ))}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-3.5 shrink-0">
+        <div className="hidden sm:flex items-center gap-2.5 shrink-0">
           {loginButtonElement}
           {signupButtonElement}
         </div>
@@ -213,6 +245,6 @@ export function Navigation() {
           {signupButtonElement}
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

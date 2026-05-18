@@ -1,9 +1,9 @@
 'use client'
 
-import React, { ReactNode } from 'react'
+import React, { useState, useEffect, ReactNode } from 'react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { Calendar, LucideIcon, MapIcon, Eye, Target, Zap, PhoneCall, Shield, Users, Sparkles, Award } from 'lucide-react'
+import { Calendar, LucideIcon, MapIcon, Eye, Target, Zap, PhoneCall, Shield, Users, Sparkles, Award, Terminal } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { VerticalType } from '@/lib/types'
 import { interactiveFeaturesContent } from '@/lib/verticals/content'
@@ -27,6 +27,31 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
   }
 
   const activeTags = mapTags[vertical]
+
+  // Dynamic real-time logs simulating actual server pings
+  const [logs, setLogs] = useState<string[]>([
+    "System initialized.",
+    "Awaiting geofence entry..."
+  ])
+
+  useEffect(() => {
+    const logsPool = [
+      `[PING] Anonymous user in ${activeTags[0]} detected`,
+      `[AUDIT] Match score: 98% Intent Index`,
+      `[CRM] Synchronized CRM lead ID #4092`,
+      `[ROUTED] Direct counselor channel established`,
+      `[TRIGGER] Dynamic geofence match in ${activeTags[1] || 'Hub'}`,
+      `[MATCH] Real-time attribution synced`
+    ]
+
+    const interval = setInterval(() => {
+      const randomLog = logsPool[Math.floor(Math.random() * logsPool.length)]
+      const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+      setLogs((prev) => [`[${timestamp}] ${randomLog}`, ...prev.slice(0, 3)])
+    }, 4500)
+
+    return () => clearInterval(interval)
+  }, [activeTags])
 
   return (
     <section className="relative py-24 bg-transparent border-t border-white/5 overflow-hidden z-10 font-sans">
@@ -53,8 +78,8 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
 
         <div className="mx-auto grid gap-8 lg:grid-cols-2">
           
-          {/* Card 1: Interactive Geofenced Radar Map Widget */}
-          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[500px]">
+          {/* Card 1: Re-engineered Professional District Geofencing Map Dashboard */}
+          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[520px]">
             <CardHeader className="pb-3 z-10">
               <CardHeading
                 icon={MapIcon}
@@ -63,67 +88,105 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
               />
             </CardHeader>
 
-            {/* Radar Geofence Widget */}
-            <div className="relative flex-1 min-h-[300px] flex items-center justify-center p-6 select-none overflow-hidden">
-              <div className="absolute inset-0 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] [background-size:20px_20px]" />
+            {/* Professional Grid District Map Canvas */}
+            <div className="relative flex-1 min-h-[300px] flex flex-col justify-between p-6 select-none overflow-hidden bg-black/40 border-t border-white/5">
               
-              {/* Radar circles */}
-              <div className="absolute w-[240px] h-[240px] rounded-full border border-orange-500/10 flex items-center justify-center">
-                <div className="absolute w-[160px] h-[160px] rounded-full border border-orange-500/15 flex items-center justify-center">
-                  <div className="absolute w-[80px] h-[80px] rounded-full border border-orange-500/20" />
+              {/* Map grid lines overlay */}
+              <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+              
+              {/* Precision SVG district roads & geofence paths */}
+              <div className="absolute inset-0 flex items-center justify-center opacity-30 pointer-events-none">
+                <svg className="w-full h-full p-4" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {/* District block outlines */}
+                  <rect x="30" y="40" width="80" height="60" rx="4" stroke="rgba(255,255,255,0.15)" strokeWidth="1" strokeDasharray="3 3" />
+                  <rect x="290" y="30" width="80" height="90" rx="4" stroke="rgba(255,255,255,0.15)" strokeWidth="1" strokeDasharray="3 3" />
+                  <rect x="40" y="200" width="120" height="70" rx="4" stroke="rgba(255,255,255,0.15)" strokeWidth="1" strokeDasharray="3 3" />
+
+                  {/* Primary Transit Corridors */}
+                  <path d="M 0 150 L 400 150" stroke="rgba(249,115,22,0.1)" strokeWidth="4" />
+                  <path d="M 180 0 L 180 300" stroke="rgba(249,115,22,0.1)" strokeWidth="4" />
+
+                  {/* Active Geofence Polygon boundary */}
+                  <polygon 
+                    points="120,80 280,60 320,220 150,240" 
+                    fill="rgba(249,115,22,0.03)" 
+                    stroke="rgba(249,115,22,0.4)" 
+                    strokeWidth="1.5" 
+                    strokeDasharray="4 4"
+                  />
+                  
+                  {/* Connecting signal telemetry line */}
+                  <path d="M 120 80 Q 200 150 320 220" stroke="rgba(249,115,22,0.2)" strokeWidth="1" strokeDasharray="2 2" />
+                </svg>
+              </div>
+
+              {/* District Zone Labels */}
+              <div className="absolute top-8 left-8 text-[9px] font-mono tracking-widest text-zinc-500 uppercase">ZONE A_CORE</div>
+              <div className="absolute bottom-8 right-8 text-[9px] font-mono tracking-widest text-zinc-500 uppercase">ZONE B_RURAL</div>
+
+              {/* Precision devices floating in geofenced area */}
+              <div className="relative w-full h-[220px] flex items-center justify-center">
+                
+                {/* Geofence anchor A */}
+                <motion.div
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute top-1/4 left-1/3 flex flex-col items-center gap-1 z-10"
+                >
+                  <div className="flex items-center gap-2 px-2 py-0.5 rounded border border-orange-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-ping" />
+                    <span className="text-[9px] text-orange-400 font-mono font-bold tracking-wider">{activeTags[0]}</span>
+                  </div>
+                  <div className="h-4 w-px bg-orange-500/30" />
+                </motion.div>
+
+                {/* Geofence anchor B */}
+                <motion.div
+                  animate={{ y: [0, 4, 0] }}
+                  transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                  className="absolute bottom-1/4 right-1/3 flex flex-col items-center gap-1 z-10"
+                >
+                  <div className="flex items-center gap-2 px-2 py-0.5 rounded border border-emerald-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="text-[9px] text-emerald-400 font-mono font-bold tracking-wider">{activeTags[1]}</span>
+                  </div>
+                  <div className="h-4 w-px bg-emerald-500/30" />
+                </motion.div>
+
+                {/* Central server hub node */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10">
+                  <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/40 flex items-center justify-center shadow-[0_0_15px_rgba(249,115,22,0.2)]">
+                    <MapIcon className="w-4 h-4 text-orange-400" />
+                  </div>
+                  <span className="text-[8px] font-mono text-zinc-500 mt-1 uppercase tracking-widest">MAP_SERVER</span>
                 </div>
               </div>
 
-              {/* Glowing radar sweep */}
-              <div className="absolute w-[280px] h-[280px] bg-gradient-to-tr from-transparent via-orange-500/10 to-transparent rounded-full animate-[spin_6s_linear_infinite]" />
-
-              {/* Pulsing center anchor */}
-              <div className="absolute flex items-center justify-center z-10">
-                <span className="absolute w-6 h-6 rounded-full bg-orange-500/20 animate-ping" />
-                <span className="w-3.5 h-3.5 rounded-full bg-orange-500 border-2 border-white shadow-[0_0_15px_rgba(249,115,22,0.8)]" />
+              {/* Active geofence logs box - completely deletes AI scifi look */}
+              <div className="relative z-10 mt-auto bg-black/80 border border-white/5 rounded-xl p-3 shadow-inner">
+                <div className="flex items-center gap-2 border-b border-white/5 pb-1.5 mb-2">
+                  <Terminal className="w-3.5 h-3.5 text-orange-500" />
+                  <span className="text-[9px] font-mono font-bold text-zinc-400 uppercase tracking-widest">Attribution Stream Console</span>
+                </div>
+                <div className="space-y-1">
+                  {logs.map((log, index) => (
+                    <div 
+                      key={index} 
+                      className={cn(
+                        "text-[10px] font-mono leading-none tracking-tight",
+                        index === 0 ? "text-orange-400 font-bold" : "text-zinc-500"
+                      )}
+                    >
+                      {log}
+                    </div>
+                  ))}
+                </div>
               </div>
-
-              {/* Dynamic location pins floating around radar */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-1/4 left-1/4 flex flex-col items-center gap-1.5"
-              >
-                <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/80 border border-orange-500/30 shadow-[0_0_10px_rgba(249,115,22,0.2)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
-                  <span className="text-[10px] text-white/90 font-mono tracking-wider">{activeTags[0]}</span>
-                </div>
-                <div className="w-px h-6 bg-gradient-to-b from-orange-500/40 to-transparent" />
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute bottom-1/4 right-[15%] flex flex-col items-center gap-1.5"
-              >
-                <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/80 border border-orange-500/30 shadow-[0_0_10px_rgba(249,115,22,0.2)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />
-                  <span className="text-[10px] text-white/90 font-mono tracking-wider">{activeTags[1]}</span>
-                </div>
-                <div className="w-px h-6 bg-gradient-to-b from-orange-500/40 to-transparent" />
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute top-1/3 right-1/4 flex flex-col items-center gap-1.5"
-              >
-                <div className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-black/80 border border-emerald-500/30 shadow-[0_0_10px_rgba(16,185,129,0.2)]">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span className="text-[10px] text-white/90 font-mono tracking-wider">{activeTags[2]}</span>
-                </div>
-                <div className="w-px h-6 bg-gradient-to-b from-emerald-500/40 to-transparent" />
-              </motion.div>
             </div>
           </FeatureCard>
 
           {/* Card 2: Visual Attribution Timeline Sequencer Widget */}
-          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[500px]">
+          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[520px]">
             <CardHeader className="pb-3 z-10">
               <CardHeading
                 icon={Calendar}
@@ -133,7 +196,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
             </CardHeader>
 
             {/* Sequence flow track */}
-            <div className="relative flex-1 min-h-[300px] flex flex-col justify-center px-8 py-6 select-none">
+            <div className="relative flex-1 min-h-[300px] flex flex-col justify-center px-8 py-6 select-none border-t border-white/5">
               <div className="absolute inset-0 bg-[radial-gradient(#ffffff02_1px,transparent_1px)] [background-size:24px_24px]" />
               
               <div className="relative flex flex-col gap-6 z-10">
