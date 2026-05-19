@@ -38,7 +38,7 @@ export function IntelligenceModel({ vertical = 'general' }: IntelligenceModelPro
     <section id="intelligence-model" className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
       <div className="max-w-7xl mx-auto">
         <RevealSection>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}
@@ -66,7 +66,7 @@ export function IntelligenceModel({ vertical = 'general' }: IntelligenceModelPro
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div 
               key={vertical} 
               className="space-y-8"

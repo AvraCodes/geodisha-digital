@@ -84,12 +84,12 @@ const contactInfo = [
 
 export function Footer() {
   return (
-    <footer className="bg-zinc-950/40 border-t border-white/5 mt-16 w-full place-self-end rounded-t-3xl relative z-10 overflow-hidden font-sans">
+    <footer className="bg-zinc-950/40 border-t border-white/5 mt-12 sm:mt-16 w-full place-self-end rounded-t-2xl sm:rounded-t-3xl relative z-10 overflow-hidden font-sans">
       
       {/* Decorative Aura Background */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
 
-      <div className="mx-auto max-w-screen-xl px-6 pt-12 pb-6 sm:px-8 lg:px-12 lg:pt-14 lg:pb-8 relative z-10">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-6 sm:px-6 sm:pt-12 lg:px-12 lg:pt-14 lg:pb-8 relative z-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           
           {/* Brand Info */}
@@ -101,15 +101,15 @@ export function Footer() {
                 width={500}
                 height={150}
                 loading="lazy"
-                className="h-32 w-auto object-contain brightness-115 -ml-4" // slight offset correction for branding alignment
+                className="h-20 w-auto object-contain brightness-115 sm:h-24 lg:h-28 -ml-2 sm:-ml-4"
               />
             </Link>
 
-            <p className="text-zinc-400 mt-2 max-w-md text-sm leading-relaxed font-light sm:max-w-xs">
+            <p className="text-zinc-400 mt-2 max-w-sm text-sm leading-relaxed font-light sm:max-w-xs">
               {data.company.description}
             </p>
 
-            <ul className="mt-6 flex justify-center gap-6 sm:justify-start">
+            <ul className="mt-5 flex justify-center gap-5 sm:mt-6 sm:justify-start">
               {socialLinks.map(({ icon: Icon, label, href }) => (
                 <li key={label}>
                   <Link
@@ -125,10 +125,10 @@ export function Footer() {
           </div>
 
           {/* Links Grid */}
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2 lg:pt-3">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-2 md:grid-cols-4 lg:col-span-2 lg:pt-3">
             
             {/* Column 1: About */}
-            <div className="text-center sm:text-left">
+            <div className="text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">About Us</p>
               <ul className="mt-6 space-y-3 text-sm">
                 {aboutLinks.map(({ text, href }) => (
@@ -145,7 +145,7 @@ export function Footer() {
             </div>
 
             {/* Column 2: Solutions */}
-            <div className="text-center sm:text-left">
+            <div className="text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Solutions</p>
               <ul className="mt-6 space-y-3 text-sm">
                 {serviceLinks.map(({ text, href }) => (
@@ -162,7 +162,7 @@ export function Footer() {
             </div>
 
             {/* Column 3: Help */}
-            <div className="text-center sm:text-left">
+            <div className="text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Helpful Links</p>
               <ul className="mt-6 space-y-3 text-sm">
                 {helpfulLinks.map(({ text, href, hasIndicator }) => (
@@ -192,7 +192,7 @@ export function Footer() {
             </div>
 
             {/* Column 4: Contact */}
-            <div className="text-center sm:text-left">
+            <div className="text-left">
               <p className="text-sm font-mono font-bold tracking-widest text-zinc-500 uppercase">Contact Us</p>
               <ul className="mt-6 space-y-3 text-sm">
                 {contactInfo.map(({ icon: Icon, text, isAddress }) => (
@@ -217,8 +217,8 @@ export function Footer() {
         </div>
 
         {/* Footer Base */}
-        <div className="mt-10 border-t border-white/5 pt-6">
-          <div className="text-center sm:flex sm:justify-between sm:text-left">
+        <div className="mt-8 border-t border-white/5 pt-5 sm:mt-10 sm:pt-6">
+          <div className="text-center sm:flex sm:items-center sm:justify-between sm:text-left">
             <p className="text-xs text-zinc-500 font-light">
               <span className="block sm:inline">All rights reserved.</span>
             </p>

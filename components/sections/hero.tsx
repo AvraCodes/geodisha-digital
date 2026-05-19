@@ -179,34 +179,9 @@ export function Hero({ selectedVertical }: HeroProps) {
   const current = heroContent[selectedVertical]
 
   return (
-    <div className="relative w-full min-h-screen bg-transparent text-white overflow-hidden font-sans pt-16 flex items-center">
-      {/* SCOPED ANIMATIONS */}
-      <style>{`
-        @keyframes fadeSlideIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes marquee {
-          from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
-        }
-        .animate-fade-in {
-          animation: fadeSlideIn 0.8s ease-out forwards;
-          opacity: 0;
-        }
-        .animate-marquee {
-          animation: marquee 40s linear infinite;
-        }
-        .delay-100 { animation-delay: 0.1s; }
-        .delay-200 { animation-delay: 0.2s; }
-        .delay-300 { animation-delay: 0.3s; }
-        .delay-400 { animation-delay: 0.4s; }
-        .delay-500 { animation-delay: 0.5s; }
-      `}</style>
-
-
+    <div className="relative w-full min-h-[78svh] sm:min-h-screen bg-transparent text-white overflow-hidden font-sans pt-10 sm:pt-16 flex items-center">
       {/* Industry Themed Background Asset */}
-      <div className="absolute inset-y-0 right-0 left-0 lg:left-auto w-full lg:w-[60%] pointer-events-none select-none z-0 overflow-hidden">
+      <div className="absolute inset-y-0 right-0 left-0 lg:left-auto w-full lg:w-[60%] pointer-events-none select-none z-0 overflow-hidden hidden sm:block">
         {selectedVertical === 'general' && <GeneralSVG />}
         {selectedVertical === 'education' && <EducationSVG />}
         {selectedVertical === 'film' && <FilmSVG />}
@@ -215,14 +190,14 @@ export function Hero({ selectedVertical }: HeroProps) {
         {selectedVertical === 'retail' && <RetailSVG />}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 w-full pt-28 pb-12 sm:px-8 md:pt-32 md:pb-20 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 items-center">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8 w-full pt-20 pb-8 md:pt-32 md:pb-20 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8 items-center">
 
           {/* --- LEFT COLUMN --- */}
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-8 relative z-10">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8 relative z-10">
 
             {/* Dynamic Content Morph Container */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               <motion.div
                 key={selectedVertical}
                 initial={{ opacity: 0, y: 15 }}
@@ -241,7 +216,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                   </div>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.1] sm:leading-none">
+                <h1 className="text-2xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.15] sm:leading-none">
                   {current.headline[0]} <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">
                     {current.headline[1]}
@@ -249,7 +224,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                 </h1>
 
                 {/* Description */}
-                <div className="space-y-4 max-w-xl text-base sm:text-lg text-zinc-400 leading-relaxed font-light">
+                <div className="space-y-3 sm:space-y-4 max-w-xl text-sm sm:text-lg text-zinc-400 leading-relaxed font-light">
                   {current.desc.map((p, i) => (
                     <p key={i} className="text-zinc-400 font-light leading-relaxed">
                       {p}
@@ -258,7 +233,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                 </div>
 
                 {/* CTA Buttons */}
-                <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
                   <a href={current.cta1Href}>
                     <HoverButton className="bg-orange-500/20 text-orange-500 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                       {current.cta1}
@@ -277,10 +252,10 @@ export function Hero({ selectedVertical }: HeroProps) {
           </div>
 
           {/* --- RIGHT COLUMN --- */}
-          <div className="lg:col-span-5 space-y-6 lg:mt-6">
+          <div className="lg:col-span-5 space-y-4 sm:space-y-6 lg:mt-6">
 
             {/* Dynamic Stats Card */}
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               <motion.div
                 key={selectedVertical}
                 initial={{ opacity: 0, x: 20 }}
@@ -288,7 +263,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               >
-                <TiltCard className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 p-8 backdrop-blur-xl shadow-2xl">
+                <TiltCard className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 p-5 sm:p-8 backdrop-blur-xl shadow-2xl">
                   {/* Card Glow Effect */}
                   <div className="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
 
@@ -350,7 +325,7 @@ export function Hero({ selectedVertical }: HeroProps) {
             </AnimatePresence>
 
             {/* Marquee Card */}
-            <TiltCard className="animate-fade-in delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 py-8 backdrop-blur-xl">
+            <TiltCard className="animate-fade-in delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 py-6 sm:py-8 backdrop-blur-xl hidden sm:block">
               <h3 className="mb-6 px-8 text-sm font-medium text-zinc-400">Trusted by Industry Leaders</h3>
 
               <div

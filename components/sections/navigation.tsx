@@ -88,14 +88,14 @@ export function Navigation() {
   }, []);
 
   const logoElement = (
-    <Link href="/" className="h-20 flex items-center shrink-0 relative">
+    <Link href="/" className="h-16 sm:h-20 flex items-center shrink-0 relative">
       <Image
         src="/geodisha-logo.png"
         alt="GeoDisha logo"
         width={400}
         height={120}
         loading="eager"
-        className="h-20 w-auto object-contain brightness-115 transition-all duration-300 scale-[1.2]"
+        className="h-16 sm:h-20 w-auto object-contain brightness-115 transition-all duration-300 scale-[1.1] sm:scale-[1.2]"
         priority
       />
     </Link>
@@ -139,9 +139,9 @@ export function Navigation() {
       animate={{ y: isVisible ? 0 : -140, x: "-50%" }}
       transition={{ duration: 0.35, ease: "easeInOut" }}
       className={cn(
-        "fixed top-6 left-1/2 z-50",
+        "fixed top-3 sm:top-6 left-1/2 z-50",
         "flex flex-col items-center",
-        "px-8 py-0 backdrop-blur-xl", // No top/bottom padding to let logo touch the edges!
+        "px-4 sm:px-8 py-0 backdrop-blur-xl", // No top/bottom padding to let logo touch the edges!
         headerShapeClass,
         "border border-white/10 bg-black/35 shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
         "w-[calc(100%-2rem)] md:w-full md:max-w-5xl lg:max-w-6xl",
@@ -149,7 +149,7 @@ export function Navigation() {
       )}
     >
       {/* Set explicit h-20 on the row container */}
-      <div className="flex items-center justify-between w-full h-20 gap-x-8 lg:gap-x-12">
+      <div className="flex items-center justify-between w-full h-16 sm:h-20 gap-x-4 lg:gap-x-12">
         <div className="flex items-center h-full">
            {logoElement}
         </div>

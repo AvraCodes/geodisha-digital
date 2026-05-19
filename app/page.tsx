@@ -22,10 +22,10 @@ export default function Home() {
 
   return (
     <SmoothScroll>
-      <main className="relative min-h-screen bg-background overflow-x-hidden">
+      <main className="relative isolate min-h-screen bg-background overflow-x-hidden" data-homepage="true">
         <BackgroundGradientAnimation 
           interactive={true} 
-          containerClassName="fixed inset-0 z-0" 
+          containerClassName="fixed inset-0 -z-10 pointer-events-none" 
         />
         
         <Navigation />

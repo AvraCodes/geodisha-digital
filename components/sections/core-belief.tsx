@@ -19,7 +19,7 @@ export function CoreBelief({ vertical = 'general' }: CoreBeliefProps) {
     <section className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5">
       <div className="max-w-6xl mx-auto">
         <RevealSection>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}
@@ -39,7 +39,7 @@ export function CoreBelief({ vertical = 'general' }: CoreBeliefProps) {
 
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           <RevealSection delay={0.1}>
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               <motion.div
                 key={vertical}
                 initial={{ opacity: 0 }}

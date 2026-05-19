@@ -47,7 +47,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
         
         {/* Section Header */}
         <RevealSection>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}
@@ -68,13 +68,13 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
 
         {/* Features Cards Grid */}
         <div className="relative">
-          <div className="relative z-10 grid grid-cols-6 gap-6">
+          <div className="relative z-10 grid grid-cols-2 gap-4 sm:grid-cols-6 sm:gap-6">
             
             {/* Card 1: Metric Card */}
             <motion.div
               whileHover={{ y: -6, scale: 1.01 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="col-span-full lg:col-span-2"
+              className="col-span-2 sm:col-span-3 lg:col-span-2"
             >
               <Card className="relative h-full flex overflow-hidden bg-black/20 border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="relative m-auto size-fit pt-6">
@@ -103,7 +103,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
             <motion.div
               whileHover={{ y: -6, scale: 1.01 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="col-span-full sm:col-span-3 lg:col-span-2"
+              className="col-span-1 sm:col-span-3 lg:col-span-2"
             >
               <Card className="relative h-full overflow-hidden bg-black/20 border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="pt-6">
@@ -158,7 +158,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
             <motion.div
               whileHover={{ y: -6, scale: 1.01 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="col-span-full sm:col-span-3 lg:col-span-2"
+              className="col-span-1 sm:col-span-3 lg:col-span-2"
             >
               <Card className="relative h-full overflow-hidden bg-black/20 border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="pt-6">
@@ -228,7 +228,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
             <motion.div
               whileHover={{ y: -6, scale: 1.01 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="col-span-full lg:col-span-3"
+              className="col-span-2 sm:col-span-3 lg:col-span-3"
             >
               <Card className="relative h-full overflow-hidden bg-black/20 border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="grid pt-8 sm:grid-cols-2 gap-6">
@@ -246,7 +246,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
                     </div>
                   </div>
                   
-                  <div className="relative -mb-8 -mr-6 mt-6 h-fit border-l border-t border-white/10 p-6 py-6 sm:ml-6 bg-black/40 rounded-tl-xl overflow-hidden">
+                  <div className="relative mt-6 h-fit border-l border-t border-white/10 p-4 sm:p-6 sm:-mb-8 sm:-mr-6 sm:ml-6 bg-black/40 rounded-tl-xl overflow-hidden">
                     {/* Flashing Browser Dots */}
                     <div className="absolute left-3 top-2 flex gap-1.5 z-10">
                       <span className="block size-2 rounded-full border border-white/10 bg-white/5 animate-pulse"></span>
@@ -293,7 +293,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
             <motion.div
               whileHover={{ y: -6, scale: 1.01 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="col-span-full lg:col-span-3"
+              className="col-span-2 sm:col-span-3 lg:col-span-3"
             >
               <Card className="relative h-full overflow-hidden bg-black/20 border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="grid h-full pt-8 sm:grid-cols-2 gap-6">

@@ -39,7 +39,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
     <section id="services" className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden border-t border-white/5">
       <div className="max-w-7xl mx-auto relative z-10">
         <RevealSection>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}
@@ -64,7 +64,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               className="grid sm:grid-cols-2 gap-x-16 gap-y-24 col-span-2"
@@ -108,7 +108,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
         </motion.div>
 
         <RevealSection delay={0.3}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}

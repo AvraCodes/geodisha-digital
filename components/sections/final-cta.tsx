@@ -18,7 +18,7 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
     <section className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5">
       <div className="max-w-5xl mx-auto text-center">
         <RevealSection>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}
@@ -37,7 +37,7 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
         </RevealSection>
 
         <RevealSection delay={0.1}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0 }}

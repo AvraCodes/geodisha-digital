@@ -18,7 +18,7 @@ export function TheGap({ vertical = 'general' }: TheGapProps) {
     <section id="approach" className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
       <div className="max-w-6xl mx-auto">
         <RevealSection>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}
@@ -36,14 +36,14 @@ export function TheGap({ vertical = 'general' }: TheGapProps) {
           </AnimatePresence>
         </RevealSection>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           <motion.div
             key={vertical}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="space-y-4 mb-12"
+            className="grid sm:grid-cols-2 gap-4 mb-12"
           >
             {current.problems.map((problem, index) => (
               <motion.div
@@ -66,7 +66,7 @@ export function TheGap({ vertical = 'general' }: TheGapProps) {
         </AnimatePresence>
 
         <RevealSection delay={0.3}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}

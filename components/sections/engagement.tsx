@@ -18,7 +18,7 @@ export function Engagement({ vertical = 'general' }: EngagementProps) {
     <section className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5">
       <div className="max-w-6xl mx-auto">
         <RevealSection>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}
@@ -37,7 +37,7 @@ export function Engagement({ vertical = 'general' }: EngagementProps) {
         </RevealSection>
 
         <div className="space-y-6 mb-12">
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               className="space-y-6"
@@ -76,7 +76,7 @@ export function Engagement({ vertical = 'general' }: EngagementProps) {
         </div>
 
         <RevealSection delay={0.3}>
-          <AnimatePresence mode="wait">
+          <AnimatePresence>
             <motion.div
               key={vertical}
               initial={{ opacity: 0, y: 10 }}

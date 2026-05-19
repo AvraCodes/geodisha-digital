@@ -236,7 +236,7 @@ export function DashboardMockup() {
 
           {/* metric cards row - grid-cols-2 on mobile, grid-cols-4 on desktop */}
           <div className="flex-none grid grid-cols-2 md:grid-cols-4 gap-px border-b border-white/10">
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               {current.metrics.map((m, i) => (
                 <motion.div
                   key={`${activeIndex}-${m.label}`}
@@ -276,7 +276,7 @@ export function DashboardMockup() {
             <div className="p-4 bg-[#0f0f18] border-b md:border-b-0 md:border-r border-white/10 flex flex-col min-h-[170px] md:min-h-0 md:col-span-2">
               <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest mb-3">Lead Lifecycle Funnel</p>
               <div className="flex-1 flex flex-col justify-center gap-1.5">
-                <AnimatePresence mode="wait">
+                <AnimatePresence>
                   {current.funnel.map((f, i) => (
                     <motion.div
                       key={`${activeIndex}-${f.stage}`}
@@ -314,7 +314,7 @@ export function DashboardMockup() {
                     </tr>
                   </thead>
                   <tbody>
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence>
                       {current.channels.map((row, i) => (
                         <motion.tr
                           key={`${activeIndex}-${row.channel}`}

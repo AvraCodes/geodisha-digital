@@ -23,8 +23,8 @@ import type { VerticalType } from '@/lib/types'
 export default function SolutionPageClient({ verticalId }: { verticalId: VerticalType }) {
   return (
     <SmoothScroll>
-      <main className="relative min-h-screen bg-background overflow-x-hidden">
-        <BackgroundGradientAnimation interactive containerClassName="fixed inset-0 z-0" />
+      <main className="relative isolate min-h-screen bg-background overflow-x-hidden">
+        <BackgroundGradientAnimation interactive containerClassName="fixed inset-0 -z-10 pointer-events-none" />
         <Navigation />
         <Hero selectedVertical={verticalId} />
         <PlatformPreview vertical={verticalId} />

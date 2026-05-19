@@ -39,7 +39,7 @@ export function SectionWithMockup({
   const imageOrderClass = reverseLayout ? 'md:col-start-1' : ''
 
   return (
-    <section className="relative py-14 md:py-36 bg-black/40 overflow-hidden border-t border-white/5 z-10">
+    <section className="relative py-10 sm:py-14 md:py-28 bg-black/40 overflow-hidden border-t border-white/5 z-10">
       
       {/* Glow Effects */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -47,7 +47,7 @@ export function SectionWithMockup({
 
       <div className="container max-w-7xl w-full px-6 md:px-10 relative z-10 mx-auto">
         <motion.div
-          className={`grid grid-cols-1 gap-16 md:gap-12 w-full items-center ${layoutClasses}`}
+          className={`grid grid-cols-1 gap-10 md:gap-12 w-full items-center ${layoutClasses}`}
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -62,7 +62,7 @@ export function SectionWithMockup({
               <span className="text-orange-400 font-mono text-xs tracking-widest uppercase">
                 {current.subtitle}
               </span>
-              <AnimatePresence mode="wait">
+              <AnimatePresence>
                 <motion.h2 
                   key={vertical}
                   initial={{ opacity: 0, y: 10 }}
@@ -76,7 +76,7 @@ export function SectionWithMockup({
               </AnimatePresence>
             </div>
 
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               <motion.p 
                 key={vertical}
                 initial={{ opacity: 0, y: 10 }}

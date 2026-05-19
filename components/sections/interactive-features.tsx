@@ -79,7 +79,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
         <div className="mx-auto grid gap-8 lg:grid-cols-2">
           
           {/* Card 1: Re-engineered Professional District Geofencing Map Dashboard */}
-          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[520px]">
+          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
             <CardHeader className="pb-3 z-10">
               <CardHeading
                 icon={MapIcon}
@@ -89,7 +89,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
             </CardHeader>
 
             {/* Real-time Circular Sweeping Radar Scope Dashboard */}
-            <div className="relative flex-1 min-h-[340px] flex flex-col justify-between p-6 select-none overflow-hidden bg-black/50 border-t border-white/5">
+            <div className="relative flex-1 min-h-[280px] md:min-h-[340px] flex flex-col justify-between p-4 sm:p-6 select-none overflow-hidden bg-black/50 border-t border-white/5">
               
               {/* Map grid lines overlay */}
               <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
@@ -227,7 +227,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
           </FeatureCard>
 
           {/* Card 2: Visual Attribution Timeline Sequencer Widget */}
-          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[520px]">
+          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
             <CardHeader className="pb-3 z-10">
               <CardHeading
                 icon={Calendar}
@@ -237,7 +237,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
             </CardHeader>
 
             {/* Sequence flow track */}
-            <div className="relative flex-1 min-h-[300px] flex flex-col justify-center px-8 py-6 select-none border-t border-white/5">
+            <div className="relative flex-1 min-h-[260px] md:min-h-[300px] flex flex-col justify-center px-5 sm:px-8 py-5 sm:py-6 select-none border-t border-white/5">
               <div className="absolute inset-0 bg-[radial-gradient(#ffffff02_1px,transparent_1px)] [background-size:24px_24px]" />
               
               <div className="relative flex flex-col gap-6 z-10">
@@ -288,7 +288,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
 
           {/* Card 3: Premium Dynamic Venn Cohort Intelligence Widget */}
           <FeatureCard className="p-8 lg:col-span-2 bg-zinc-950/40 border-white/5 backdrop-blur-xl rounded-2xl flex flex-col justify-between gap-8 min-h-[380px]">
-            <AnimatePresence mode="wait">
+            <AnimatePresence>
               <motion.p 
                 key={vertical}
                 initial={{ opacity: 0, y: 10 }}
