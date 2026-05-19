@@ -37,8 +37,8 @@ export const BackgroundGradientAnimation = ({
 
   const curX = useRef(0);
   const curY = useRef(0);
-  const [tgX, setTgX] = useState(0);
-  const [tgY, setTgY] = useState(0);
+  const tgX = useRef(0);
+  const tgY = useRef(0);
 
   useEffect(() => {
     document.body.style.setProperty("--gradient-background-start", gradientBackgroundStart);
@@ -71,8 +71,8 @@ export const BackgroundGradientAnimation = ({
       if (!interactiveRef.current) {
         return;
       }
-      curX.current = curX.current + (tgX - curX.current) / 20;
-      curY.current = curY.current + (tgY - curY.current) / 20;
+      curX.current = curX.current + (tgX.current - curX.current) / 20;
+      curY.current = curY.current + (tgY.current - curY.current) / 20;
       interactiveRef.current.style.transform = `translate(${Math.round(
         curX.current
       )}px, ${Math.round(curY.current)}px)`;
@@ -82,20 +82,22 @@ export const BackgroundGradientAnimation = ({
 
     move();
     return () => cancelAnimationFrame(animationFrameId);
-  }, [tgX, tgY]);
+  }, []);
 
   useEffect(() => {
     if (!interactive) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    const handleMouseMove = (event: MouseEvent) => {
+    const handlePointerMove = (event: PointerEvent) => {
       if (interactiveRef.current) {
-        setTgX(event.clientX);
-        setTgY(event.clientY);
+        tgX.current = event.clientX;
+        tgY.current = event.clientY;
       }
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    return () => window.removeEventListener("pointermove", handlePointerMove);
   }, [interactive]);
 
   const [isSafari, setIsSafari] = useState(false);

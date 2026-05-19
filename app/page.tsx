@@ -1,6 +1,3 @@
-'use client'
-
-import { useState } from 'react'
 import { SmoothScroll } from '@/components/animations/smooth-scroll'
 import { Navigation } from '@/components/sections/navigation'
 import { BackgroundGradientAnimation } from '@/components/animations/background-gradient'
@@ -20,10 +17,8 @@ import { Engagement } from '@/components/sections/engagement'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { Footer } from '@/components/sections/footer'
 
-export type VerticalType = 'general' | 'education' | 'film' | 'rcm' | 'fnb' | 'retail'
-
 export default function Home() {
-  const [selectedVertical, setSelectedVertical] = useState<VerticalType>('general')
+  const selectedVertical = 'general'
 
   return (
     <SmoothScroll>
