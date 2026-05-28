@@ -52,7 +52,7 @@ export function IntelligenceModel({ vertical = 'general' }: IntelligenceModelPro
               <p className="text-lg text-orange-400 mb-12">
                 {current.sub}
               </p>
-              <p className="text-base text-zinc-300 leading-relaxed font-light mb-12 max-w-3xl">
+              <p className="text-base text-zinc-700 dark:text-zinc-300 leading-relaxed font-light mb-12 max-w-3xl">
                 {current.desc}
               </p>
             </motion.div>
@@ -80,13 +80,13 @@ export function IntelligenceModel({ vertical = 'general' }: IntelligenceModelPro
                   key={layer.number}
                   variants={itemVariants}
                 >
-                  <TiltCard className="border border-white/10 rounded-xl p-8 backdrop-blur-md bg-black/20 hover:bg-black/30 transition-colors h-full">
+                  <TiltCard className="border border-zinc-200 dark:border-white/10 rounded-xl p-8 backdrop-blur-md bg-white/40 dark:bg-black/20 hover:bg-zinc-200/50 dark:hover:bg-black/30 transition-colors h-full">
                     <div className="flex gap-4 mb-6">
                       <div className="flex-shrink-0 w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center">
                         <span className="text-orange-400 font-bold text-lg">{layer.number}</span>
                       </div>
                       <div>
-                        <h3 className="text-xl font-bold text-white tracking-wide pt-1.5">{layer.title}</h3>
+                        <h3 className="text-xl font-bold text-zinc-900 dark:text-white tracking-wide pt-1.5">{layer.title}</h3>
                       </div>
                     </div>
 
@@ -97,17 +97,17 @@ export function IntelligenceModel({ vertical = 'general' }: IntelligenceModelPro
                         </h4>
                         <ul className="space-y-2">
                           {layer.analyze.map((item, i) => (
-                            <li key={i} className="text-sm text-zinc-300 flex gap-2 font-light">
+                            <li key={i} className="text-sm text-zinc-700 dark:text-zinc-300 flex gap-2 font-light">
                               <span className="text-orange-500 font-medium">•</span> {item}
                             </li>
                           ))}
                         </ul>
                       </div>
-                      <div className="border-t sm:border-t-0 sm:border-l border-white/5 pt-4 sm:pt-0 sm:pl-6">
+                      <div className="border-t sm:border-t-0 sm:border-l border-zinc-200 dark:border-white/5 pt-4 sm:pt-0 sm:pl-6">
                         <h4 className="text-xs font-semibold text-zinc-500 uppercase tracking-widest mb-3">
                           Strategic Outcome
                         </h4>
-                        <p className="text-sm text-zinc-300 leading-relaxed font-light">
+                        <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed font-light">
                           {layer.outcome}
                         </p>
                       </div>

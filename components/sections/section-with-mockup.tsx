@@ -39,7 +39,7 @@ export function SectionWithMockup({
   const imageOrderClass = reverseLayout ? 'md:col-start-1' : ''
 
   return (
-    <section className="relative py-10 sm:py-14 md:py-28 bg-black/40 overflow-hidden border-t border-white/5 z-10">
+    <section className="relative py-10 sm:py-14 md:py-28 bg-zinc-50/50 dark:bg-black/40 overflow-hidden border-t border-zinc-200 dark:border-white/5 z-10">
       
       {/* Glow Effects */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -69,7 +69,7 @@ export function SectionWithMockup({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  className="text-white text-3xl sm:text-[40px] font-bold leading-tight md:leading-[52px]"
+                  className="text-zinc-900 dark:text-white text-3xl sm:text-[40px] font-bold leading-tight md:leading-[52px]"
                 >
                   {current.title}
                 </motion.h2>
@@ -83,7 +83,7 @@ export function SectionWithMockup({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
-                className="text-zinc-400 text-sm sm:text-base leading-relaxed font-light"
+                className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed font-light"
               >
                 {current.desc}
               </motion.p>
@@ -98,7 +98,7 @@ export function SectionWithMockup({
             
             {/* Decorative Background Element (Parallax abstract layer) */}
             <motion.div
-              className="absolute w-[320px] h-[320px] md:w-[480px] md:h-[480px] bg-zinc-950/80 rounded-[32px] z-0 border border-white/5 shadow-2xl overflow-hidden"
+              className="absolute w-[320px] h-[320px] md:w-[480px] md:h-[480px] bg-zinc-100 dark:bg-zinc-950/80 rounded-[32px] z-0 border border-zinc-200 dark:border-white/5 shadow-2xl overflow-hidden"
               style={{
                 top: reverseLayout ? 'auto' : '15%',
                 bottom: reverseLayout ? '15%' : 'auto',
@@ -126,7 +126,7 @@ export function SectionWithMockup({
 
             {/* Main Interactive Mockup Card */}
             <motion.div
-              className="relative w-full h-[320px] md:h-[460px] bg-black/60 rounded-[24px] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-10 overflow-hidden"
+              className="relative w-full h-[320px] md:h-[460px] bg-white/90 dark:bg-black/60 rounded-[24px] border border-zinc-200 dark:border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] z-10 overflow-hidden"
               initial={{ y: 0 }}
               whileInView={{ y: reverseLayout ? 15 : 25 }}
               transition={{ duration: 1.2, ease: 'easeOut', delay: 0.1 }}

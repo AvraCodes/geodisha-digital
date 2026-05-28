@@ -1,6 +1,7 @@
 "use client";
 import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "next-themes";
 
 export const BackgroundGradientAnimation = ({
   gradientBackgroundStart = "rgb(20, 5, 0)", // Dark reddish-orange
@@ -33,6 +34,17 @@ export const BackgroundGradientAnimation = ({
   interactive?: boolean;
   containerClassName?: string;
 }) => {
+  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = !mounted || theme !== "light";
+  const activeBgStart = isDark ? gradientBackgroundStart : "rgb(250, 248, 245)";
+  const activeBgEnd = isDark ? gradientBackgroundEnd : "rgb(243, 240, 235)";
+
   const interactiveRef = useRef<HTMLDivElement>(null);
 
   const curX = useRef(0);
@@ -41,8 +53,8 @@ export const BackgroundGradientAnimation = ({
   const tgY = useRef(0);
 
   useEffect(() => {
-    document.body.style.setProperty("--gradient-background-start", gradientBackgroundStart);
-    document.body.style.setProperty("--gradient-background-end", gradientBackgroundEnd);
+    document.body.style.setProperty("--gradient-background-start", activeBgStart);
+    document.body.style.setProperty("--gradient-background-end", activeBgEnd);
     document.body.style.setProperty("--first-color", firstColor);
     document.body.style.setProperty("--second-color", secondColor);
     document.body.style.setProperty("--third-color", thirdColor);
@@ -52,8 +64,8 @@ export const BackgroundGradientAnimation = ({
     document.body.style.setProperty("--size", size);
     document.body.style.setProperty("--blending-value", blendingValue);
   }, [
-    gradientBackgroundStart,
-    gradientBackgroundEnd,
+    activeBgStart,
+    activeBgEnd,
     firstColor,
     secondColor,
     thirdColor,
@@ -112,30 +124,13 @@ export const BackgroundGradientAnimation = ({
         containerClassName
       )}
     >
-      <svg className="hidden">
-        <defs>
-          <filter id="blurMe">
-            <feGaussianBlur
-              in="SourceGraphic"
-              stdDeviation="30"
-              result="blur"
-            />
-            <feColorMatrix
-              in="blur"
-              mode="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
-              result="goo"
-            />
-            <feBlend in="SourceGraphic" in2="goo" />
-          </filter>
-        </defs>
-      </svg>
       <div className={cn("relative z-10 h-full w-full", className)}>{children}</div>
       <div
         className={cn(
-          "gradients-container absolute inset-0 opacity-80",
-          isSafari ? "blur-3xl brightness-75 saturate-75" : "[filter:url(#blurMe)_blur(80px)_brightness(0.6)_saturate(0.6)]"
+          "gradients-container absolute inset-0 transition-opacity duration-700",
+          isDark ? "opacity-45" : "opacity-[0.32]"
         )}
+        style={{ filter: isDark ? "blur(100px) brightness(0.8) saturate(2.0)" : "blur(100px) brightness(1.2) saturate(2.5)" }}
       >
         <div
           className={cn(
@@ -143,7 +138,8 @@ export const BackgroundGradientAnimation = ({
             `[mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)]`,
             `[transform-origin:center_center]`,
             `animate-first`,
-            `opacity-100`
+            `opacity-100`,
+            `[will-change:transform]`
           )}
         ></div>
         <div
@@ -152,7 +148,8 @@ export const BackgroundGradientAnimation = ({
             `[mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)]`,
             `[transform-origin:calc(50%-400px)]`,
             `animate-second`,
-            `opacity-100`
+            `opacity-100`,
+            `[will-change:transform]`
           )}
         ></div>
         <div
@@ -161,7 +158,8 @@ export const BackgroundGradientAnimation = ({
             `[mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)]`,
             `[transform-origin:calc(50%+400px)]`,
             `animate-third`,
-            `opacity-100`
+            `opacity-100`,
+            `[will-change:transform]`
           )}
         ></div>
         <div
@@ -170,7 +168,8 @@ export const BackgroundGradientAnimation = ({
             `[mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)]`,
             `[transform-origin:calc(50%-200px)]`,
             `animate-fourth`,
-            `opacity-70`
+            `opacity-70`,
+            `[will-change:transform]`
           )}
         ></div>
         <div
@@ -179,7 +178,8 @@ export const BackgroundGradientAnimation = ({
             `[mix-blend-mode:var(--blending-value)] w-[var(--size)] h-[var(--size)] top-[calc(50%-var(--size)/2)] left-[calc(50%-var(--size)/2)]`,
             `[transform-origin:calc(50%-800px)_calc(50%+800px)]`,
             `animate-fifth`,
-            `opacity-100`
+            `opacity-100`,
+            `[will-change:transform]`
           )}
         ></div>
 
@@ -189,7 +189,8 @@ export const BackgroundGradientAnimation = ({
             className={cn(
               `absolute [background:radial-gradient(circle_at_center,_rgba(var(--pointer-color),_0.8)_0,_rgba(var(--pointer-color),_0)_50%)_no-repeat]`,
               `[mix-blend-mode:var(--blending-value)] w-full h-full -top-1/2 -left-1/2`,
-              `opacity-70`
+              `opacity-70`,
+              `[will-change:transform]`
             )}
           ></div>
         )}

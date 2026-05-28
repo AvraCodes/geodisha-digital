@@ -58,7 +58,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
         </RevealSection>
 
         <motion.div
-          className="grid sm:grid-cols-2 gap-x-16 gap-y-24 mb-16 pt-12"
+          className="grid sm:grid-cols-2 gap-x-8 gap-y-12 mb-10 pt-4"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -67,7 +67,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
           <AnimatePresence>
             <motion.div
               key={vertical}
-              className="grid sm:grid-cols-2 gap-x-16 gap-y-24 col-span-2"
+              className="grid sm:grid-cols-2 gap-x-8 gap-y-12 col-span-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -75,10 +75,10 @@ export function Services({ vertical = 'general' }: ServicesProps) {
             >
               {current.services.map((service, index) => {
                 const gradients = [
-                  { from: '#ffbc00', to: '#ff4500' },
-                  { from: '#ff4500', to: '#dc143c' },
-                  { from: '#ff8c00', to: '#ffbc00' },
-                  { from: '#dc143c', to: '#ff8c00' }
+                  { from: '#ffa200', to: '#ff5100' }, // Vivid Amber-Orange to intense Electric Orange
+                  { from: '#ff6c00', to: '#ff9c00' }, // Bright Copper-Orange to Gold-Orange
+                  { from: '#ffa500', to: '#ffc000' }, // Pure Orange to bright Yellow-Gold
+                  { from: '#ff5100', to: '#ffa500' }  // Intense Electric Orange to Pure Orange
                 ];
                 const gradient = gradients[index % gradients.length];
                 
@@ -89,11 +89,11 @@ export function Services({ vertical = 'general' }: ServicesProps) {
                       gradientFrom={gradient.from}
                       gradientTo={gradient.to}
                     >
-                      <ul className="space-y-4">
+                      <ul className="space-y-2.5">
                         {service.items.map((item, i) => (
-                          <li key={i} className="flex gap-3">
+                          <li key={i} className="flex gap-2 items-start">
                             <span className="text-orange-500 flex-shrink-0 mt-1">•</span>
-                            <span className="text-sm text-zinc-300 leading-relaxed font-light">
+                            <span className="text-xs sm:text-sm text-zinc-400 group-hover:text-zinc-300 transition-colors leading-relaxed font-light">
                               {item}
                             </span>
                           </li>
@@ -116,8 +116,8 @@ export function Services({ vertical = 'general' }: ServicesProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <TiltCard className="p-8 text-center border-white/10 backdrop-blur-md bg-black/20">
-                <p className="text-lg text-white font-medium">
+              <TiltCard className="p-8 text-center border border-zinc-200 dark:border-white/10 backdrop-blur-md bg-white/40 dark:bg-black/20">
+                <p className="text-lg text-zinc-900 dark:text-white font-medium">
                   {current.bottom}
                 </p>
               </TiltCard>

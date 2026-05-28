@@ -39,7 +39,7 @@ export function WhoWeWork({ vertical = 'general' }: WhoWeWorkProps) {
         <div className="grid md:grid-cols-2 gap-8 mb-12">
           <RevealSection delay={0.1}>
             <TiltCard className="border border-orange-500/30 rounded-xl p-8 bg-orange-500/5 h-full">
-              <h3 className="text-xl font-bold text-white mb-6">
+              <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-6">
                 Built For
               </h3>
               <AnimatePresence>
@@ -53,7 +53,7 @@ export function WhoWeWork({ vertical = 'general' }: WhoWeWorkProps) {
                 >
                   {current.bestFor.map((item, index) => (
                     <motion.div
-                      key={index}
+                       key={index}
                       initial={{ opacity: 0, x: -15 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.4, delay: index * 0.1 }}
@@ -61,9 +61,9 @@ export function WhoWeWork({ vertical = 'general' }: WhoWeWorkProps) {
                       className="flex gap-3"
                     >
                       <div className="w-5 h-5 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0 mt-0.5 animate-pulse">
-                        <span className="w-2 h-2 rounded-full bg-black" />
+                        <span className="w-2 h-2 rounded-full bg-black dark:bg-white" />
                       </div>
-                      <p className="text-zinc-300 font-light text-sm sm:text-base leading-relaxed">{item}</p>
+                      <p className="text-zinc-700 dark:text-zinc-300 font-light text-sm sm:text-base leading-relaxed">{item}</p>
                     </motion.div>
                   ))}
                 </motion.div>
@@ -73,7 +73,7 @@ export function WhoWeWork({ vertical = 'general' }: WhoWeWorkProps) {
 
           <RevealSection delay={0.15}>
             <TiltCard className="border border-red-500/30 rounded-xl p-8 bg-red-500/5 h-full">
-              <h3 className="text-xl font-bold text-white mb-6">
+              <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-6">
                 Not For
               </h3>
               <AnimatePresence>
@@ -95,14 +95,14 @@ export function WhoWeWork({ vertical = 'general' }: WhoWeWorkProps) {
                       className="flex gap-3"
                     >
                       <div className="w-5 h-5 rounded-full bg-red-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <span className="w-2 h-2 rounded-full bg-black" />
+                        <span className="w-2 h-2 rounded-full bg-black dark:bg-white" />
                       </div>
-                      <p className="text-zinc-300 font-light text-sm sm:text-base leading-relaxed">{item}</p>
+                      <p className="text-zinc-700 dark:text-zinc-300 font-light text-sm sm:text-base leading-relaxed">{item}</p>
                     </motion.div>
                   ))}
                 </motion.div>
               </AnimatePresence>
-              <p className="text-xs text-zinc-500 mt-6 pt-6 border-t border-white/5 font-light">
+              <p className="text-xs text-zinc-500 mt-6 pt-6 border-t border-zinc-200 dark:border-white/5 font-light">
                 This absolute clarity protects outcomes—and guarantees a high-performing partnership for both sides.
               </p>
             </TiltCard>

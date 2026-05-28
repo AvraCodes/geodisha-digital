@@ -17,7 +17,7 @@ export function SkewCard({
   className 
 }: SkewCardProps) {
   return (
-    <div className={cn("group relative w-full h-full min-h-[350px] flex transition-all duration-500", className)}>
+    <div className={cn("group relative w-full h-full min-h-[220px] flex transition-all duration-500", className)}>
       {/* Skewed gradient panels */}
       <span
         className="absolute -top-[10%] left-[25%] w-[50%] h-[120%] rounded-lg transform -skew-x-[15deg] transition-all duration-500 group-hover:skew-x-0 group-hover:left-[5%] group-hover:w-[90%] group-hover:-top-[5%] group-hover:h-[110%] group-hover:animate-pulse"
@@ -39,9 +39,9 @@ export function SkewCard({
       </span>
 
       {/* Content */}
-      <div className="relative z-20 left-0 w-full h-full p-8 bg-[rgba(10,10,10,0.6)] backdrop-blur-[20px] shadow-2xl rounded-xl border border-white/10 text-white transition-all duration-500 group-hover:left-[-15px] group-hover:px-10 flex flex-col justify-center">
-        <h2 className="text-2xl font-bold mb-6 text-white">{title}</h2>
-        <div className="text-base leading-relaxed text-white/80">{children}</div>
+      <div className="relative z-20 left-0 w-full h-full p-5 sm:p-6 bg-white/75 dark:bg-black/60 backdrop-blur-[20px] shadow-2xl rounded-xl border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white transition-all duration-500 group-hover:left-[-10px] group-hover:px-7 flex flex-col justify-center">
+        <h2 className="text-lg sm:text-xl font-bold mb-3 text-zinc-900 dark:text-white">{title}</h2>
+        <div className="text-sm leading-relaxed text-zinc-700 dark:text-white/80">{children}</div>
       </div>
     </div>
   );

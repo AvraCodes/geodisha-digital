@@ -14,6 +14,7 @@ import { Nurturing } from '@/components/sections/nurturing'
 import { WhoWeWork } from '@/components/sections/who-we-work'
 import { Credibility } from '@/components/sections/credibility'
 import { Engagement } from '@/components/sections/engagement'
+import { Testimonials } from '@/components/sections/testimonials'
 import { FinalCTA } from '@/components/sections/final-cta'
 import { Footer } from '@/components/sections/footer'
 
@@ -57,6 +58,8 @@ export default function Home() {
         <Credibility vertical={selectedVertical} />
         
         <Engagement vertical={selectedVertical} />
+        
+        <Testimonials />
         
         <FinalCTA vertical={selectedVertical} />
         

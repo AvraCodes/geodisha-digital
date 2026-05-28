@@ -55,21 +55,21 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
 
         {/* Dynamic Philosophy Summary Card */}
         <RevealSection delay={0.1}>
-          <TiltCard className="mb-12 p-6 sm:p-8 border border-white/10 rounded-2xl backdrop-blur-md bg-black/20 hover:border-orange-500/30 transition-all duration-500 shadow-xl">
+          <TiltCard className="mb-12 p-6 sm:p-8 border border-zinc-200 dark:border-white/10 rounded-2xl backdrop-blur-md bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-500 shadow-xl">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-4">
-                <h3 className="text-xl sm:text-2xl font-bold text-white tracking-wide">
+                <h3 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white tracking-wide">
                   Nurturing Is Not Communication. <span className="text-orange-400">It&apos;s Qualification.</span>
                 </h3>
                 <ul className="grid sm:grid-cols-2 gap-3">
                   {['What prospects explore', 'How deeply they engage', 'Whether intent builds over time', 'Which actions signal readiness'].map((item, i) => (
-                    <li key={i} className="flex items-center gap-2.5 text-zinc-300 font-light text-sm">
+                    <li key={i} className="flex items-center gap-2.5 text-zinc-700 dark:text-zinc-300 font-light text-sm">
                       <span className="w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0" /> {item}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8 flex-shrink-0">
+              <div className="border-t md:border-t-0 md:border-l border-zinc-200 dark:border-white/10 pt-6 md:pt-0 md:pl-8 flex-shrink-0">
                 <p className="text-base sm:text-lg font-medium text-orange-400">
                   Sales is activated only when <br className="hidden sm:inline" />
                   behavior proves intent—not when a form is filled.
@@ -84,13 +84,13 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
 
         {/* Dynamic Tab Switcher */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex rounded-full border border-white/10 bg-black/40 p-1 backdrop-blur-md relative">
+          <div className="inline-flex rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-black/40 p-1 backdrop-blur-md relative">
             <button
               onClick={() => setActiveTab('lifecycle')}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer relative z-10 ${
                 activeTab === 'lifecycle'
                   ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
-                  : 'text-zinc-400 hover:text-zinc-200'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
               }`}
             >
               <Layers className="w-4 h-4" />
@@ -101,7 +101,7 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer relative z-10 ${
                 activeTab === 'channels'
                   ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
-                  : 'text-zinc-400 hover:text-zinc-200'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
               }`}
             >
               <Network className="w-4 h-4" />
@@ -123,10 +123,10 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
                 className="space-y-6"
               >
                 <div className="text-center mb-6">
-                  <h3 className="text-xl font-bold text-white tracking-wide">
+                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white tracking-wide">
                     A Single, Controlled Lifecycle Flow
                   </h3>
-                  <p className="text-xs sm:text-sm text-zinc-400 font-light mt-1 max-w-xl mx-auto">
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light mt-1 max-w-xl mx-auto">
                     Every prospect moves through one standardized, metric-driven pipeline. No assumptions, no artificial score inflation.
                   </p>
                 </div>
@@ -135,12 +135,12 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
                 <div className="grid md:grid-cols-5 gap-4 relative">
                   
                   {/* Visual connecting line in background (desktop only) */}
-                  <div className="absolute top-[40px] left-[10%] right-[10%] h-0.5 bg-white/5 hidden md:block z-0" />
+                  <div className="absolute top-[40px] left-[10%] right-[10%] h-0.5 bg-zinc-200/50 dark:bg-white/5 hidden md:block z-0" />
 
                   {stages.map((stage, index) => (
                     <TiltCard 
                       key={index}
-                      className="p-5 border border-white/10 rounded-xl backdrop-blur-md bg-black/20 hover:border-orange-500/30 transition-all duration-300 relative z-10 flex flex-col justify-between"
+                      className="p-5 border border-zinc-200 dark:border-white/10 rounded-xl backdrop-blur-md bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-300 relative z-10 flex flex-col justify-between"
                     >
                       <div className="space-y-3">
                         <div className="flex justify-between items-center">
@@ -151,8 +151,8 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
                             <ChevronRight className="w-4 h-4 text-zinc-600 hidden md:block" />
                           )}
                         </div>
-                        <h4 className="font-bold text-white text-sm tracking-wide">{stage.title}</h4>
-                        <p className="text-xs text-zinc-400 leading-relaxed font-light">{stage.desc}</p>
+                        <h4 className="font-bold text-zinc-900 dark:text-white text-sm tracking-wide">{stage.title}</h4>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">{stage.desc}</p>
                       </div>
                     </TiltCard>
                   ))}
@@ -182,10 +182,10 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
                 className="space-y-6"
               >
                 <div className="text-center mb-6">
-                  <h3 className="text-xl font-bold text-white tracking-wide">
+                  <h3 className="text-xl font-bold text-zinc-900 dark:text-white tracking-wide">
                     Purpose-Driven Channel Strategy
                   </h3>
-                  <p className="text-xs sm:text-sm text-zinc-400 font-light mt-1 max-w-xl mx-auto">
+                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-light mt-1 max-w-xl mx-auto">
                     We scale promotional activities solely when evidence of high-value user intent supports the channel investment.
                   </p>
                 </div>
@@ -195,14 +195,14 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
                   {channels.map((channel, i) => (
                     <TiltCard 
                       key={i}
-                      className="p-5 border border-white/10 rounded-xl backdrop-blur-md bg-black/20 hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between"
+                      className="p-5 border border-zinc-200 dark:border-white/10 rounded-xl backdrop-blur-md bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between"
                     >
                       <div className="space-y-3">
                         <div className="text-orange-400 font-mono text-[10px] tracking-widest uppercase">
                           {channel.name}
                         </div>
-                        <h4 className="font-bold text-white text-sm tracking-wide leading-snug">{channel.role}</h4>
-                        <p className="text-xs text-zinc-400 leading-relaxed font-light">{channel.desc}</p>
+                        <h4 className="font-bold text-zinc-900 dark:text-white text-sm tracking-wide leading-snug">{channel.role}</h4>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">{channel.desc}</p>
                       </div>
                     </TiltCard>
                   ))}

@@ -4,6 +4,58 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Geo Disha Digital Light Theme - Vibrant Orange & Crisp Alabaster */
+  --background: oklch(0.98 0.005 250);
+  --foreground: oklch(0.12 0.01 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.12 0.01 250);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.12 0.01 250);
+  
+  /* Primary - Glowing Vibrant Orange */
+  --primary: oklch(0.64 0.22 45);
+  --primary-foreground: oklch(0.98 0 0);
+  
+  /* Secondary - Elegant Slate Gray */
+  --secondary: oklch(0.94 0.01 250);
+  --secondary-foreground: oklch(0.12 0.01 250);
+  
+  /* Muted - Charcoal Gray/Muted */
+  --muted: oklch(0.9 0.01 250);
+  --muted-foreground: oklch(0.45 0.01 250);
+  
+  /* Accent - Amber glow */
+  --accent: oklch(0.7 0.18 55);
+  --accent-foreground: oklch(0.12 0.01 250);
+  
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0 0);
+  
+  --border: oklch(0.88 0.01 250);
+  --input: oklch(0.94 0.01 250);
+  --ring: oklch(0.64 0.22 45);
+  
+  /* Chart colors */
+  --chart-1: oklch(0.64 0.22 45);
+  --chart-2: oklch(0.6 0.15 50);
+  --chart-3: oklch(0.55 0.12 55);
+  --chart-4: oklch(0.5 0.1 60);
+  --chart-5: oklch(0.75 0.2 40);
+  
+  --radius: 0.75rem;
+  
+  /* Glow effects */
+  --glow-orange: oklch(0.64 0.22 45 / 0.15);
+  --glow-amber: oklch(0.7 0.18 55 / 0.15);
+  
+  /* Glass effect */
+  --glass: oklch(1 0 0 / 0.75);
+  --glass-border: oklch(0 0 0 / 0.08);
+
+  color-scheme: light;
+}
+
+.dark {
   /* Geo Disha Digital Dark Theme - Orange/Black */
   --background: oklch(0.08 0.01 250);
   --foreground: oklch(0.98 0 0);
@@ -28,21 +80,9 @@
   --accent: oklch(0.65 0.2 50);
   --accent-foreground: oklch(0.08 0 0);
   
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.98 0 0);
-  
   --border: oklch(0.22 0.01 250);
   --input: oklch(0.18 0.01 250);
   --ring: oklch(0.7 0.18 45);
-  
-  /* Chart colors */
-  --chart-1: oklch(0.7 0.18 45);
-  --chart-2: oklch(0.6 0.15 50);
-  --chart-3: oklch(0.55 0.12 55);
-  --chart-4: oklch(0.5 0.1 60);
-  --chart-5: oklch(0.75 0.2 40);
-  
-  --radius: 0.75rem;
   
   /* Glow effects */
   --glow-orange: oklch(0.7 0.2 45);
@@ -54,6 +94,7 @@
 
   color-scheme: dark;
 }
+
 
 @theme inline {
   --font-sans: 'Geist', 'Geist Fallback', system-ui, sans-serif;
@@ -104,8 +145,8 @@
     position: relative;
   }
   html {
-    background-color: oklch(0.08 0.01 250);
-    color: oklch(0.98 0 0);
+    background-color: var(--background);
+    color: var(--foreground);
     scroll-behavior: smooth;
   }
   body {
@@ -117,17 +158,17 @@
 @layer utilities {
   /* Glassmorphism utilities */
   .glass {
-    background: oklch(0.15 0.01 250 / 0.6);
+    background: var(--glass);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid oklch(0.3 0.02 250 / 0.3);
+    border: 1px solid var(--glass-border);
   }
   
   .glass-subtle {
-    background: oklch(0.12 0.01 250 / 0.4);
+    background: var(--glass);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid oklch(0.25 0.01 250 / 0.2);
+    border: 1px solid var(--glass-border);
   }
   
   /* Glow effects */

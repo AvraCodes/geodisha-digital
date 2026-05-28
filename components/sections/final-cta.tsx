@@ -29,7 +29,7 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
               <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8 text-balance">
                 {current.title}
               </h2>
-              <p className="text-lg text-zinc-300 font-light mb-12 leading-relaxed max-w-3xl mx-auto">
+              <p className="text-lg text-zinc-700 dark:text-zinc-300 font-light mb-12 leading-relaxed max-w-3xl mx-auto">
                 {current.sub}
               </p>
             </motion.div>
@@ -52,7 +52,7 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
                 </HoverButton>
               </a>
               <a href="#contact" className="w-full sm:w-auto">
-                <HoverButton className="bg-white/5 text-white/70 border border-white/10 hover:border-white/20 w-full sm:w-auto">
+                <HoverButton className="bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-white/70 border border-zinc-200 dark:border-white/10 hover:border-zinc-300 dark:hover:border-white/20 w-full sm:w-auto">
                   {current.btn2}
                 </HoverButton>
               </a>

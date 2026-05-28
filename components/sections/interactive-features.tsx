@@ -67,10 +67,10 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
             <span className="text-orange-400 font-mono text-xs tracking-widest uppercase mb-3 inline-block px-3 py-1 rounded-full bg-orange-500/10 border border-orange-500/20">
               Live Capabilities
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight mb-4 leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-bold text-zinc-900 dark:text-white tracking-tight mb-4 leading-tight">
               Intelligence in Action
             </h2>
-            <p className="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base font-light">
+            <p className="text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base font-light">
               Explore the live behavioral metrics and interactive event models mapping directly to your bottom line.
             </p>
           </div>
@@ -79,7 +79,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
         <div className="mx-auto grid gap-8 lg:grid-cols-2">
           
           {/* Card 1: Re-engineered Professional District Geofencing Map Dashboard */}
-          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+          <FeatureCard className="backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
             <CardHeader className="pb-3 z-10">
               <CardHeading
                 icon={MapIcon}
@@ -89,7 +89,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
             </CardHeader>
 
             {/* Real-time Circular Sweeping Radar Scope Dashboard */}
-            <div className="relative flex-1 min-h-[280px] md:min-h-[340px] flex flex-col justify-between p-4 sm:p-6 select-none overflow-hidden bg-black/50 border-t border-white/5">
+            <div className="relative flex-1 min-h-[280px] md:min-h-[340px] flex flex-col justify-between p-4 sm:p-6 select-none overflow-hidden bg-zinc-50/50 dark:bg-black/50 border-t border-zinc-200 dark:border-white/5">
               
               {/* Map grid lines overlay */}
               <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:20px_20px] pointer-events-none" />
@@ -199,15 +199,15 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
                   <div className="w-10 h-10 rounded-full bg-orange-500/10 border border-orange-500/40 flex items-center justify-center shadow-[0_0_20px_rgba(249,115,22,0.3)]">
                     <MapIcon className="w-5 h-5 text-orange-400" />
                   </div>
-                  <span className="text-[8px] font-mono text-zinc-400 mt-1.5 uppercase tracking-widest bg-black/75 px-1.5 py-0.5 rounded border border-white/5">MAP_SERVER</span>
+                  <span className="text-[8px] font-mono text-zinc-600 dark:text-zinc-400 mt-1.5 uppercase tracking-widest bg-zinc-100 dark:bg-black/75 px-1.5 py-0.5 rounded border border-zinc-200 dark:border-white/5">MAP_SERVER</span>
                 </div>
               </div>
 
               {/* Active geofence logs box - completely deletes AI scifi look */}
-              <div className="relative z-10 mt-auto bg-black/80 border border-white/5 rounded-xl p-3 shadow-inner">
-                <div className="flex items-center gap-2 border-b border-white/5 pb-1.5 mb-2">
+              <div className="relative z-10 mt-auto bg-zinc-100/80 dark:bg-black/80 border border-zinc-200 dark:border-white/5 rounded-xl p-3 shadow-inner">
+                <div className="flex items-center gap-2 border-b border-zinc-200 dark:border-white/5 pb-1.5 mb-2">
                   <Terminal className="w-3.5 h-3.5 text-orange-500" />
-                  <span className="text-[9px] font-mono font-bold text-zinc-400 uppercase tracking-widest">Attribution Stream Console</span>
+                  <span className="text-[9px] font-mono font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-widest">Attribution Stream Console</span>
                 </div>
                 <div className="space-y-1">
                   {logs.map((log, index) => (
@@ -227,7 +227,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
           </FeatureCard>
 
           {/* Card 2: Visual Attribution Timeline Sequencer Widget */}
-          <FeatureCard className="bg-zinc-950/40 border-white/5 backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+          <FeatureCard className="backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
             <CardHeader className="pb-3 z-10">
               <CardHeading
                 icon={Calendar}
@@ -237,7 +237,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
             </CardHeader>
 
             {/* Sequence flow track */}
-            <div className="relative flex-1 min-h-[260px] md:min-h-[300px] flex flex-col justify-center px-5 sm:px-8 py-5 sm:py-6 select-none border-t border-white/5">
+            <div className="relative flex-1 min-h-[260px] md:min-h-[300px] flex flex-col justify-center px-5 sm:px-8 py-5 sm:py-6 select-none border-t border-zinc-200 dark:border-white/5">
               <div className="absolute inset-0 bg-[radial-gradient(#ffffff02_1px,transparent_1px)] [background-size:24px_24px]" />
               
               <div className="relative flex flex-col gap-6 z-10">
@@ -259,7 +259,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
                     className="flex items-start gap-4 relative"
                   >
                     {/* Ring anchor */}
-                    <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-[#0f0f18] border border-orange-500/20 shadow-inner z-10 flex-none group-hover:border-orange-500/50 transition-colors">
+                    <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-zinc-50 dark:bg-[#0f0f18] border border-zinc-200 dark:border-orange-500/20 shadow-inner z-10 flex-none group-hover:border-orange-500/50 transition-colors">
                       <item.icon className="w-5 h-5 text-orange-400" />
                       {index < 3 && (
                         <span className="absolute bottom-[-10px] w-2 h-2 rounded-full bg-orange-500/60 animate-bounce" style={{ animationDelay: `${index * 0.4}s` }} />
@@ -278,7 +278,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
                           {item.status}
                         </span>
                       </div>
-                      <p className="text-zinc-400 text-xs mt-0.5 leading-snug">{item.desc}</p>
+                      <p className="text-zinc-600 dark:text-zinc-400 text-xs mt-0.5 leading-snug">{item.desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -287,7 +287,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
           </FeatureCard>
 
           {/* Card 3: Premium Dynamic Venn Cohort Intelligence Widget */}
-          <FeatureCard className="p-8 lg:col-span-2 bg-zinc-950/40 border-white/5 backdrop-blur-xl rounded-2xl flex flex-col justify-between gap-8 min-h-[380px]">
+          <FeatureCard className="p-8 lg:col-span-2 backdrop-blur-xl rounded-2xl flex flex-col justify-between gap-8 min-h-[380px]">
             <AnimatePresence>
               <motion.p 
                 key={vertical}
@@ -295,14 +295,14 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
-                className="mx-auto max-w-3xl text-balance text-center text-xl sm:text-2xl font-semibold text-white tracking-wide leading-relaxed"
+                className="mx-auto max-w-3xl text-balance text-center text-xl sm:text-2xl font-semibold text-zinc-900 dark:text-white tracking-wide leading-relaxed"
               >
                 {current.card3.desc}
               </motion.p>
             </AnimatePresence>
 
             {/* Overlapping glowing indicator rings replaced by Telemetry Micro-Widgets */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 justify-items-center py-6 border-t border-white/5 w-full">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 justify-items-center py-6 border-t border-zinc-200 dark:border-white/5 w-full">
               <TelemetryWidget
                 type="intent"
                 label="Attributed Intent"
@@ -348,7 +348,7 @@ interface FeatureCardProps {
 }
 
 const FeatureCard = ({ children, className }: FeatureCardProps) => (
-  <Card className={cn('group relative rounded-2xl border border-white/5 bg-zinc-950/40 shadow-2xl hover:border-orange-500/20 transition-all duration-500 shadow-zinc-950/50', className)}>
+  <Card className={cn('group relative rounded-2xl border border-zinc-200 dark:border-white/5 bg-white/40 dark:bg-zinc-950/40 shadow-2xl hover:border-orange-500/20 transition-all duration-500 shadow-zinc-950/50', className)}>
     <CardDecorator />
     {children}
   </Card>
@@ -375,7 +375,7 @@ const CardHeading = ({ icon: Icon, title, description }: CardHeadingProps) => (
       <Icon className="size-4 animate-pulse text-orange-500" />
       {title}
     </span>
-    <p className="mt-4 text-lg sm:text-xl font-bold text-white tracking-wide leading-snug">{description}</p>
+    <p className="mt-4 text-lg sm:text-xl font-bold text-zinc-900 dark:text-white tracking-wide leading-snug">{description}</p>
   </div>
 )
 
@@ -390,19 +390,19 @@ interface TelemetryWidgetProps {
 const TelemetryWidget = ({ type, label, icon: Icon, value, subText }: TelemetryWidgetProps) => {
   return (
     <div className="flex flex-col items-center gap-3 group/widget w-full max-w-[150px] cursor-pointer">
-      <div className="bg-gradient-to-b from-white/10 to-transparent p-px rounded-2xl w-full flex justify-center group-hover/widget:scale-105 transition-all duration-300">
-        <div className="bg-gradient-to-b from-zinc-900/90 to-black relative flex flex-col items-center justify-center w-full aspect-square rounded-[15px] p-4 shadow-2xl overflow-hidden">
+      <div className="bg-gradient-to-b from-zinc-200 to-transparent dark:from-white/10 dark:to-transparent p-px rounded-2xl w-full flex justify-center group-hover/widget:scale-105 transition-all duration-300">
+        <div className="bg-gradient-to-b from-zinc-50/90 to-zinc-100 dark:from-zinc-900/90 dark:to-black relative flex flex-col items-center justify-center w-full aspect-square rounded-[15px] p-4 shadow-2xl overflow-hidden">
           
           {/* Inner Widget Visuals */}
           {type === 'intent' && (
             <div className="relative w-16 h-16 flex items-center justify-center mb-1">
               <svg className="absolute w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                <circle className="text-white/5" stroke="currentColor" strokeWidth="2.5" fill="none" cx="18" cy="18" r="15" />
+                <circle className="text-zinc-900/10 dark:text-white/5" stroke="currentColor" strokeWidth="2.5" fill="none" cx="18" cy="18" r="15" />
                 <circle className="text-orange-500" stroke="currentColor" strokeWidth="2.5" strokeDasharray="100" strokeDashoffset="25" strokeLinecap="round" fill="none" cx="18" cy="18" r="15" />
               </svg>
               <div className="flex flex-col items-center justify-center z-10">
                 <Icon className="w-3.5 h-3.5 text-orange-400 animate-pulse mb-0.5" />
-                <span className="text-[11px] font-bold text-white font-mono leading-none">{value}</span>
+                <span className="text-[11px] font-bold text-zinc-900 dark:text-white font-mono leading-none">{value}</span>
               </div>
             </div>
           )}
@@ -418,7 +418,7 @@ const TelemetryWidget = ({ type, label, icon: Icon, value, subText }: TelemetryW
           )}
 
           {type === 'match' && (
-            <div className="relative w-16 h-16 flex items-center justify-center mb-1 border border-white/5 rounded-xl bg-white/5 overflow-hidden">
+            <div className="relative w-16 h-16 flex items-center justify-center mb-1 border border-zinc-200 dark:border-white/5 rounded-xl bg-zinc-100 dark:bg-white/5 overflow-hidden">
               <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(249,115,22,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(249,115,22,0.05)_1px,transparent_1px)] bg-[size:8px_8px]" />
               <div className="absolute w-8 h-8 rounded-full border border-dashed border-orange-500/40 animate-ping" />
               <div className="absolute w-5 h-5 rounded-full border border-orange-500/60 flex items-center justify-center">
@@ -437,11 +437,11 @@ const TelemetryWidget = ({ type, label, icon: Icon, value, subText }: TelemetryW
           )}
 
           {/* Metric Label */}
-          <span className="text-[10px] font-mono font-bold tracking-wider text-white mt-1 leading-none">{type === 'sync' ? value : subText}</span>
+          <span className="text-[10px] font-mono font-bold tracking-wider text-zinc-900 dark:text-white mt-1 leading-none">{type === 'sync' ? value : subText}</span>
           <span className="text-[8px] font-mono text-zinc-500 mt-0.5 leading-none">{type === 'sync' ? subText : label}</span>
         </div>
       </div>
-      <span className="text-zinc-400 text-xs tracking-wider font-mono text-center group-hover/widget:text-orange-400 transition-colors">{label}</span>
+      <span className="text-zinc-600 dark:text-zinc-400 text-xs tracking-wider font-mono text-center group-hover/widget:text-orange-400 transition-colors">{label}</span>
     </div>
   )
 }

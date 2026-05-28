@@ -36,7 +36,7 @@ const CLIENTS = [
 
 const StatItem = ({ value, label }: { value: string; label: string }) => (
   <div className="flex flex-col items-center justify-center transition-transform hover:-translate-y-1 cursor-default">
-    <span className="text-base font-bold text-white sm:text-lg">{value}</span>
+    <span className="text-base font-bold text-zinc-900 dark:text-white sm:text-lg">{value}</span>
     <span className="text-[9px] uppercase tracking-wider text-zinc-500 font-medium sm:text-[10px] text-balance text-center">
       {label}
     </span>
@@ -208,15 +208,15 @@ export function Hero({ selectedVertical }: HeroProps) {
               >
                 {/* Badge */}
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-md transition-colors hover:bg-white/10">
-                    <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/50 dark:bg-white/5 px-3 py-1.5 backdrop-blur-md transition-colors hover:bg-zinc-200 dark:hover:bg-white/10">
+                    <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-2">
                       {current.badge}
                       <Star className="w-3.5 h-3.5 text-orange-500 fill-orange-500 animate-pulse" />
                     </span>
                   </div>
                 </div>
 
-                <h1 className="text-2xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.15] sm:leading-none">
+                <h1 className="text-2xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.15] sm:leading-none">
                   {current.headline[0]} <br />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">
                     {current.headline[1]}
@@ -224,9 +224,9 @@ export function Hero({ selectedVertical }: HeroProps) {
                 </h1>
 
                 {/* Description */}
-                <div className="space-y-3 sm:space-y-4 max-w-xl text-sm sm:text-lg text-zinc-400 leading-relaxed font-light">
+                <div className="space-y-3 sm:space-y-4 max-w-xl text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">
                   {current.desc.map((p, i) => (
-                    <p key={i} className="text-zinc-400 font-light leading-relaxed">
+                    <p key={i} className="text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                       {p}
                     </p>
                   ))}
@@ -235,14 +235,14 @@ export function Hero({ selectedVertical }: HeroProps) {
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
                   <a href={current.cta1Href}>
-                    <HoverButton className="bg-orange-500/20 text-orange-500 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
+                    <HoverButton className="bg-orange-500/10 dark:bg-orange-500/20 text-orange-500 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                       {current.cta1}
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </HoverButton>
                   </a>
 
                   <a href={current.cta2Href}>
-                    <HoverButton className="bg-white/5 text-white/70 border border-white/10 hover:border-white/20 group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
+                    <HoverButton className="bg-zinc-100 dark:bg-white/5 text-zinc-700 dark:text-white/70 border border-zinc-200 dark:border-white/10 hover:border-zinc-200 dark:hover:border-white/20 group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                       {current.cta2}
                     </HoverButton>
                   </a>
@@ -263,7 +263,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               >
-                <TiltCard className="relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 p-5 sm:p-8 backdrop-blur-xl shadow-2xl">
+                <TiltCard className="relative overflow-hidden rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-5 sm:p-8 backdrop-blur-xl shadow-2xl">
                   {/* Card Glow Effect */}
                   <div className="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
 
@@ -273,18 +273,18 @@ export function Hero({ selectedVertical }: HeroProps) {
                         <Target className="h-6 w-6 text-orange-500" />
                       </div>
                       <div>
-                        <div className="text-3xl font-bold tracking-tight text-white">{current.statVal}</div>
-                        <div className="text-sm text-zinc-400">{current.statLabel}</div>
+                        <div className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">{current.statVal}</div>
+                        <div className="text-sm text-zinc-500 dark:text-zinc-400">{current.statLabel}</div>
                       </div>
                     </div>
 
                     {/* Progress Bar Section */}
                     <div className="space-y-3 mb-8">
                       <div className="flex justify-between text-sm">
-                        <span className="text-zinc-400">System Accuracy</span>
+                        <span className="text-zinc-500 dark:text-zinc-400">System Accuracy</span>
                         <span className="text-orange-400 font-medium">{current.statBar}</span>
                       </div>
-                      <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800/50">
+                      <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800/50">
                         <div 
                           className="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-300 transition-all duration-1000" 
                           style={{ width: current.statBar }}
@@ -292,29 +292,29 @@ export function Hero({ selectedVertical }: HeroProps) {
                       </div>
                     </div>
 
-                    <div className="h-px w-full bg-white/10 mb-6" />
+                    <div className="h-px w-full bg-zinc-200 dark:bg-white/10 mb-6" />
 
                     {/* Mini Stats Grid - Stacks vertically on mobile, horizontally on tablet/desktop */}
                     <div className="flex flex-col sm:grid sm:grid-cols-5 gap-4 sm:gap-2 items-center text-center">
                       <StatItem value={current.stat1Val} label={current.stat1Label} />
-                      <div className="hidden sm:block w-px h-8 bg-white/10 mx-auto" />
-                      <div className="sm:hidden w-full h-px bg-white/10" />
+                      <div className="hidden sm:block w-px h-8 bg-zinc-200 dark:bg-white/10 mx-auto" />
+                      <div className="sm:hidden w-full h-px bg-zinc-200 dark:bg-white/10" />
                       <StatItem value={current.stat2Val} label={current.stat2Label} />
-                      <div className="hidden sm:block w-px h-8 bg-white/10 mx-auto" />
-                      <div className="sm:hidden w-full h-px bg-white/10" />
+                      <div className="hidden sm:block w-px h-8 bg-zinc-200 dark:bg-white/10 mx-auto" />
+                      <div className="sm:hidden w-full h-px bg-zinc-200 dark:bg-white/10" />
                       <StatItem value={current.stat3Val} label={current.stat3Label} />
                     </div>
 
                     {/* Tag Pills */}
                     <div className="mt-8 flex flex-wrap gap-2">
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-300">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-600 dark:text-zinc-300">
                         <span className="relative flex h-2 w-2">
                           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                           <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                         </span>
                         ACTIVE ENGINE
                       </div>
-                      <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-300">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-600 dark:text-zinc-300">
                         <Crown className="w-3 h-3 text-yellow-500 animate-bounce" />
                         PREMIUM
                       </div>
@@ -324,32 +324,6 @@ export function Hero({ selectedVertical }: HeroProps) {
               </motion.div>
             </AnimatePresence>
 
-            {/* Marquee Card */}
-            <TiltCard className="animate-fade-in delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 py-6 sm:py-8 backdrop-blur-xl hidden sm:block">
-              <h3 className="mb-6 px-8 text-sm font-medium text-zinc-400">Trusted by Industry Leaders</h3>
-
-              <div
-                className="relative flex overflow-hidden"
-                style={{
-                  maskImage: 'linear-gradient(to right, transparent, black 20%, black 80%, transparent)',
-                  WebkitMaskImage: 'linear-gradient(to right, transparent, black 20%, black 80%, transparent)'
-                }}
-              >
-                <div className="animate-marquee flex gap-12 whitespace-nowrap px-4">
-                  {[...CLIENTS, ...CLIENTS, ...CLIENTS].map((client, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center gap-2 opacity-50 transition-all hover:opacity-100 hover:scale-105 cursor-default grayscale hover:grayscale-0"
-                    >
-                      <client.icon className="h-6 w-6 text-white fill-current" />
-                      <span className="text-lg font-bold text-white tracking-tight">
-                        {client.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </TiltCard>
 
           </div>
         </div>

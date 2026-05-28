@@ -1,3 +1,5 @@
+"use client";
+
 import {
   Facebook,
   Github,
@@ -11,6 +13,32 @@ import {
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import dynamic from 'next/dynamic';
+
+const Map = dynamic(
+  () => import('@/components/ui/map-component').then((mod) => mod.Map),
+  { ssr: false }
+);
+
+const MapMarker = dynamic(
+  () => import('@/components/ui/map-component').then((mod) => mod.MapMarker),
+  { ssr: false }
+);
+
+const MarkerContent = dynamic(
+  () => import('@/components/ui/map-component').then((mod) => mod.MarkerContent),
+  { ssr: false }
+);
+
+const MarkerTooltip = dynamic(
+  () => import('@/components/ui/map-component').then((mod) => mod.MarkerTooltip),
+  { ssr: false }
+);
+
+const MapControls = dynamic(
+  () => import('@/components/ui/map-component').then((mod) => mod.MapControls),
+  { ssr: false }
+);
 
 const data = {
   linkedinLink: 'https://linkedin.com/company/geodisha',
@@ -83,8 +111,15 @@ const contactInfo = [
 ];
 
 export function Footer() {
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (typeof window !== 'undefined' && window.location.pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <footer className="bg-zinc-950/40 border-t border-white/5 mt-12 sm:mt-16 w-full place-self-end rounded-t-2xl sm:rounded-t-3xl relative z-10 overflow-hidden font-sans">
+    <footer className="bg-zinc-100/50 dark:bg-zinc-950/40 border-t border-zinc-200 dark:border-white/5 mt-12 sm:mt-16 w-full place-self-end rounded-t-2xl sm:rounded-t-3xl relative z-10 overflow-hidden font-sans">
       
       {/* Decorative Aura Background */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
@@ -94,7 +129,11 @@ export function Footer() {
           
           {/* Brand Info */}
           <div className="flex flex-col items-center sm:items-start text-center sm:text-left justify-start">
-            <Link href="/" className="flex items-center">
+            <Link 
+              href="/" 
+              onClick={handleLogoClick}
+              className="flex items-center cursor-pointer relative z-10"
+            >
               <Image
                 src={data.company.logo}
                 alt="GeoDisha logo"
@@ -105,7 +144,7 @@ export function Footer() {
               />
             </Link>
 
-            <p className="text-zinc-400 mt-2 max-w-sm text-sm leading-relaxed font-light sm:max-w-xs">
+            <p className="text-zinc-600 dark:text-zinc-400 mt-2 max-w-sm text-sm leading-relaxed font-light sm:max-w-xs">
               {data.company.description}
             </p>
 
@@ -114,7 +153,7 @@ export function Footer() {
                 <li key={label}>
                   <Link
                     href={href}
-                    className="text-orange-400 hover:text-white transition-colors duration-300"
+                    className="text-orange-400 hover:text-zinc-900 dark:hover:text-white transition-colors duration-300"
                   >
                     <span className="sr-only">{label}</span>
                     <Icon className="size-5" />
@@ -122,6 +161,28 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+
+            {/* Location Mini Map */}
+            <div className="mt-6 w-full max-w-sm sm:max-w-xs h-40 rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10 relative shadow-sm group select-none">
+              <Map
+                center={[88.3639, 22.5726]}
+                zoom={11}
+              >
+                <MapMarker longitude={88.3639} latitude={22.5726}>
+                  <MarkerContent>
+                    <div className="relative flex h-3.5 w-3.5 items-center justify-center">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500 border border-white"></span>
+                    </div>
+                  </MarkerContent>
+                  <MarkerTooltip>
+                    <div className="font-semibold text-xs text-zinc-900 dark:text-white">GeoDisha Digital HQ</div>
+                    <div className="text-[10px] text-zinc-600 dark:text-zinc-400">Kolkata, WB, India</div>
+                  </MarkerTooltip>
+                </MapMarker>
+                <MapControls showZoom={false} showCompass={false} />
+              </Map>
+            </div>
           </div>
 
           {/* Links Grid */}
@@ -134,7 +195,7 @@ export function Footer() {
                 {aboutLinks.map(({ text, href }) => (
                   <li key={text}>
                     <Link
-                      className="text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)] transition-all duration-300 font-light block w-fit mx-auto sm:mx-0"
+                      className="text-zinc-600 dark:text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)] transition-all duration-300 font-light block w-fit mx-auto sm:mx-0"
                       href={href}
                     >
                       {text}
@@ -151,7 +212,7 @@ export function Footer() {
                 {serviceLinks.map(({ text, href }) => (
                   <li key={text}>
                     <Link
-                      className="text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)] transition-all duration-300 font-light block w-fit mx-auto sm:mx-0"
+                      className="text-zinc-600 dark:text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)] transition-all duration-300 font-light block w-fit mx-auto sm:mx-0"
                       href={href}
                     >
                       {text}
@@ -173,10 +234,10 @@ export function Footer() {
                         "transition-all duration-300 font-light block w-fit mx-auto sm:mx-0",
                         hasIndicator
                           ? 'group flex justify-center gap-1.5 sm:justify-start items-center hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)]'
-                          : 'text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)]'
+                          : 'text-zinc-600 dark:text-zinc-400 hover:text-orange-400 hover:drop-shadow-[0_0_6px_rgba(249,115,22,0.5)]'
                       )}
                     >
-                      <span className="text-zinc-400 group-hover:text-orange-400 transition-colors duration-300">
+                      <span className="text-zinc-600 dark:text-zinc-400 group-hover:text-orange-400 transition-colors duration-300">
                         {text}
                       </span>
                       {hasIndicator && (
@@ -200,11 +261,11 @@ export function Footer() {
                     <div className="flex items-center justify-center gap-2 sm:justify-start">
                       <Icon className="text-orange-400 size-4 shrink-0" />
                       {isAddress ? (
-                        <address className="text-zinc-400 not-italic font-light">
+                        <address className="text-zinc-600 dark:text-zinc-400 not-italic font-light">
                           {text}
                         </address>
                       ) : (
-                        <span className="text-zinc-400 font-light">
+                        <span className="text-zinc-600 dark:text-zinc-400 font-light">
                           {text}
                         </span>
                       )}
@@ -217,13 +278,13 @@ export function Footer() {
         </div>
 
         {/* Footer Base */}
-        <div className="mt-8 border-t border-white/5 pt-5 sm:mt-10 sm:pt-6">
+        <div className="mt-8 border-t border-zinc-200 dark:border-white/5 pt-5 sm:mt-10 sm:pt-6">
           <div className="text-center sm:flex sm:items-center sm:justify-between sm:text-left">
-            <p className="text-xs text-zinc-500 font-light">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 font-light">
               <span className="block sm:inline">All rights reserved.</span>
             </p>
 
-            <p className="text-zinc-500 mt-4 text-xs font-light sm:order-first sm:mt-0">
+            <p className="text-zinc-500 dark:text-zinc-400 mt-4 text-xs font-light sm:order-first sm:mt-0">
               &copy; {new Date().getFullYear()} {data.company.name}
             </p>
           </div>

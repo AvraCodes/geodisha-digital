@@ -48,7 +48,7 @@ export function CoreBelief({ vertical = 'general' }: CoreBeliefProps) {
                 transition={{ duration: 0.3 }}
                 className="space-y-6"
               >
-                <p className="text-base text-zinc-300 font-light leading-relaxed">
+                <p className="text-base text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
                   {current.intro}
                 </p>
                 <ul className="space-y-4">
@@ -61,12 +61,12 @@ export function CoreBelief({ vertical = 'general' }: CoreBeliefProps) {
                       className="flex gap-3 text-foreground"
                     >
                       <span className="text-orange-500 font-medium">•</span>
-                      <span className="text-zinc-300 text-sm sm:text-base font-light">{item}</span>
+                      <span className="text-zinc-700 dark:text-zinc-300 text-sm sm:text-base font-light">{item}</span>
                     </motion.li>
                   ))}
                 </ul>
                 
-                <TiltCard className="p-6 border border-white/10 bg-black/20 rounded-xl mt-8">
+                <TiltCard className="p-6 border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/20 rounded-xl mt-8">
                   <p className="text-xs uppercase tracking-wider text-zinc-500 font-semibold mb-2">
                     FOUNDATIONAL DIAGNOSTIC
                   </p>
@@ -94,11 +94,11 @@ export function CoreBelief({ vertical = 'general' }: CoreBeliefProps) {
                     viewport={{ once: true }}
                     className="flex items-center gap-4"
                   >
-                    <div className="flex items-center gap-3 w-full p-4 rounded-xl border border-white/5 bg-black/40 backdrop-blur-md hover:border-orange-500/30 transition-all group">
+                    <div className="flex items-center gap-3 w-full p-4 rounded-xl border border-zinc-200/50 dark:border-white/5 bg-white/40 dark:bg-black/40 backdrop-blur-md hover:border-orange-500/30 transition-all group">
                       <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-500 font-mono text-xs group-hover:bg-orange-500 group-hover:text-black transition-colors">
                         0{index + 1}
                       </div>
-                      <span className="font-bold text-white tracking-wide text-sm sm:text-base">{step}</span>
+                      <span className="font-bold text-zinc-900 dark:text-white tracking-wide text-sm sm:text-base">{step}</span>
                     </div>
                   </motion.div>
                 ))}

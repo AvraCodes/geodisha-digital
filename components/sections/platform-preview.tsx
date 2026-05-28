@@ -34,13 +34,13 @@ export function PlatformPreview({ vertical = 'general' }: PlatformPreviewProps) 
                   <span className="w-1.5 h-1.5 bg-orange-500 rounded-full animate-pulse" />
                   {current.badge}
                 </span>
-                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-white text-balance leading-tight mt-2 sm:mt-4">
+                <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-zinc-900 dark:text-white text-balance leading-tight mt-2 sm:mt-4">
                   {current.title.split(' backed by ')[0]} backed by{' '}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400" style={{ textShadow: '0 0 30px rgba(249,115,22,0.15)' }}>
                     {current.title.split(' backed by ')[1]}
                   </span>
                 </h2>
-                <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-zinc-400 max-w-3xl mx-auto leading-relaxed font-light">
+                <p className="mt-3 sm:mt-4 text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl mx-auto leading-relaxed font-light">
                   {current.desc}
                 </p>
               </motion.div>

@@ -74,11 +74,11 @@ export function Credibility({ vertical = 'general' }: CredibilityProps) {
                   key={index}
                   variants={itemVariants}
                 >
-                  <TiltCard className="flex gap-4 p-6 border border-white/10 rounded-lg bg-black/20 hover:bg-black/30 backdrop-blur-md transition-colors h-full">
+                  <TiltCard className="flex gap-4 p-6 border border-zinc-200 dark:border-white/10 rounded-lg bg-white/40 dark:bg-black/20 hover:bg-zinc-200/50 dark:hover:bg-black/30 backdrop-blur-md transition-colors h-full">
                     <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center flex-shrink-0">
                       <span className="text-orange-400 font-bold text-sm">{index + 1}</span>
                     </div>
-                    <p className="text-zinc-300 font-light text-sm sm:text-base leading-relaxed pt-0.5">
+                    <p className="text-zinc-700 dark:text-zinc-300 font-light text-sm sm:text-base leading-relaxed pt-0.5">
                       {reason}
                     </p>
                   </TiltCard>
@@ -97,11 +97,11 @@ export function Credibility({ vertical = 'general' }: CredibilityProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <TiltCard className="bg-black/20 backdrop-blur-md border border-white/10 rounded-lg p-8">
+              <TiltCard className="bg-white/40 dark:bg-black/20 backdrop-blur-md border border-zinc-200 dark:border-white/10 rounded-lg p-8">
                 <p className="text-xs text-orange-500 mb-4 font-bold tracking-widest uppercase">
                   SOCIAL PROOF & VERIFIED METRICS
                 </p>
-                <p className="text-zinc-300 text-sm font-light">
+                <p className="text-zinc-700 dark:text-zinc-300 text-sm font-light">
                   {current.proof}
                 </p>
               </TiltCard>

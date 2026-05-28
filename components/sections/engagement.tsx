@@ -54,17 +54,17 @@ export function Engagement({ vertical = 'general' }: EngagementProps) {
                   transition={{ duration: 0.5, delay: index * 0.08 }}
                   viewport={{ once: true, margin: '-50px' }}
                 >
-                  <TiltCard className="flex gap-6 w-full p-6 rounded-xl hover:bg-black/10 transition-colors border border-white/5 bg-black/5">
+                  <TiltCard className="flex gap-6 w-full p-6 rounded-xl hover:bg-zinc-200/50 dark:hover:bg-black/10 transition-colors border border-zinc-200 dark:border-white/5 bg-zinc-100/50 dark:bg-black/5">
                     <div className="flex-shrink-0">
                       <div className="flex items-center justify-center h-12 w-12 rounded-xl bg-orange-500/10 border border-orange-500/20 text-orange-500 font-bold text-lg">
                         0{index + 1}
                       </div>
                     </div>
                     <div className="flex-grow pt-1">
-                      <h3 className="text-lg font-bold text-white mb-2 tracking-wide">
+                      <h3 className="text-lg font-bold text-zinc-900 dark:text-white mb-2 tracking-wide">
                         {step.title}
                       </h3>
-                      <p className="text-sm sm:text-base text-zinc-300 font-light leading-relaxed">
+                      <p className="text-sm sm:text-base text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
                         {step.desc}
                       </p>
                     </div>
@@ -84,7 +84,7 @@ export function Engagement({ vertical = 'general' }: EngagementProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <TiltCard className="backdrop-blur-md bg-black/20 border border-white/10 rounded-lg p-8 text-center">
+              <TiltCard className="backdrop-blur-md bg-white/40 dark:bg-black/20 border border-zinc-200 dark:border-white/10 rounded-lg p-8 text-center">
                 <p className="text-lg font-semibold text-orange-400">
                   {current.bottom}
                 </p>
