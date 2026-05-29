@@ -8,8 +8,8 @@ export const BackgroundGradientAnimation = ({
   gradientBackgroundEnd = "rgb(10, 0, 0)",   // Very dark red
   firstColor = "255, 69, 0",       // Red-Orange
   secondColor = "255, 140, 0",     // DarkOrange
-  thirdColor = "230, 198, 26",      // Yellowish (80% saturation)
-  fourthColor = "220, 20, 60",     // Reddish
+  thirdColor = "249, 115, 22",     // Subtle Orange
+  fourthColor = "249, 90, 10",      // Warm subtle Orange-Red
   fifthColor = "255, 165, 0",      // Orange
   pointerColor = "255, 100, 0",    // Bright Orange pointer
   size = "80%",
@@ -130,7 +130,7 @@ export const BackgroundGradientAnimation = ({
           "gradients-container absolute inset-0 transition-opacity duration-700",
           isDark ? "opacity-45" : "opacity-[0.32]"
         )}
-        style={{ filter: isDark ? "blur(100px) brightness(0.8) saturate(2.0)" : "blur(100px) brightness(1.2) saturate(2.5)" }}
+        style={{ filter: isDark ? "blur(100px) brightness(0.8) saturate(0.5)" : "blur(100px) brightness(1.2) saturate(2.5)" }}
       >
         <div
           className={cn(

@@ -161,13 +161,13 @@ export function Navigation() {
         "transition-[border-radius] duration-300 ease-in-out"
       )}
     >
-      {/* Set explicit h-20 on the row container */}
-      <div className="flex items-center justify-between w-full h-16 sm:h-20 gap-x-4 lg:gap-x-12">
-        <div className="flex items-center h-full">
+      {/* Set explicit h-20 on the row container and use grid for perfect centering */}
+      <div className="grid grid-cols-2 md:grid-cols-3 items-center w-full h-16 sm:h-20 gap-x-4">
+        <div className="flex items-center justify-start h-full">
            {logoElement}
         </div>
 
-        <nav className="hidden md:flex items-center space-x-6 text-sm">
+        <nav className="hidden md:flex items-center justify-center space-x-6 text-sm h-full">
           {/* Render Home link */}
           <AnimatedNavLink href="/">Home</AnimatedNavLink>
 
@@ -213,19 +213,21 @@ export function Navigation() {
           ))}
         </nav>
 
-        <div className="hidden sm:flex items-center gap-3 shrink-0 h-full">
+        {/* Desktop ThemeToggle container aligned to end */}
+        <div className="hidden md:flex items-center justify-end shrink-0 h-full">
           <ThemeToggle />
-          {loginButtonElement}
-          {signupButtonElement}
         </div>
 
-        <button className="md:hidden flex items-center justify-center w-8 h-8 text-zinc-300 focus:outline-none" onClick={toggleMenu} aria-label={isOpen ? 'Close Menu' : 'Open Menu'}>
-          {isOpen ? (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-          ) : (
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-          )}
-        </button>
+        {/* Mobile menu trigger and toggle aligned to end */}
+        <div className="flex md:hidden items-center justify-end h-full">
+          <button className="flex items-center justify-center w-8 h-8 text-zinc-300 focus:outline-none" onClick={toggleMenu} aria-label={isOpen ? 'Close Menu' : 'Open Menu'}>
+            {isOpen ? (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            ) : (
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            )}
+          </button>
+        </div>
       </div>
 
       <div className={`md:hidden flex flex-col items-center w-full transition-all ease-in-out duration-300 overflow-hidden
@@ -250,13 +252,11 @@ export function Navigation() {
             ))}
           </div>
         </nav>
-        <div className="flex flex-col items-center space-y-4 mt-4 w-full border-t border-white/5 pt-4">
+        <div className="flex flex-col items-center space-y-4 mt-4 w-full border-t border-zinc-200 dark:border-white/5 pt-4">
           <div className="flex items-center justify-center gap-4 w-full">
             <span className="text-xs font-mono text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">Theme Mode:</span>
             <ThemeToggle />
           </div>
-          {loginButtonElement}
-          {signupButtonElement}
         </div>
       </div>
     </motion.header>

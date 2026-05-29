@@ -3,7 +3,7 @@
 import React, { useState, useEffect, ReactNode } from 'react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { Calendar, LucideIcon, MapIcon, Eye, Target, Zap, PhoneCall, Shield, Users, Sparkles, Award, Terminal } from 'lucide-react'
+import { Calendar, LucideIcon, MapIcon, Eye, Target, Zap, PhoneCall, Shield, Users, Sparkles, Award, Terminal, DollarSign, TrendingUp } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { VerticalType } from '@/lib/types'
 import { interactiveFeaturesContent } from '@/lib/verticals/content'
@@ -15,6 +15,57 @@ interface InteractiveFeaturesProps {
 
 export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeaturesProps) {
   const current = interactiveFeaturesContent[vertical]
+  const [spend, setSpend] = useState(250000)
+
+  const getSimulatorMetrics = (spendVal: number, verticalVal: VerticalType) => {
+    switch (verticalVal) {
+      case 'education':
+        return {
+          metric1: { label: 'Admissions Sourced', val: Math.floor(spendVal / 450).toLocaleString(), icon: Users },
+          metric2: { label: 'Counselling Intent', val: `${Math.min(99, 88 + Math.floor(spendVal / 120000))}%`, icon: Target },
+          metric3: { label: 'Est. Enrollment Value', val: `₹${Math.floor(spendVal * 5.2).toLocaleString()}`, icon: DollarSign },
+          metric4: { label: 'Sourced ROI Boost', val: `${(5.2 + (spendVal / 400000)).toFixed(1)}x`, icon: TrendingUp }
+        }
+      case 'film':
+        return {
+          metric1: { label: 'Audience Reach Sourced', val: Math.floor(spendVal * 12.5).toLocaleString(), icon: Users },
+          metric2: { label: 'Sentiment Index', val: `${Math.min(99, 82 + Math.floor(spendVal / 90000))}%`, icon: Target },
+          metric3: { label: 'Est. Box Office Value', val: `₹${Math.floor(spendVal * 6.4).toLocaleString()}`, icon: DollarSign },
+          metric4: { label: 'Sourced ROI Lift', val: `${(6.4 + (spendVal / 300000)).toFixed(1)}x`, icon: TrendingUp }
+        }
+      case 'rcm':
+        return {
+          metric1: { label: 'Practitioners Captured', val: Math.floor(spendVal / 1400).toLocaleString(), icon: Users },
+          metric2: { label: 'Practice Intent Score', val: `${Math.min(99, 90 + Math.floor(spendVal / 150000))}%`, icon: Target },
+          metric3: { label: 'Est. Collections Value', val: `₹${Math.floor(spendVal * 4.2).toLocaleString()}`, icon: DollarSign },
+          metric4: { label: 'Sales Efficiency Lift', val: `${(4.2 + (spendVal / 500000)).toFixed(1)}x`, icon: TrendingUp }
+        }
+      case 'fnb':
+        return {
+          metric1: { label: 'Nearby diners sourced', val: Math.floor(spendVal / 85).toLocaleString(), icon: Users },
+          metric2: { label: 'Menu Repeat Rate', val: `${Math.min(99, 74 + Math.floor(spendVal / 100000))}%`, icon: Target },
+          metric3: { label: 'Est. Food Sales Value', val: `₹${Math.floor(spendVal * 5.8).toLocaleString()}`, icon: DollarSign },
+          metric4: { label: 'GBP Discovery Lift', val: `${(5.8 + (spendVal / 350000)).toFixed(1)}x`, icon: TrendingUp }
+        }
+      case 'retail':
+        return {
+          metric1: { label: 'Transactions sourced', val: Math.floor(spendVal / 210).toLocaleString(), icon: Users },
+          metric2: { label: 'Store Footfall Intent', val: `${Math.min(99, 80 + Math.floor(spendVal / 110000))}%`, icon: Target },
+          metric3: { label: 'Est. Gross Margin Value', val: `₹${Math.floor(spendVal * 7.1).toLocaleString()}`, icon: DollarSign },
+          metric4: { label: 'Omnichannel ROAS Lift', val: `${(7.1 + (spendVal / 200000)).toFixed(1)}x`, icon: TrendingUp }
+        }
+      case 'general':
+      default:
+        return {
+          metric1: { label: 'Account Leads Sourced', val: Math.floor(spendVal / 650).toLocaleString(), icon: Users },
+          metric2: { label: 'Decision Maker Intent', val: `${Math.min(99, 85 + Math.floor(spendVal / 100000))}%`, icon: Target },
+          metric3: { label: 'Est. Account Pipeline', val: `₹${Math.floor(spendVal * 4.8).toLocaleString()}`, icon: DollarSign },
+          metric4: { label: 'Sourced ROI Lift', val: `${(4.8 + (spendVal / 250000)).toFixed(1)}x`, icon: TrendingUp }
+        }
+    }
+  }
+
+  const simMetrics = getSimulatorMetrics(spend, vertical)
 
   // Dynamic tags for the geofenced map based on vertical
   const mapTags: Record<VerticalType, string[]> = {
@@ -334,6 +385,75 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
                 value="SECURE"
                 subText="VERIFIED PING"
               />
+            </div>
+          </FeatureCard>
+
+          {/* Card 4: Full-Width Draggable Spend & Growth ROI Simulator */}
+          <FeatureCard className="p-6 sm:p-8 lg:col-span-2 backdrop-blur-xl rounded-2xl flex flex-col justify-between gap-6 relative border border-orange-500/20 bg-orange-500/5">
+            <div>
+              <span className="text-orange-400 flex items-center gap-2 text-xs font-mono tracking-widest uppercase mb-2">
+                <Sparkles className="size-4 animate-pulse text-orange-500" />
+                Growth Spend & ROI Simulator
+              </span>
+              <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-white tracking-wide leading-snug">
+                Simulate Your Growth Architecture
+              </h3>
+              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 font-light mt-1">
+                Drag the slider to adjust your monthly growth budget and watch predicted leads, pipeline value, and intent scores scale dynamically based on our verified B2B funnel variables.
+              </p>
+            </div>
+
+            {/* Slider Widget */}
+            <div className="space-y-4 my-4 p-5 sm:p-6 rounded-xl bg-zinc-100/50 dark:bg-black/30 border border-zinc-200/80 dark:border-white/5">
+              <div className="flex flex-col sm:flex-row justify-between items-center gap-2 mb-2">
+                <span className="text-[10px] sm:text-[11px] font-mono text-zinc-500 uppercase tracking-widest">Monthly Growth Spend</span>
+                <span className="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-amber-400">
+                  ₹{spend.toLocaleString()}
+                </span>
+              </div>
+
+              <div className="relative flex items-center w-full">
+                <input
+                  type="range"
+                  min="50000"
+                  max="1000000"
+                  step="25000"
+                  value={spend}
+                  onChange={(e) => setSpend(Number(e.target.value))}
+                  className="w-full h-2 rounded-full appearance-none bg-zinc-300 dark:bg-zinc-800 outline-none cursor-pointer accent-orange-500 transition-colors focus:accent-orange-600"
+                  style={{
+                    background: `linear-gradient(to right, #f97316 0%, #f97316 ${((spend - 50000) / 950000) * 100}%, rgb(39, 39, 42) ${((spend - 50000) / 950000) * 100}%, rgb(39, 39, 42) 100%)`
+                  }}
+                />
+              </div>
+
+              <div className="flex justify-between text-[8px] font-mono text-zinc-500 pt-1">
+                <span>MIN: ₹50K</span>
+                <span>MID: ₹500K</span>
+                <span>MAX: ₹10L</span>
+              </div>
+            </div>
+
+            {/* Simulated Live Outputs */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 justify-items-center py-4 border-t border-zinc-200 dark:border-white/5 w-full">
+              {[
+                simMetrics.metric1,
+                simMetrics.metric2,
+                simMetrics.metric3,
+                simMetrics.metric4,
+              ].map((metric, i) => (
+                <div key={i} className="flex flex-col items-center justify-center text-center p-3.5 rounded-xl border border-zinc-200 dark:border-white/5 bg-white/40 dark:bg-zinc-900/40 w-full group/metric hover:border-orange-500/20 transition-all">
+                  <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-2 group-hover/metric:scale-110 transition-transform">
+                    <metric.icon className="w-4 h-4 text-orange-400" />
+                  </div>
+                  <span className="text-base sm:text-lg font-bold text-zinc-900 dark:text-white leading-none">
+                    {metric.val}
+                  </span>
+                  <span className="text-[8px] sm:text-[9px] uppercase tracking-wider text-zinc-500 font-medium mt-1.5 leading-snug">
+                    {metric.label}
+                  </span>
+                </div>
+              ))}
             </div>
           </FeatureCard>
         </div>

@@ -58,7 +58,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
         </RevealSection>
 
         <motion.div
-          className="grid sm:grid-cols-2 gap-x-8 gap-y-12 mb-10 pt-4"
+          className="grid sm:grid-cols-2 gap-x-12 gap-y-16 md:gap-x-16 md:gap-y-20 mb-10 pt-4"
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -67,7 +67,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
           <AnimatePresence>
             <motion.div
               key={vertical}
-              className="grid sm:grid-cols-2 gap-x-8 gap-y-12 col-span-2"
+              className="grid sm:grid-cols-2 gap-x-12 gap-y-16 md:gap-x-16 md:gap-y-20 col-span-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -89,11 +89,11 @@ export function Services({ vertical = 'general' }: ServicesProps) {
                       gradientFrom={gradient.from}
                       gradientTo={gradient.to}
                     >
-                      <ul className="space-y-2.5">
+                      <ul className="space-y-5">
                         {service.items.map((item, i) => (
                           <li key={i} className="flex gap-2 items-start">
-                            <span className="text-orange-500 flex-shrink-0 mt-1">•</span>
-                            <span className="text-xs sm:text-sm text-zinc-400 group-hover:text-zinc-300 transition-colors leading-relaxed font-light">
+                            <span className="text-orange-500 group-hover:text-zinc-950 dark:group-hover:text-zinc-950 transition-colors duration-300 flex-shrink-0 mt-1">•</span>
+                            <span className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-zinc-950 font-medium transition-colors duration-300 leading-relaxed">
                               {item}
                             </span>
                           </li>

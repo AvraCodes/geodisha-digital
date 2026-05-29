@@ -39,9 +39,9 @@ export function SkewCard({
       </span>
 
       {/* Content */}
-      <div className="relative z-20 left-0 w-full h-full p-5 sm:p-6 bg-white/75 dark:bg-black/60 backdrop-blur-[20px] shadow-2xl rounded-xl border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white transition-all duration-500 group-hover:left-[-10px] group-hover:px-7 flex flex-col justify-center">
-        <h2 className="text-lg sm:text-xl font-bold mb-3 text-zinc-900 dark:text-white">{title}</h2>
-        <div className="text-sm leading-relaxed text-zinc-700 dark:text-white/80">{children}</div>
+      <div className="relative z-20 left-0 w-full h-full p-6 sm:p-8 bg-white/75 dark:bg-black/60 backdrop-blur-[20px] shadow-2xl rounded-xl border border-zinc-200 dark:border-white/10 text-zinc-900 dark:text-white transition-all duration-500 group-hover:left-[-10px] group-hover:px-9 flex flex-col justify-center">
+        <h2 className="text-lg sm:text-xl font-bold mb-3 text-zinc-900 dark:text-white group-hover:text-zinc-950 dark:group-hover:text-zinc-950 transition-colors duration-300">{title}</h2>
+        <div className="text-sm leading-relaxed text-zinc-700 dark:text-white/80 group-hover:text-zinc-900 dark:group-hover:text-zinc-950 transition-colors duration-300">{children}</div>
       </div>
     </div>
   );

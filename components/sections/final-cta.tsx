@@ -26,6 +26,19 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
+              {/* Trust Badge */}
+              <div className="flex justify-center mb-8">
+                <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 px-4 py-2 backdrop-blur-md">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                  </span>
+                  <span className="text-[11px] font-medium tracking-wide text-zinc-600 dark:text-zinc-300">
+                    Currently Onboarding New Partners
+                  </span>
+                </div>
+              </div>
+
               <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8 text-balance">
                 {current.title}
               </h2>
@@ -46,8 +59,10 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
               transition={{ duration: 0.3 }}
               className="flex flex-col sm:flex-row gap-4 justify-center mt-8"
             >
-              <a href="#contact" className="w-full sm:w-auto">
-                <HoverButton className="bg-orange-500/20 text-orange-500 border border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] w-full sm:w-auto">
+              {/* Primary CTA with static premium gradient border */}
+              <a href="#contact" className="w-full sm:w-auto relative group">
+                <div className="absolute -inset-[1px] rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 opacity-60 blur-[1px] group-hover:opacity-100 transition-opacity" />
+                <HoverButton className="relative bg-orange-500 text-white border border-transparent hover:bg-orange-600 dark:bg-orange-500/20 dark:text-orange-500 dark:border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] w-full sm:w-auto">
                   {current.btn1}
                 </HoverButton>
               </a>
@@ -63,3 +78,4 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
     </section>
   )
 }
+

@@ -12,6 +12,7 @@ import { Services } from '@/components/sections/services'
 import { Features } from '@/components/sections/features'
 import { SectionWithMockup } from '@/components/sections/section-with-mockup'
 import { InteractiveFeatures } from '@/components/sections/interactive-features'
+import { CaseStudy } from '@/components/sections/case-study'
 import { Nurturing } from '@/components/sections/nurturing'
 import { WhoWeWork } from '@/components/sections/who-we-work'
 import { Credibility } from '@/components/sections/credibility'
@@ -35,6 +36,7 @@ export default function SolutionPageClient({ verticalId }: { verticalId: Vertica
         <Features vertical={verticalId} />
         <SectionWithMockup vertical={verticalId} />
         <InteractiveFeatures vertical={verticalId} />
+        <CaseStudy />
         <Nurturing vertical={verticalId} />
         <WhoWeWork vertical={verticalId} />
         <Credibility vertical={verticalId} />

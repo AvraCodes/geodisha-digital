@@ -2,8 +2,23 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { 
+  BarChart2, 
+  TrendingUp, 
+  PieChart, 
+  Calendar, 
+  DollarSign, 
+  Users, 
+  Target, 
+  Bell, 
+  Search, 
+  AlertTriangle, 
+  CheckCircle,
+  ArrowUpRight,
+  ArrowDownRight
+} from 'lucide-react'
 
-// ── sparkline data ─────────────────────────────────────────────
+// Sparkline helper
 const sparkPoints = (data: number[], w = 120, h = 36) => {
   const max = Math.max(...data)
   const min = Math.min(...data)
@@ -15,347 +30,583 @@ const sparkPoints = (data: number[], w = 120, h = 36) => {
   return pts.join(' ')
 }
 
-const dashboardData = [
-  // Index 0: Overview
-  {
-    title: 'Overview',
-    subtitle: 'System Metrics Summary',
-    metrics: [
-      { label: 'Demand Intelligence Score',  value: '94',  unit: '/100', trend: '+12', up: true,  spark: [60,65,63,71,75,78,82,88,91,94] },
-      { label: 'Qualified Lead Conversion',  value: '4.8', unit: '%',    trend: '+0.9', up: true,  spark: [2.8,3,3.2,3.5,3.6,3.9,4.1,4.4,4.6,4.8] },
-      { label: 'Cost Per Qualified Lead',    value: '₹680',unit: '',     trend: '-14%', up: true,  spark: [920,890,860,820,790,780,760,730,710,680] },
-      { label: 'Avg. Intent-to-Conversion',  value: '11',  unit: ' days',trend: '-4',   up: true,  spark: [18,17,16,16,15,14,14,13,12,11] },
-    ],
-    funnel: [
-      { stage: 'Anonymous Visitor', value: 12480, pct: 100, color: '#f97316' },
-      { stage: 'Known Lead',        value: 4130,  pct: 33,  color: '#fb923c' },
-      { stage: 'Engaged Lead',      value: 1860,  pct: 15,  color: '#fdba74' },
-      { stage: 'Sales-Ready',       value: 622,   pct: 5,   color: '#fed7aa' },
-      { stage: 'Customer',          value: 186,   pct: 1.5, color: '#ffedd5' },
-    ],
-    channels: [
-      { channel: 'Organic Search',    intent: 92, leads: 380, cpl: '₹0',   status: 'top' },
-      { channel: 'Paid Search',       intent: 84, leads: 210, cpl: '₹820', status: 'good' },
-      { channel: 'Social (LinkedIn)',  intent: 71, leads: 155, cpl: '₹940', status: 'good' },
-      { channel: 'Email Automation',  intent: 88, leads: 190, cpl: '₹120', status: 'top' },
-      { channel: 'WhatsApp Sequence', intent: 79, leads: 140, cpl: '₹200', status: 'good' },
-    ],
-    bottomText: 'No channel is scaled without evidence.'
-  },
-  // Index 1: Demand
-  {
-    title: 'Demand',
-    subtitle: 'Search & Query Pull Analysis',
-    metrics: [
-      { label: 'Search Query Volume',  value: '148K', unit: '',    trend: '+18%', up: true,  spark: [110,115,120,128,131,135,138,142,145,148] },
-      { label: 'Brand Search Share',   value: '32.4', unit: '%',    trend: '+4.2', up: true,  spark: [26,27,28,28,29,30,30,31,31,32.4] },
-      { label: 'Intent Action Ratio',  value: '8.2',  unit: '%',    trend: '+1.1', up: true,  spark: [6.1,6.3,6.5,6.9,7.1,7.2,7.5,7.8,8.0,8.2] },
-      { label: 'Competitor Keyword Gap',value: '-15',  unit: '%',    trend: '-8%',  up: true,  spark: [28,26,24,22,21,19,18,17,16,15] },
-    ],
-    funnel: [
-      { stage: 'Total Impressions',  value: 148000, pct: 100, color: '#f97316' },
-      { stage: 'Click-Throughs',     value: 12480,  pct: 8.4,  color: '#fb923c' },
-      { stage: 'Intent Viewers',     value: 3840,   pct: 2.5,  color: '#fdba74' },
-      { stage: 'Form Explorations',  value: 920,    pct: 0.6,  color: '#fed7aa' },
-      { stage: 'Validated Enquiries',value: 186,    pct: 0.12, color: '#ffedd5' },
-    ],
-    channels: [
-      { channel: 'Direct Queries',    intent: 95, leads: 420, cpl: '₹0',   status: 'top' },
-      { channel: 'Competitor Kws',    intent: 78, leads: 95,  cpl: '₹1240',status: 'good' },
-      { channel: 'Geographic Radius', intent: 89, leads: 310, cpl: '₹310', status: 'top' },
-      { channel: 'Brand Keywords',    intent: 98, leads: 680, cpl: '₹80',  status: 'top' },
-      { channel: 'Generic Query',     intent: 72, leads: 145, cpl: '₹990', status: 'good' },
-    ],
-    bottomText: 'Deep query intelligence maps high-converting search intent.'
-  },
-  // Index 2: Leads
-  {
-    title: 'Leads',
-    subtitle: 'Behavioral Intent Scoring',
-    metrics: [
-      { label: 'Total Active Leads',   value: '4,130',unit: '',    trend: '+15%', up: true,  spark: [3100,3250,3380,3500,3610,3720,3810,3920,4010,4130] },
-      { label: 'Behavioral Score Avg', value: '72',   unit: '/100', trend: '+8',   up: true,  spark: [62,63,65,66,68,69,70,71,71,72] },
-      { label: 'Objections Resolved',  value: '68',   unit: '%',    trend: '+14',  up: true,  spark: [52,53,56,58,60,61,63,65,66,68] },
-      { label: 'Lead Qualification Rate',value:'45',  unit: '%',    trend: '+6',   up: true,  spark: [38,39,40,41,42,42,43,44,45,45] },
-    ],
-    funnel: [
-      { stage: 'Captured Leads',     value: 4130, pct: 100, color: '#f97316' },
-      { stage: 'Profile Filled',     value: 2420, pct: 58,  color: '#fb923c' },
-      { stage: 'High Score Leads',   value: 1210, pct: 29,  color: '#fdba74' },
-      { stage: 'Counselor Schedule', value: 480,  pct: 11,  color: '#fed7aa' },
-      { stage: 'Active Opportunity', value: 186,  pct: 4.5, color: '#ffedd5' },
-    ],
-    channels: [
-      { channel: 'Inbound Forms',     intent: 83, leads: 190, cpl: '₹450', status: 'good' },
-      { channel: 'Chatbot Enquiries', intent: 78, leads: 310, cpl: '₹280', status: 'good' },
-      { channel: 'Event Scans',       intent: 65, leads: 120, cpl: '₹890', status: 'good' },
-      { channel: 'Document Download', intent: 72, leads: 520, cpl: '₹150', status: 'good' },
-      { channel: 'Direct Calls',      intent: 94, leads: 85,  cpl: '₹220', status: 'top' },
-    ],
-    bottomText: 'Sales is activated only when behavior proves intent.'
-  },
-  // Index 3: Channels
-  {
-    title: 'Channels',
-    subtitle: 'Multi-Channel Efficiency',
-    metrics: [
-      { label: 'Active Ad Channels',   value: '5',    unit: '',    trend: '0',    up: true,  spark: [5,5,5,5,5,5,5,5,5,5] },
-      { label: 'Ad Spend Efficiency',  value: '4.2',  unit: 'x',   trend: '+0.8', up: true,  spark: [3.2,3.4,3.5,3.6,3.8,3.8,3.9,4.0,4.1,4.2] },
-      { label: 'Click-To-Lead Rate',   value: '3.2',  unit: '%',    trend: '+0.4', up: true,  spark: [2.7,2.8,2.9,2.9,3.0,3.1,3.1,3.2,3.2,3.2] },
-      { label: 'Top Channel ROAS',     value: '6.8',  unit: 'x',   trend: '+1.2', up: true,  spark: [5.2,5.5,5.6,5.8,6.0,6.2,6.3,6.5,6.6,6.8] },
-    ],
-    funnel: [
-      { stage: 'Paid Ads Traffic',   value: 38400, pct: 100, color: '#f97316' },
-      { stage: 'Active Clicks',      value: 2120,  pct: 5.5,  color: '#fb923c' },
-      { stage: 'Landing Dwellers',   value: 890,   pct: 2.3,  color: '#fdba74' },
-      { stage: 'Retargeted Opens',   value: 410,   pct: 1.0,  color: '#fed7aa' },
-      { stage: 'Direct Sales',       value: 62,    pct: 0.16, color: '#ffedd5' },
-    ],
-    channels: [
-      { channel: 'Google Search Ads', intent: 91, leads: 480, cpl: '₹780',  status: 'top' },
-      { channel: 'Meta Location Ads', intent: 74, leads: 320, cpl: '₹410',  status: 'good' },
-      { channel: 'LinkedIn B2B Ads',  intent: 82, leads: 110, cpl: '₹1450', status: 'good' },
-      { channel: 'Programmatic Disp', intent: 55, leads: 65,  cpl: '₹1120', status: 'good' },
-      { channel: 'Local Radius Maps', intent: 87, leads: 290, cpl: '₹190',  status: 'top' },
-    ],
-    bottomText: 'No channel is scaled without evidence.'
-  },
-  // Index 4: Conversion
-  {
-    title: 'Conversion',
-    subtitle: 'Sales Pipe Conversion Velocity',
-    metrics: [
-      { label: 'Conversion Rate',      value: '1.5',  unit: '%',    trend: '+0.3', up: true,  spark: [1.1,1.2,1.2,1.3,1.3,1.4,1.4,1.5,1.5,1.5] },
-      { label: 'Avg. Contract Value',  value: '₹48K', unit: '',     trend: '+8%',  up: true,  spark: [42,43,44,45,45,46,47,47,48,48] },
-      { label: 'Sales Velocity Index', value: '88',   unit: '',     trend: '+14',  up: true,  spark: [72,74,76,78,80,82,83,85,86,88] },
-      { label: 'Rep Efficiency Rating',value: '9.2',  unit: '/10',  trend: '+0.8', up: true,  spark: [8.2,8.4,8.5,8.7,8.8,8.9,9.0,9.1,9.1,9.2] },
-    ],
-    funnel: [
-      { stage: 'Sales Ready Ops',    value: 622, pct: 100, color: '#f97316' },
-      { stage: 'Accepted Leads',     value: 450, pct: 72,  color: '#fb923c' },
-      { stage: 'Consultation Done',  value: 320, pct: 51,  color: '#fdba74' },
-      { stage: 'Proposal Sent',      value: 210, pct: 33,  color: '#fed7aa' },
-      { stage: 'Won Customers',      value: 186, pct: 29,  color: '#ffedd5' },
-    ],
-    channels: [
-      { channel: 'Direct Sales Reps', intent: 96, leads: 210, cpl: '₹1800', status: 'top' },
-      { channel: 'Inbound Automate',  intent: 88, leads: 145, cpl: '₹120',  status: 'top' },
-      { channel: 'Objections Resolve',intent: 92, leads: 85,  cpl: '₹900',  status: 'top' },
-      { channel: 'Self-Serve Portal', intent: 99, leads: 180, cpl: '₹80',   status: 'top' },
-      { channel: 'Counselor Enrolls', intent: 95, leads: 310, cpl: '₹350',  status: 'top' },
-    ],
-    bottomText: 'Turn intent signals into transparent, predictable conversions.'
-  },
-  // Index 5: Reports
-  {
-    title: 'Reports',
-    subtitle: 'Data Audit & Attribution logs',
-    metrics: [
-      { label: 'Attribution Matches',  value: '99.2', unit: '%',    trend: '+0.8', up: true,  spark: [98.2,98.4,98.6,98.8,99.0,99.1,99.1,99.2,99.2,99.2] },
-      { label: 'Decision Readiness',   value: '96',   unit: '%',    trend: '+4',   up: true,  spark: [91,92,93,93,94,95,95,96,96,96] },
-      { label: 'Data Sync Latency',    value: '<10',  unit: 's',    trend: '-45s', up: true,  spark: [60,52,45,38,32,26,20,15,12,10] },
-      { label: 'Reports Built',        value: '14',   unit: '',     trend: '+3',   up: true,  spark: [11,11,12,12,13,13,13,14,14,14] },
-    ],
-    funnel: [
-      { stage: 'System Sync Checks', value: 12480, pct: 100,  color: '#f97316' },
-      { stage: 'Attributed Matches', value: 12380, pct: 99.2, color: '#fb923c' },
-      { stage: 'Pipeline Cleared',   value: 11890, pct: 95.2, color: '#fdba74' },
-      { stage: 'Alerting Signals',   value: 280,   pct: 2.2,  color: '#fed7aa' },
-      { stage: 'Executive Reports',  value: 12,    pct: 0.1,  color: '#ffedd5' },
-    ],
-    channels: [
-      { channel: 'Executive Dashboard', intent: 99, leads: 10,  cpl: '₹0', status: 'top' },
-      { channel: 'Channel Attribution', intent: 95, leads: 180, cpl: '₹0', status: 'top' },
-      { channel: 'Sales Pipeline Sync', intent: 98, leads: 620, cpl: '₹0', status: 'top' },
-      { channel: 'Marketing Campaign',  intent: 94, leads: 320, cpl: '₹0', status: 'top' },
-      { channel: 'Data-Health Audit',   intent: 89, leads: 124, cpl: '₹0', status: 'good' },
-    ],
-    bottomText: 'Data readiness guarantees absolute reporting integrity.'
-  }
-]
-
-function IntentBar({ value }: { value: number }) {
-  const color = value >= 85 ? '#f97316' : value >= 75 ? '#fb923c' : '#fdba74'
-  return (
-    <div className="flex items-center gap-2">
-      <div className="w-16 h-1.5 rounded-full bg-white/10 overflow-hidden">
-        <div className="h-full rounded-full" style={{ width: `${value}%`, backgroundColor: color }} />
-      </div>
-      <span className="text-[10px] text-white/50">{value}</span>
-    </div>
-  )
-}
-
 export function DashboardMockup() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const current = dashboardData[activeIndex]
+  const [activeIndex, setActiveIndex] = useState(0) // 0: Overview, 1: Reports, 2: Forecast, 3: Leads, 4: Channels, 5: Attribution
+  const [hoveredMonth, setHoveredMonth] = useState<number | null>(null)
+  const [hoveredDonut, setHoveredDonut] = useState<string | null>(null)
+
+  const tabs = ['Overview', 'Reports', 'Forecast', 'Leads', 'Channels', 'Attribution']
+
+  // Donut data for Reports
+  const donutSlices = [
+    { label: 'Direct', pct: 35, val: '88.0', offset: '0', color: '#00b4d8', count: '1,445' },
+    { label: 'Referral', pct: 25, val: '62.8', offset: '-88.0', color: '#2ec4b6', count: '1,032' },
+    { label: 'Organic', pct: 20, val: '50.3', offset: '-150.8', color: '#ff9f1c', count: '826' },
+    { label: 'Paid Ads', pct: 15, val: '37.7', offset: '-201.1', color: '#e71d36', count: '620' },
+    { label: 'Social', pct: 5, val: '12.6', offset: '-238.8', color: '#9b5de5', count: '207' },
+  ]
+
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  
+  // Overview line points
+  const overviewRevenueData = [180, 200, 230, 280, 200, 310, 370, 400, 430, 450, 490, 540]
+  const overviewTargetData = [170, 180, 190, 210, 240, 270, 300, 330, 360, 380, 400, 420]
+
+  // Reports line points
+  const reportsConversionData = [11, 15, 13, 19, 17, 23, 27, 29, 26, 31, 33, 37]
+
+  // Forecast line points
+  const forecastActualData = [180, 210, 230, 250, 240, 280, 310] // Jan to Jul
+  const forecastPredictData = [180, 210, 230, 250, 260, 290, 310, 330, 350, 360, 400, 430]
+  const forecastTargetData = [200, 210, 220, 235, 240, 255, 270, 290, 310, 330, 350, 370]
 
   return (
-    <div className="w-full h-full flex flex-col font-mono text-white select-none overflow-hidden bg-[#0a0a0f]">
-      {/* ── top bar ───────────────────────────────────────────── */}
-      <div className="flex-none flex items-center justify-between px-4 py-2.5 border-b border-white/10 bg-[#0d0d14]">
+    <div className="w-full h-full flex flex-col font-mono text-white select-none overflow-hidden bg-[#07070a]">
+      {/* ── Top Bar ───────────────────────────────────────────── */}
+      <div className="flex-none flex items-center justify-between px-4 py-2 sm:py-3 border-b border-white/5 bg-[#0b0b12]">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex gap-1.5 flex-none">
-            <div className="w-2 h-2 rounded-full bg-red-500/80" />
-            <div className="w-2 h-2 rounded-full bg-yellow-400/80" />
-            <div className="w-2 h-2 rounded-full bg-green-400/80" />
+            <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+            <div className="w-2.5 h-2.5 rounded-full bg-yellow-400/80" />
+            <div className="w-2.5 h-2.5 rounded-full bg-green-400/80" />
           </div>
-          <span className="text-[10px] md:text-[11px] text-white/40 tracking-widest uppercase truncate">GeoDisha · Intelligence Command</span>
+          <span className="text-[10px] sm:text-xs text-white/50 tracking-widest uppercase truncate font-semibold">GeoDisha · Platform Command Center</span>
         </div>
-        <div className="flex items-center gap-3 text-[9px] md:text-[10px] text-white/30 flex-none">
-          <span className="hidden sm:inline">Live · May 2026</span>
-          <span className="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30 font-bold scale-90 md:scale-100">● LIVE</span>
+        
+        {/* Search Bar matching screenshot */}
+        <div className="hidden md:flex items-center gap-2 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1 w-52">
+          <Search className="w-3.5 h-3.5 text-white/30" />
+          <span className="text-[10px] text-white/30">Search metrics...</span>
+        </div>
+
+        <div className="flex items-center gap-3 text-[10px] sm:text-xs text-white/40 flex-none">
+          <div className="relative">
+            <Bell className="w-4 h-4 text-white/50 cursor-pointer hover:text-white transition-colors" />
+            <span className="absolute top-0 right-0 w-1.5 h-1.5 bg-orange-500 rounded-full" />
+          </div>
+          <div className="w-6 h-6 rounded-full bg-cyan-500 text-black font-bold flex items-center justify-center text-[10px]">
+            JD
+          </div>
         </div>
       </div>
 
-      {/* ── body ──────────────────────────────────────────────── */}
+      {/* ── Main Container ──────────────────────────────────────── */}
       <div className="flex-1 flex flex-col md:grid md:grid-cols-12 gap-0 min-h-0 overflow-y-auto md:overflow-hidden">
-
-        {/* sidebar - horizontal tabs on mobile, vertical sidebar on desktop */}
-        <div className="flex-none md:col-span-2 border-b md:border-b-0 md:border-r border-white/10 bg-[#0d0d14] flex flex-row md:flex-col py-2 md:py-3 gap-1 px-3 md:px-2 z-10 overflow-x-auto md:overflow-x-visible scrollbar-none">
-          {['Overview','Demand','Leads','Channels','Conversion','Reports'].map((item, i) => {
+        
+        {/* Sidebar Tabs */}
+        <div className="flex-none md:col-span-2 border-b md:border-b-0 md:border-r border-white/5 bg-[#0b0b12] flex flex-row md:flex-col py-2 md:py-4 gap-1 px-3 md:px-2 z-10 overflow-x-auto md:overflow-x-visible scrollbar-none">
+          {tabs.map((item, i) => {
             const isActive = activeIndex === i
             return (
               <button
                 key={item}
                 onClick={() => setActiveIndex(i)}
-                className={`text-[9px] md:text-[10px] px-2.5 py-1.5 md:py-2 rounded cursor-pointer text-left transition-all duration-200 outline-none whitespace-nowrap md:whitespace-normal flex-none ${
+                onMouseEnter={() => setActiveIndex(i)}
+                className={`text-[9px] md:text-[11px] px-3 py-2 rounded-lg cursor-pointer text-left transition-all duration-200 outline-none whitespace-nowrap md:whitespace-normal flex items-center gap-2 ${
                   isActive 
-                    ? 'bg-orange-500/20 text-orange-400 border border-orange-500/30 shadow-[0_0_10px_rgba(249,115,22,0.15)] font-bold' 
-                    : 'text-white/30 hover:text-white/60 hover:bg-white/5 border border-transparent'
+                    ? 'bg-orange-500 text-black font-bold shadow-[0_4px_15px_rgba(249,115,22,0.25)]' 
+                    : 'text-white/40 hover:text-white/70 hover:bg-white/5'
                 }`}
               >
+                <div className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-black' : 'bg-orange-500/50'}`} />
                 {item}
               </button>
             )
           })}
         </div>
 
-        {/* main content */}
-        <div className="flex-1 md:col-span-10 flex flex-col min-h-0 bg-[#09090e]">
-
-          {/* metric cards row - grid-cols-2 on mobile, grid-cols-4 on desktop */}
-          <div className="flex-none grid grid-cols-2 md:grid-cols-4 gap-px border-b border-white/10">
-            <AnimatePresence>
-              {current.metrics.map((m, i) => (
-                <motion.div
-                  key={`${activeIndex}-${m.label}`}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ delay: i * 0.05, duration: 0.3 }}
-                  className="p-3 bg-[#0f0f18] border-r border-b md:border-b-0 border-white/10 last:border-r-0"
-                >
-                  <p className="text-[8px] md:text-[9px] text-white/40 mb-1 leading-tight truncate">{m.label}</p>
-                  <div className="flex items-end justify-between gap-1">
-                    <span className="text-base md:text-lg font-bold text-white leading-none">
-                      {m.value}<span className="text-[9px] md:text-[10px] font-normal text-white/50">{m.unit}</span>
-                    </span>
-                    <span className={`text-[8px] md:text-[9px] font-medium ${m.up ? 'text-orange-400' : 'text-red-400'}`}>{m.trend}</span>
-                  </div>
-                  <svg viewBox={`0 0 120 36`} className="w-full h-5 md:h-6 mt-1.5" preserveAspectRatio="none">
-                    <polyline
-                      points={sparkPoints(m.spark)}
-                      fill="none"
-                      stroke="#f97316"
-                      strokeWidth="1.5"
-                      strokeLinejoin="round"
-                      strokeLinecap="round"
-                      opacity="0.7"
-                    />
-                  </svg>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-
-          {/* middle row - vertical flex stack on mobile, horizontal grid on desktop */}
-          <div className="flex-1 flex flex-col md:grid md:grid-cols-5 gap-px min-h-0">
-
-            {/* funnel */}
-            <div className="p-4 bg-[#0f0f18] border-b md:border-b-0 md:border-r border-white/10 flex flex-col min-h-[170px] md:min-h-0 md:col-span-2">
-              <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest mb-3">Lead Lifecycle Funnel</p>
-              <div className="flex-1 flex flex-col justify-center gap-1.5">
-                <AnimatePresence>
-                  {current.funnel.map((f, i) => (
-                    <motion.div
-                      key={`${activeIndex}-${f.stage}`}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: 10 }}
-                      transition={{ delay: i * 0.04, duration: 0.25 }}
-                      className="flex items-center gap-2"
-                    >
-                      <div
-                        className="h-4.5 rounded-sm flex items-center px-2 transition-all duration-500 min-w-0"
-                        style={{ width: `${Math.max(f.pct, 12)}%`, backgroundColor: f.color + '33', borderLeft: `2px solid ${f.color}` }}
-                      >
-                        <span className="text-[7.5px] md:text-[8px] text-white/70 whitespace-nowrap overflow-hidden text-ellipsis">{f.stage}</span>
-                      </div>
-                      <span className="text-[8px] md:text-[9px] text-white/40 flex-none">{f.value.toLocaleString()}</span>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
-              <p className="text-[7.5px] md:text-[9px] text-white/20 mt-2.5 pt-2 border-t border-white/10">No forced jumps. No assumption-based scoring.</p>
-            </div>
-
-            {/* channel table */}
-            <div className="p-4 bg-[#0f0f18] flex flex-col min-h-[220px] md:min-h-0 md:col-span-3">
-              <p className="text-[9px] md:text-[10px] text-white/40 uppercase tracking-widest mb-3">Channel Intelligence</p>
-              <div className="flex-1 overflow-x-auto">
-                <table className="w-full text-[9px] md:text-[10px] min-w-[280px]">
-                  <thead>
-                    <tr className="border-b border-white/10">
-                      <th className="text-left text-white/30 pb-2 font-normal">Channel</th>
-                      <th className="text-left text-white/30 pb-2 font-normal">Intent Score</th>
-                      <th className="text-right text-white/30 pb-2 font-normal">Leads</th>
-                      <th className="text-right text-white/30 pb-2 font-normal">CPL</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <AnimatePresence>
-                      {current.channels.map((row, i) => (
-                        <motion.tr
-                          key={`${activeIndex}-${row.channel}`}
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ delay: i * 0.03, duration: 0.2 }}
-                          className="border-b border-white/5"
-                        >
-                          <td className="py-1.5 text-white/70 pr-2 max-w-[90px] truncate">
-                            <div className="flex items-center gap-1.5 truncate">
-                              {row.status === 'top' && <span className="w-1 h-1 rounded-full bg-orange-400 flex-none" />}
-                              {row.channel}
-                            </div>
-                          </td>
-                          <td className="py-1.5 pr-2"><IntentBar value={row.intent} /></td>
-                          <td className="py-1.5 text-right text-orange-300 font-bold">{row.leads}</td>
-                          <td className="py-1.5 text-right text-white/50">{row.cpl}</td>
-                        </motion.tr>
-                      ))}
-                    </AnimatePresence>
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-[7.5px] md:text-[9px] text-white/20 mt-2.5 pt-2 border-t border-white/10 truncate">{current.bottomText}</p>
-            </div>
-          </div>
-
-          {/* bottom bar - hide list on small viewports, center single note */}
-          <div className="flex-none flex items-center justify-between px-4 py-2.5 border-t border-white/10 bg-[#0d0d14]">
-            <div className="hidden md:flex items-center gap-4">
-              {['Data → Intelligence', 'Intelligence → Strategy', 'Strategy → Execution', 'Execution → Outcomes'].map((step, i) => (
-                <div key={step} className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-orange-500" style={{ opacity: 1 - i * 0.2 }} />
-                  <span className="text-[9px] text-white/30">{step}</span>
+        {/* Main Content Area */}
+        <div className="flex-1 md:col-span-10 flex flex-col min-h-0 bg-[#07070a] p-4 sm:p-5 overflow-y-auto md:overflow-y-auto scrollbar-thin">
+          
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIndex}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.25 }}
+              className="space-y-5"
+            >
+              
+              {/* Header Title */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-lg sm:text-xl font-bold text-white tracking-wide">
+                    {activeIndex === 0 && 'Performance Overview'}
+                    {activeIndex === 1 && 'Analytics Reports'}
+                    {activeIndex === 2 && 'Admissions & Revenue Forecast'}
+                    {activeIndex > 2 && `${tabs[activeIndex]} Workspace`}
+                  </h2>
+                  <p className="text-[10px] sm:text-xs text-white/40">
+                    Real-time monitoring · Last 30 days
+                  </p>
                 </div>
-              ))}
-            </div>
-            <span className="text-[8.5px] md:text-[9px] text-orange-400/60 font-bold mx-auto md:mx-0">Analytics-First · Intelligence-Led</span>
-          </div>
+                <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 px-2.5 py-1.5 rounded-lg text-[9px] sm:text-[10px] text-white/60">
+                  <Calendar className="w-3.5 h-3.5 text-orange-400" />
+                  Last 30 days
+                </div>
+              </div>
+
+              {/* VIEW 0: OVERVIEW (Screenshot 3 Matching) */}
+              {activeIndex === 0 && (
+                <>
+                  {/* Top Metrics Row */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    {[
+                      { label: 'Total Revenue', value: '$2.4M', trend: '+12.5%', up: true, icon: DollarSign, color: 'text-cyan-400' },
+                      { label: 'Conversion Rate', value: '24.8%', trend: '+3.2%', up: true, icon: TrendingUp, color: 'text-green-400' },
+                      { label: 'Active Deals', value: '147', trend: '-5', up: false, icon: Target, color: 'text-red-400' },
+                      { label: 'New Leads', value: '892', trend: '+18.3%', up: true, icon: Users, color: 'text-purple-400' },
+                    ].map((card, i) => (
+                      <div key={i} className="bg-[#0f0f18]/80 border border-white/5 rounded-xl p-3.5 relative overflow-hidden group hover:border-orange-500/20 transition-all">
+                        <div className="flex justify-between items-start">
+                          <p className="text-[9px] sm:text-[10px] text-white/40 uppercase tracking-wider">{card.label}</p>
+                          <div className={`p-1.5 rounded-lg bg-white/5 ${card.color}`}>
+                            <card.icon className="w-4 h-4" />
+                          </div>
+                        </div>
+                        <div className="mt-3 flex items-baseline gap-2">
+                          <span className="text-xl sm:text-2xl font-bold text-white">{card.value}</span>
+                          <span className={`text-[10px] font-bold flex items-center ${card.up ? 'text-green-400' : 'text-red-400'}`}>
+                            {card.up ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3" />}
+                            {card.trend}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Main Overview Body split (Left: Double line chart, Right: vertical stages) */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    {/* Left: Revenue Trend */}
+                    <div className="lg:col-span-8 bg-[#0f0f18]/80 border border-white/5 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                      <div className="flex justify-between items-center mb-4">
+                        <div>
+                          <h3 className="text-sm font-bold text-white">Revenue Trend</h3>
+                          <p className="text-[9px] text-white/40">Monthly performance vs target</p>
+                        </div>
+                        <div className="flex items-center gap-3 text-[9px]">
+                          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-cyan-400" /> Revenue</span>
+                          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500" /> Target</span>
+                        </div>
+                      </div>
+
+                      {/* SVG Revenue Line Chart */}
+                      <div className="relative h-48 w-full">
+                        <svg className="w-full h-full" viewBox="0 0 500 200" preserveAspectRatio="none">
+                          <defs>
+                            <linearGradient id="blueGlow" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor="#00b4d8" stopOpacity="0.15" />
+                              <stop offset="100%" stopColor="#00b4d8" stopOpacity="0" />
+                            </linearGradient>
+                          </defs>
+
+                          {/* Grid Lines */}
+                          {[0, 50, 100, 150, 200].map((y) => (
+                            <line key={y} x1="30" y1={y === 200 ? 190 : y + 10} x2="470" y2={y === 200 ? 190 : y + 10} stroke="rgba(255,255,255,0.03)" strokeWidth="1" strokeDasharray="4 4" />
+                          ))}
+
+                          {/* Blue Area Fill under Revenue */}
+                          <path
+                            d="M30,190 L30,150 L70,140 L110,130 L150,110 L190,140 L230,100 L270,80 L310,70 L350,60 L390,55 L430,45 L470,35 L470,190 Z"
+                            fill="url(#blueGlow)"
+                          />
+
+                          {/* Target dashed line in green */}
+                          <path
+                            d="M30,155 L70,150 L110,145 L150,135 L190,125 L230,115 L270,105 L310,95 L350,85 L390,80 L430,75 L470,70"
+                            fill="none"
+                            stroke="#2ec4b6"
+                            strokeWidth="1.5"
+                          />
+
+                          {/* Revenue line in blue */}
+                          <motion.path
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 1.5, ease: 'easeOut' }}
+                            d="M30,150 L70,140 L110,130 L150,110 L190,140 L230,100 L270,80 L310,70 L350,60 L390,55 L430,45 L470,35"
+                            fill="none"
+                            stroke="#00b4d8"
+                            strokeWidth="2.5"
+                          />
+
+                          {/* Data point hover circle overlays */}
+                          {months.map((_, i) => {
+                            const x = 30 + i * 40
+                            const y = [150, 140, 130, 110, 140, 100, 80, 70, 60, 55, 45, 35][i]
+                            return (
+                              <g key={i}>
+                                <circle
+                                  cx={x}
+                                  cy={y}
+                                  r="4"
+                                  fill="#00b4d8"
+                                  className={`transition-all duration-200 cursor-pointer ${hoveredMonth === i ? 'r-6 fill-white stroke-cyan-400 stroke-2' : ''}`}
+                                  onMouseEnter={() => setHoveredMonth(i)}
+                                  onMouseLeave={() => setHoveredMonth(null)}
+                                />
+                              </g>
+                            )
+                          })}
+                        </svg>
+
+                        {/* Tooltip Overlay */}
+                        {hoveredMonth !== null && (
+                          <div 
+                            className="absolute bg-black/90 border border-white/10 rounded-lg p-2 text-[10px] shadow-xl pointer-events-none"
+                            style={{ 
+                              left: `${25 + hoveredMonth * 7.5}%`, 
+                              top: `${[150, 140, 130, 110, 140, 100, 80, 70, 60, 55, 45, 35][hoveredMonth] - 50}px` 
+                            }}
+                          >
+                            <p className="font-bold text-orange-400">{months[hoveredMonth]}</p>
+                            <p className="text-white">Rev: ${[180, 200, 230, 280, 200, 310, 370, 400, 430, 450, 490, 540][hoveredMonth]}K</p>
+                            <p className="text-zinc-500">Tgt: ${[170, 180, 190, 210, 240, 270, 300, 330, 360, 380, 400, 420][hoveredMonth]}K</p>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* X Axis Labels */}
+                      <div className="flex justify-between px-3 text-[9px] text-white/30 pt-2 border-t border-white/5">
+                        {months.map((m) => <span key={m}>{m}</span>)}
+                      </div>
+                    </div>
+
+                    {/* Right: Pipeline Stages progress list */}
+                    <div className="lg:col-span-4 bg-[#0f0f18]/80 border border-white/5 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-sm font-bold text-white">Pipeline Stages</h3>
+                        <p className="text-[9px] text-white/40">Distribution by stage</p>
+                      </div>
+
+                      <div className="space-y-4 my-4">
+                        {[
+                          { stage: 'Lead', count: 892, pct: 45, color: 'bg-cyan-500' },
+                          { stage: 'Qualified', count: 556, pct: 28, color: 'bg-green-500' },
+                          { stage: 'Proposal', count: 357, pct: 18, color: 'bg-orange-500' },
+                          { stage: 'Negotiation', count: 179, pct: 9, color: 'bg-lime-500' },
+                        ].map((stage, i) => (
+                          <div key={i} className="space-y-1.5">
+                            <div className="flex justify-between text-[10px]">
+                              <span className="text-white/60 font-semibold">{stage.stage}</span>
+                              <span className="text-white font-bold">{stage.count} <span className="text-white/40 font-normal">({stage.pct}%)</span></span>
+                            </div>
+                            <div className="h-2 w-full rounded-full bg-white/5 overflow-hidden">
+                              <motion.div
+                                initial={{ width: '0%' }}
+                                animate={{ width: `${stage.pct}%` }}
+                                transition={{ duration: 1.2, delay: i * 0.1 }}
+                                className={`h-full rounded-full ${stage.color}`}
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="pt-3 border-t border-white/5 flex justify-between items-baseline">
+                        <span className="text-[10px] text-white/30">Total Pipeline Value</span>
+                        <span className="text-base font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">
+                          $4.8M
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* VIEW 1: REPORTS (Screenshot 1 Matching) */}
+              {activeIndex === 1 && (
+                <>
+                  {/* Top Reports Cards */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    {[
+                      { label: 'Sales Summary', desc: 'Monthly revenue and deal metrics', icon: BarChart2, color: 'text-cyan-400' },
+                      { label: 'Conversion Rates', desc: 'Funnel performance analysis', icon: TrendingUp, color: 'text-green-400' },
+                      { label: 'Lead Sources', desc: 'Channel attribution breakdown', icon: PieChart, color: 'text-orange-400' },
+                      { label: 'Forecast', desc: 'Revenue predictions & targets', icon: Calendar, color: 'text-purple-400' },
+                    ].map((card, i) => (
+                      <div key={i} className="bg-[#0f0f18]/80 border border-white/5 rounded-xl p-3.5 hover:border-orange-500/20 transition-all cursor-pointer flex flex-col justify-between group">
+                        <div>
+                          <div className={`p-2 rounded-lg bg-white/5 w-9 h-9 flex items-center justify-center ${card.color}`}>
+                            <card.icon className="w-5 h-5" />
+                          </div>
+                          <h4 className="mt-3 text-xs sm:text-sm font-bold text-white group-hover:text-orange-400 transition-colors">{card.label}</h4>
+                          <p className="text-[9px] sm:text-[10px] text-white/40 leading-tight mt-1">{card.desc}</p>
+                        </div>
+                        <span className="text-[9px] text-orange-500 font-bold mt-4 flex items-center gap-1">
+                          View Report <span className="transition-transform group-hover:translate-x-0.5">→</span>
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Body widgets (Left: Conversion trend wave, Right: Donut leads) */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    
+                    {/* Left: Conversion Rate Trend (Wave Chart) */}
+                    <div className="lg:col-span-7 bg-[#0f0f18]/80 border border-white/5 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                      <div className="flex justify-between items-center mb-4">
+                        <div>
+                          <h3 className="text-sm font-bold text-white">Conversion Rate Trend</h3>
+                          <p className="text-[9px] text-white/40">Monthly lead to deal conversion</p>
+                        </div>
+                        <span className="text-[9px] bg-green-500/10 text-green-400 border border-green-500/20 px-2 py-0.5 rounded-full font-bold">
+                          +111% YoY
+                        </span>
+                      </div>
+
+                      {/* SVG Grid and smooth green wave */}
+                      <div className="relative h-44 w-full">
+                        <svg className="w-full h-full" viewBox="0 0 500 160" preserveAspectRatio="none">
+                          <defs>
+                            <linearGradient id="greenGlow" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stopColor="#2ec4b6" stopOpacity="0.2" />
+                              <stop offset="100%" stopColor="#2ec4b6" stopOpacity="0" />
+                            </linearGradient>
+                          </defs>
+
+                          {/* Grid Lines (0%, 10%, 20%, 30%, 40%) */}
+                          {[0, 40, 80, 120, 160].map((val) => (
+                            <line key={val} x1="30" y1={val === 160 ? 150 : val + 10} x2="470" y2={val === 160 ? 150 : val + 10} stroke="rgba(255,255,255,0.03)" strokeWidth="1" strokeDasharray="3 3" />
+                          ))}
+
+                          {/* Filled area */}
+                          <path
+                            d="M30,150 L30,136 L70,120 L110,128 L150,104 L190,112 L230,88 L270,72 L310,64 L350,76 L390,56 L430,48 L470,32 L470,150 Z"
+                            fill="url(#greenGlow)"
+                          />
+
+                          {/* Smooth green wave line */}
+                          <motion.path
+                            initial={{ pathLength: 0 }}
+                            animate={{ pathLength: 1 }}
+                            transition={{ duration: 1.5, ease: 'easeOut' }}
+                            d="M30,136 L70,120 L110,128 L150,104 L190,112 L230,88 L270,72 L310,64 L350,76 L390,56 L430,48 L470,32"
+                            fill="none"
+                            stroke="#2ec4b6"
+                            strokeWidth="2.5"
+                          />
+
+                          {/* Hover circles */}
+                          {months.map((_, i) => {
+                            const x = 30 + i * 40
+                            const y = [136, 120, 128, 104, 112, 88, 72, 64, 76, 56, 48, 32][i]
+                            return (
+                              <circle
+                                key={i}
+                                cx={x}
+                                cy={y}
+                                r="4"
+                                fill="#2ec4b6"
+                                className="hover:r-6 hover:fill-white cursor-pointer transition-all"
+                              />
+                            )
+                          })}
+                        </svg>
+                      </div>
+
+                      {/* X Axis Labels */}
+                      <div className="flex justify-between px-3 text-[9px] text-white/30 pt-2 border-t border-white/5">
+                        {months.map((m) => <span key={m}>{m}</span>)}
+                      </div>
+                    </div>
+
+                    {/* Right: Lead Sources (Donut Chart matching Screenshot 1) */}
+                    <div className="lg:col-span-5 bg-[#0f0f18]/80 border border-white/5 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-sm font-bold text-white">Lead Sources</h3>
+                        <p className="text-[9px] text-white/40">Where your leads come from</p>
+                      </div>
+
+                      <div className="flex flex-row items-center gap-6 my-4">
+                        
+                        {/* Interactive SVG Donut */}
+                        <div className="relative w-32 h-32 flex-none">
+                          <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="40" fill="transparent" stroke="rgba(255,255,255,0.03)" strokeWidth="10" />
+                            
+                            {donutSlices.map((slice, i) => {
+                              const isHovered = hoveredDonut === slice.label
+                              return (
+                                <circle
+                                  key={i}
+                                  cx="50"
+                                  cy="50"
+                                  r="40"
+                                  fill="transparent"
+                                  stroke={slice.color}
+                                  strokeWidth={isHovered ? 12 : 10}
+                                  strokeDasharray={`${slice.val} 251.3`}
+                                  strokeDashoffset={slice.offset}
+                                  className="transition-all duration-200 cursor-pointer"
+                                  onMouseEnter={() => setHoveredDonut(slice.label)}
+                                  onMouseLeave={() => setHoveredDonut(null)}
+                                />
+                              )
+                            })}
+                          </svg>
+
+                          {/* Hollow center text */}
+                          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                            <span className="text-[10px] text-white/40 uppercase">
+                              {hoveredDonut || 'Total'}
+                            </span>
+                            <span className="text-sm sm:text-base font-bold text-white">
+                              {hoveredDonut 
+                                ? `${donutSlices.find(s => s.label === hoveredDonut)?.pct}%` 
+                                : '4,130'}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Interactive Legend List */}
+                        <div className="flex-1 space-y-1.5">
+                          {donutSlices.map((slice, i) => {
+                            const isHovered = hoveredDonut === slice.label
+                            return (
+                              <div
+                                key={i}
+                                className={`flex items-center justify-between p-1 rounded-md transition-colors cursor-pointer ${isHovered ? 'bg-white/5' : ''}`}
+                                onMouseEnter={() => setHoveredDonut(slice.label)}
+                                onMouseLeave={() => setHoveredDonut(null)}
+                              >
+                                <div className="flex items-center gap-1.5 text-[9px] sm:text-[10px]">
+                                  <span className="w-2 h-2 rounded-full" style={{ backgroundColor: slice.color }} />
+                                  <span className="text-white/60 font-medium">{slice.label}</span>
+                                </div>
+                                <div className="text-[10px] text-right font-mono">
+                                  <span className="text-white font-bold">{slice.pct}%</span>
+                                  <span className="text-[8px] text-white/30 block sm:inline sm:ml-1">({slice.count})</span>
+                                </div>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* VIEW 2: FORECAST (Screenshot 2 Matching) */}
+              {activeIndex === 2 && (
+                <>
+                  {/* Top Forecast Metrics */}
+                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    {[
+                      { label: 'Q2 Forecast', value: '$2.1M', sub: 'Target: $1.8M', trend: '+17%', color: 'text-green-400', icon: Target },
+                      { label: 'Forecast Accuracy', value: '94%', sub: 'Last 6 months avg', trend: '+2.3%', color: 'text-cyan-400', icon: CheckCircle },
+                      { label: 'Pipeline Coverage', value: '3.2x', sub: 'vs quota limit', trend: '+0.4x', color: 'text-green-400', icon: TrendingUp },
+                      { label: 'At-Risk Revenue', value: '$395K', sub: '3 deals flagged', trend: '-12%', color: 'text-red-400', icon: AlertTriangle },
+                    ].map((card, i) => (
+                      <div key={i} className="bg-[#0f0f18]/80 border border-white/5 rounded-xl p-3.5 flex flex-col justify-between hover:border-orange-500/20 transition-all">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <p className="text-[9px] sm:text-[10px] text-white/40 uppercase tracking-wider">{card.label}</p>
+                            <span className="text-xl sm:text-2xl font-bold text-white block mt-1.5">{card.value}</span>
+                          </div>
+                          <div className={`p-1.5 rounded-lg bg-white/5 ${card.color}`}>
+                            <card.icon className="w-4.5 h-4.5" />
+                          </div>
+                        </div>
+                        <div className="mt-3 flex justify-between items-baseline text-[9px] border-t border-white/5 pt-2">
+                          <span className="text-white/40">{card.sub}</span>
+                          <span className={`font-bold px-1 py-0.5 rounded ${i === 3 ? 'bg-red-500/10 text-red-400' : 'bg-green-500/10 text-green-400'}`}>
+                            {card.trend}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Bottom: Large Forecast triple line chart */}
+                  <div className="bg-[#0f0f18]/80 border border-white/5 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                    <div className="flex justify-between items-center mb-4">
+                      <div>
+                        <h3 className="text-sm font-bold text-white">Revenue Forecast vs Actual</h3>
+                        <p className="text-[9px] text-white/40">Tracking live projection alignment</p>
+                      </div>
+                      <div className="flex items-center gap-3 text-[9px]">
+                        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-400" /> Actual</span>
+                        <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-cyan-400" /> Forecast</span>
+                        <span className="flex items-center gap-1"><span className="w-2 h-1 border-t border-dashed border-white/50" /> Target</span>
+                      </div>
+                    </div>
+
+                    <div className="relative h-48 w-full">
+                      <svg className="w-full h-full" viewBox="0 0 500 200" preserveAspectRatio="none">
+                        {/* Grid lines */}
+                        {[0, 50, 100, 150, 200].map((y) => (
+                          <line key={y} x1="30" y1={y === 200 ? 190 : y + 10} x2="470" y2={y === 200 ? 190 : y + 10} stroke="rgba(255,255,255,0.03)" strokeWidth="1" strokeDasharray="3 3" />
+                        ))}
+
+                        {/* Dashed Target line in grey */}
+                        <path
+                          d="M30,150 L70,145 L110,142 L150,142 L190,138 L230,135 L270,130 L310,128 L350,128 L390,120 L430,115 L470,110"
+                          fill="none"
+                          stroke="rgba(255,255,255,0.3)"
+                          strokeWidth="1.5"
+                          strokeDasharray="4 4"
+                        />
+
+                        {/* Forecast line in blue */}
+                        <path
+                          d="M30,160 L70,150 L110,142 L150,138 L190,135 L230,128 L270,120 L310,115 L350,110 L390,108 L430,98 L470,88"
+                          fill="none"
+                          stroke="#00b4d8"
+                          strokeWidth="1.5"
+                        />
+
+                        {/* Actual line in green (Jan to Jul) */}
+                        <motion.path
+                          initial={{ pathLength: 0 }}
+                          animate={{ pathLength: 1 }}
+                          transition={{ duration: 1.5, ease: 'easeOut' }}
+                          d="M30,155 L70,145 L110,140 L150,135 L190,142 L230,128 L270,118"
+                          fill="none"
+                          stroke="#2ec4b6"
+                          strokeWidth="2.5"
+                        />
+                      </svg>
+                    </div>
+
+                    {/* X Axis Labels */}
+                    <div className="flex justify-between px-3 text-[9px] text-white/30 pt-2 border-t border-white/5">
+                      {months.map((m) => <span key={m}>{m}</span>)}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* VIEW 3+: STANDARD MOCKUP VIEWS FOR SUB-TABS */}
+              {activeIndex > 2 && (
+                <div className="bg-[#0f0f18]/80 border border-white/5 rounded-xl p-6 flex flex-col justify-center items-center min-h-[300px] text-center">
+                  <div className="w-12 h-12 rounded-full bg-orange-500/10 border border-orange-500/30 flex items-center justify-center mb-4">
+                    <Target className="w-6 h-6 text-orange-400 animate-pulse" />
+                  </div>
+                  <h3 className="text-base font-bold text-white">Dummy Data Analytics Panel</h3>
+                  <p className="text-xs text-white/40 max-w-sm mt-2 font-light">
+                    This detailed dashboard is placeholder telemetry built to consolidate active cohort parameters for the {tabs[activeIndex]} channel.
+                  </p>
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
+      </div>
+
+      {/* ── Bottom Bar ────────────────────────────────────────── */}
+      <div className="flex-none flex items-center justify-between px-4 py-2 border-t border-white/5 bg-[#0b0b12] text-[9px] text-white/30">
+        <div className="hidden md:flex items-center gap-4">
+          {['Data → Capture', 'Telemetry → Intent', 'Spike → CRM Sync', 'Outcomes → Attributed'].map((step, i) => (
+            <div key={step} className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-orange-500" style={{ opacity: 1 - i * 0.2 }} />
+              <span>{step}</span>
+            </div>
+          ))}
+        </div>
+        <span className="text-orange-500/60 font-bold mx-auto md:mx-0 uppercase tracking-widest font-mono">Decision Intelligence Enabled</span>
       </div>
     </div>
   )

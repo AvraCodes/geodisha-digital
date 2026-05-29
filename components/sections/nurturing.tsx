@@ -87,6 +87,7 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
           <div className="inline-flex rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-black/40 p-1 backdrop-blur-md relative">
             <button
               onClick={() => setActiveTab('lifecycle')}
+              onMouseEnter={() => setActiveTab('lifecycle')}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer relative z-10 ${
                 activeTab === 'lifecycle'
                   ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
@@ -98,6 +99,7 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
             </button>
             <button
               onClick={() => setActiveTab('channels')}
+              onMouseEnter={() => setActiveTab('channels')}
               className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 cursor-pointer relative z-10 ${
                 activeTab === 'channels'
                   ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/25'
