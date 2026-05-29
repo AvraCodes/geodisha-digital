@@ -226,7 +226,7 @@ export function Hero({ selectedVertical }: HeroProps) {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8 items-center">
 
           {/* --- LEFT COLUMN --- */}
-          <div className="lg:col-span-8 flex flex-col justify-center space-y-6 sm:space-y-8 relative z-10">
+          <div className="lg:col-span-7 flex flex-col justify-center space-y-6 sm:space-y-8 relative z-10">
 
             {/* Dynamic Content Morph Container */}
             <AnimatePresence>
@@ -256,7 +256,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                 </h1>
 
                 {/* Description */}
-                <div className="space-y-3 sm:space-y-4 max-w-2xl text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">
+                <div className="space-y-3 sm:space-y-4 max-w-xl text-sm sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed font-light">
                   {current.desc.map((p, i) => (
                     <p key={i} className="text-zinc-600 dark:text-zinc-400 font-light leading-relaxed">
                       {p}
@@ -264,8 +264,8 @@ export function Hero({ selectedVertical }: HeroProps) {
                   ))}
                 </div>
 
-                {/* CTA Buttons & Active Engine Pill */}
-                <div className="flex flex-wrap items-center gap-4 pt-2 sm:pt-4">
+                {/* CTA Buttons */}
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
                   <a href={current.cta1Href}>
                     <HoverButton className="bg-orange-500 text-white border border-transparent hover:bg-orange-600 dark:bg-orange-500/20 dark:text-orange-500 dark:border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                       {current.cta1}
@@ -278,46 +278,45 @@ export function Hero({ selectedVertical }: HeroProps) {
                       {current.cta2}
                     </HoverButton>
                   </a>
-
-                  {/* Active tags floating next to CTAs */}
-                  <div className="flex items-center gap-2 ml-0 sm:ml-4 mt-2 sm:mt-0">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-white/5 px-2.5 py-1 text-[9px] font-mono font-bold tracking-wide text-zinc-600 dark:text-zinc-300">
-                      <span className="relative flex h-1.5 w-1.5">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500"></span>
-                      </span>
-                      ACTIVE ENGINE
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-white/5 px-2.5 py-1 text-[9px] font-mono font-bold tracking-wide text-zinc-600 dark:text-zinc-300">
-                      <Crown className="w-2.5 h-2.5 text-yellow-500 animate-bounce" />
-                      PREMIUM
-                    </span>
-                  </div>
                 </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
 
-                {/* Sleek Horizontal Trust Metrics Bar */}
-                <div className="mt-10 p-5 sm:p-6 rounded-3xl border border-zinc-200/60 dark:border-white/10 bg-white/40 dark:bg-black/30 backdrop-blur-md shadow-2xl relative overflow-hidden group/bar">
-                  <div className="absolute top-0 right-0 -mr-16 -mt-16 h-32 w-32 rounded-full bg-orange-500/5 blur-2xl pointer-events-none" />
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 items-center">
-                    {/* Metric 1: Core Highlight */}
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/20 ring-1 ring-orange-500/30 shrink-0">
-                        <Target className="h-5 w-5 text-orange-500" />
+          {/* --- RIGHT COLUMN --- */}
+          <div className="lg:col-span-5 space-y-4 sm:space-y-6 lg:mt-6">
+
+            {/* Dynamic Stats Card */}
+            <AnimatePresence>
+              <motion.div
+                key={selectedVertical}
+                initial={{ opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <TiltCard className="relative overflow-hidden rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-5 sm:p-8 backdrop-blur-xl shadow-2xl">
+                  {/* Card Glow Effect */}
+                  <div className="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
+
+                  <div className="relative z-10">
+                    <div className="flex items-center gap-4 mb-8">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-500/20 ring-1 ring-orange-500/30">
+                        <Target className="h-6 w-6 text-orange-500" />
                       </div>
                       <div>
-                        <div className="text-xl font-bold tracking-tight text-zinc-900 dark:text-white leading-tight">
+                        <div className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">
                           <AnimatedCounter value={current.statVal} duration={2} />
                         </div>
-                        <div className="text-[9px] uppercase tracking-wider text-zinc-500 font-bold leading-tight mt-0.5">{current.statLabel}</div>
+                        <div className="text-sm text-zinc-500 dark:text-zinc-400">{current.statLabel}</div>
                       </div>
                     </div>
 
-                    {/* Metric 2: Progress Accuracy */}
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-[10px] uppercase font-bold tracking-wider leading-none">
-                        <span className="text-zinc-500">System Accuracy</span>
-                        <span className="text-orange-400">{current.statBar}</span>
+                    {/* Progress Bar Section */}
+                    <div className="space-y-3 mb-8">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-zinc-500 dark:text-zinc-400">System Accuracy</span>
+                        <span className="text-orange-400 font-medium">{current.statBar}</span>
                       </div>
                       <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800/50">
                         <motion.div 
@@ -330,23 +329,36 @@ export function Hero({ selectedVertical }: HeroProps) {
                       </div>
                     </div>
 
-                    {/* Metric 3: Mini Grid Items */}
-                    <div className="col-span-1 sm:col-span-2 md:col-span-2 flex items-center justify-between gap-4 border-t sm:border-t-0 sm:border-l border-zinc-200 dark:border-white/10 pt-4 sm:pt-0 sm:pl-6 w-full">
+                    <div className="h-px w-full bg-zinc-200 dark:bg-white/10 mb-6" />
+
+                    {/* Mini Stats Grid - Flex row on tablet/desktop, stacked on mobile */}
+                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 md:gap-6 text-center w-full">
                       <StatItem value={current.stat1Val} label={current.stat1Label} />
-                      <div className="w-px h-6 bg-zinc-200 dark:bg-white/10 flex-shrink-0" />
+                      <div className="w-full sm:w-px h-px sm:h-8 bg-zinc-200 dark:bg-white/10 mx-auto flex-shrink-0" />
                       <StatItem value={current.stat2Val} label={current.stat2Label} />
-                      <div className="w-px h-6 bg-zinc-200 dark:bg-white/10 flex-shrink-0" />
+                      <div className="w-full sm:w-px h-px sm:h-8 bg-zinc-200 dark:bg-white/10 mx-auto flex-shrink-0" />
                       <StatItem value={current.stat3Val} label={current.stat3Label} />
                     </div>
-                  </div>
-                </div>
 
+                    {/* Tag Pills */}
+                    <div className="mt-8 flex flex-wrap gap-2">
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-600 dark:text-zinc-300">
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        </span>
+                        ACTIVE ENGINE
+                      </div>
+                      <div className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100 dark:bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-600 dark:text-zinc-300">
+                        <Crown className="w-2.5 h-2.5 text-yellow-500 animate-bounce" />
+                        PREMIUM
+                      </div>
+                    </div>
+                  </div>
+                </TiltCard>
               </motion.div>
             </AnimatePresence>
           </div>
-
-          {/* --- RIGHT COLUMN --- (Acts as spacing for the ambient SVGs) */}
-          <div className="lg:col-span-4 hidden lg:block" />
         </div>
       </div>
     </div>

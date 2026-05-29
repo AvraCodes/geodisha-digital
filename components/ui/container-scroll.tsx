@@ -1,6 +1,6 @@
 "use client";
 import React, { useRef } from "react";
-import { useScroll, useTransform, motion, MotionValue } from "framer-motion";
+import { useScroll, useTransform, motion, MotionValue, useSpring } from "framer-motion";
 
 export const ContainerScroll = ({
   titleComponent,
@@ -10,9 +10,18 @@ export const ContainerScroll = ({
   children: React.ReactNode;
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  
   const { scrollYProgress } = useScroll({
     target: containerRef,
+    offset: ["start end", "end start"],
   });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 80,
+    damping: 25,
+    restDelta: 0.001
+  });
+
   const [isMobile, setIsMobile] = React.useState(false);
 
   React.useEffect(() => {
@@ -30,13 +39,13 @@ export const ContainerScroll = ({
     return isMobile ? [0.92, 1] : [1.05, 1];
   };
 
-  const rotate = useTransform(scrollYProgress, [0, 0.45], isMobile ? [8, 0] : [20, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.45], scaleDimensions());
-  const translate = useTransform(scrollYProgress, [0, 0.45], isMobile ? [0, -40] : [0, -100]);
+  const rotate = useTransform(smoothProgress, [0.08, 0.42], isMobile ? [8, 0] : [20, 0]);
+  const scale = useTransform(smoothProgress, [0.08, 0.42], scaleDimensions());
+  const translate = useTransform(smoothProgress, [0.08, 0.42], isMobile ? [0, -40] : [0, -100]);
 
   return (
     <div
-      className="h-[32rem] sm:h-[40rem] md:h-[62rem] flex items-center justify-center relative p-2 sm:p-4 md:p-10"
+      className="h-[38rem] sm:h-[48rem] md:h-[64rem] flex items-center justify-center relative p-2 sm:p-4 md:p-10"
       ref={containerRef}
       style={{ position: 'relative' }}
     >
@@ -84,9 +93,9 @@ export const Card = ({
         rotateX: rotate,
         scale,
         boxShadow:
-          "0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003",
+          "0 10px 30px -10px rgba(0, 0, 0, 0.06), 0 20px 40px -15px rgba(249, 115, 22, 0.04), 0 40px 60px -20px rgba(0, 0, 0, 0.03)",
       }}
-      className="max-w-5xl -mt-6 sm:-mt-10 md:-mt-12 mx-auto h-[18rem] sm:h-[22rem] md:h-[40rem] w-full border-2 sm:border-4 border-[#6C6C6C] p-1.5 sm:p-2 md:p-6 bg-[#222222] rounded-[20px] sm:rounded-[24px] md:rounded-[30px] shadow-2xl"
+      className="max-w-5xl -mt-6 sm:-mt-10 md:-mt-12 mx-auto h-[24rem] sm:h-[30rem] md:h-[42rem] w-full border-2 sm:border-4 border-zinc-300 dark:border-zinc-800 p-1.5 sm:p-2 md:p-6 bg-zinc-200 dark:bg-zinc-900 rounded-[20px] sm:rounded-[24px] md:rounded-[30px] transition-colors duration-300"
     >
       <div className="h-full w-full overflow-hidden rounded-2xl bg-[#0a0a0f] md:rounded-2xl">
         {children}

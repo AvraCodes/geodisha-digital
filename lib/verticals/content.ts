@@ -59,12 +59,36 @@ export const heroContent: Record<VerticalType, {
 
 // ── Platform Preview ─────────────────────────────────────────────────────────
 export const previewContent: Record<VerticalType, { badge: string; title: string; desc: string }> = {
-  general: { badge: 'Dummy Data', title: 'Dummy Data backed by Dummy Data', desc: 'Dummy Data' },
-  education: { badge: 'Dummy Data', title: 'Dummy Data backed by Dummy Data', desc: 'Dummy Data' },
-  film: { badge: 'Dummy Data', title: 'Dummy Data backed by Dummy Data', desc: 'Dummy Data' },
-  rcm: { badge: 'Dummy Data', title: 'Dummy Data backed by Dummy Data', desc: 'Dummy Data' },
-  fnb: { badge: 'Dummy Data', title: 'Dummy Data backed by Dummy Data', desc: 'Dummy Data' },
-  retail: { badge: 'Dummy Data', title: 'Dummy Data backed by Dummy Data', desc: 'Dummy Data' },
+  general: { 
+    badge: 'DECISION HUB', 
+    title: 'Predictable Growth backed by Behavioral Analytics', 
+    desc: 'Consolidate demand signals, market sentiment indicators, and user touchpoints into a unified marketing command center.' 
+  },
+  education: { 
+    badge: 'ADMISSIONS CONTROL', 
+    title: 'Enrollment Funnels backed by Unified Telemetry', 
+    desc: 'Track enquiries from high-intent Google searches directly through automated WhatsApp drip pipelines to final counselor conversions.' 
+  },
+  film: { 
+    badge: 'BOX OFFICE CONTROL', 
+    title: 'Cinematic Velocity backed by Sentiment Diagnostics', 
+    desc: 'Monitor regional buzz index, trailer drop velocity, and actor sentiment profiles to optimize ad allocation in real-time.' 
+  },
+  rcm: { 
+    badge: 'RCM ACQUISITION', 
+    title: 'Practice Pipelines backed by Behavioral Filters', 
+    desc: 'Qualify medical practitioners and billing managers automatically based on commercial intent actions before routing to sales.' 
+  },
+  fnb: { 
+    badge: 'FOOTFALL COMMAND', 
+    title: 'Diner Acquisitions backed by Location SEO', 
+    desc: 'Index search intent near outlet boundaries to drive nearby footfall and loyal recurring checkouts.' 
+  },
+  retail: { 
+    badge: 'CONVERSION OPERATIONS', 
+    title: 'Omnichannel Revenue backed by Checkout Audits', 
+    desc: 'Bridge proximity search metrics with direct e-commerce landing sales and in-store geofenced visits.' 
+  },
 }
 
 // ── The Gap ──────────────────────────────────────────────────────────────────
