@@ -73,7 +73,7 @@ export function Engagement({ vertical = 'general' }: EngagementProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              <TiltCard className="flex gap-6 w-full p-6 sm:p-8 rounded-xl border border-orange-500/20 bg-orange-500/5 backdrop-blur-md">
+              <TiltCard className="flex gap-6 w-full p-6 sm:p-8 rounded-xl border border-orange-500/20 bg-orange-500/5">
                 <div className="flex-shrink-0">
                   <div className="flex items-center justify-center h-14 w-14 rounded-xl bg-orange-500 text-black font-bold text-xl font-mono">
                     {String(activePhase + 1).padStart(2, '0')}
@@ -132,7 +132,7 @@ export function Engagement({ vertical = 'general' }: EngagementProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <TiltCard className="backdrop-blur-md bg-white/40 dark:bg-black/20 border border-zinc-200 dark:border-white/10 rounded-lg p-8 text-center">
+              <TiltCard className=" bg-white/40 dark:bg-black/20 border border-zinc-200 dark:border-white/10 rounded-lg p-8 text-center">
                 <p className="text-lg font-semibold text-orange-400">
                   {current.bottom}
                 </p>

@@ -35,7 +35,7 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
     <section className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5">
       
       {/* Structural visual background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[120px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[80px] pointer-events-none z-0" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         
@@ -55,7 +55,7 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
 
         {/* Dynamic Philosophy Summary Card */}
         <RevealSection delay={0.1}>
-          <TiltCard className="mb-12 p-6 sm:p-8 border border-zinc-200 dark:border-white/10 rounded-2xl backdrop-blur-md bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-500 shadow-xl">
+          <TiltCard className="mb-12 p-6 sm:p-8 border border-zinc-200 dark:border-white/10 rounded-2xl bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-500 shadow-xl">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-4">
                 <h3 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-white tracking-wide">
@@ -84,7 +84,7 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
 
         {/* Dynamic Tab Switcher */}
         <div className="flex justify-center mb-10">
-          <div className="inline-flex rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-black/40 p-1 backdrop-blur-md relative">
+          <div className="inline-flex rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-black/40 p-1 relative">
             <button
               onClick={() => setActiveTab('lifecycle')}
               onMouseEnter={() => setActiveTab('lifecycle')}
@@ -142,7 +142,7 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
                   {stages.map((stage, index) => (
                     <TiltCard 
                       key={index}
-                      className="p-5 border border-zinc-200 dark:border-white/10 rounded-xl backdrop-blur-md bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-300 relative z-10 flex flex-col justify-between"
+                      className="p-5 border border-zinc-200 dark:border-white/10 rounded-xl bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-300 relative z-10 flex flex-col justify-between"
                     >
                       <div className="space-y-3">
                         <div className="flex justify-between items-center">
@@ -197,7 +197,7 @@ export function Nurturing({ vertical = 'general' }: NurturingProps) {
                   {channels.map((channel, i) => (
                     <TiltCard 
                       key={i}
-                      className="p-5 border border-zinc-200 dark:border-white/10 rounded-xl backdrop-blur-md bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between"
+                      className="p-5 border border-zinc-200 dark:border-white/10 rounded-xl bg-white/40 dark:bg-black/20 hover:border-orange-500/30 transition-all duration-300 flex flex-col justify-between"
                     >
                       <div className="space-y-3">
                         <div className="text-orange-400 font-mono text-[10px] tracking-widest uppercase">

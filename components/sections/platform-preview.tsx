@@ -17,7 +17,7 @@ export function PlatformPreview({ vertical = 'general' }: PlatformPreviewProps) 
   return (
     <section className="relative bg-transparent overflow-hidden">
       {/* ambient glow behind the card */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-orange-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
 
       <ContainerScroll
         titleComponent={

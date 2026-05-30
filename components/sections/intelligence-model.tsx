@@ -86,7 +86,7 @@ export function IntelligenceModel({ vertical = 'general' }: IntelligenceModelPro
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <TiltCard className={`border rounded-xl backdrop-blur-md transition-all duration-300 overflow-hidden ${
+                    <TiltCard className={`border rounded-xl transition-all duration-300 overflow-hidden ${
                       isActive
                         ? 'border-orange-500/30 bg-white/50 dark:bg-black/30 shadow-[0_0_30px_rgba(249,115,22,0.06)]'
                         : 'border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/20 hover:bg-zinc-200/50 dark:hover:bg-black/30'

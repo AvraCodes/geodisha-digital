@@ -28,7 +28,7 @@ export default function ServicesPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1.5 backdrop-blur-md"
+              className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1.5"
             >
               <Cpu className="w-4 h-4 text-orange-500 animate-spin" style={{ animationDuration: '6s' }} />
               <span className="text-xs font-semibold uppercase tracking-wider text-orange-400">
@@ -50,12 +50,12 @@ export default function ServicesPage() {
         </section>
 
         {/* Services Component */}
-        <div className="relative z-10 border-t border-white/5 bg-black/10 backdrop-blur-[2px]">
+        <div className="relative z-10 border-t border-white/5 bg-black/10-[2px]">
           <Services />
         </div>
 
         {/* Lead Nurturing Component */}
-        <div className="relative z-10 border-t border-white/5 bg-black/20 backdrop-blur-[2px] py-12">
+        <div className="relative z-10 border-t border-white/5 bg-black/20-[2px] py-12">
           <Nurturing />
         </div>
 
@@ -86,7 +86,7 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <div className="p-8 rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl relative overflow-hidden">
+            <div className="p-8 rounded-3xl border border-white/10 bg-black/40 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
               <div className="flex items-center gap-3 mb-6">
                 <Terminal className="w-5 h-5 text-orange-500" />

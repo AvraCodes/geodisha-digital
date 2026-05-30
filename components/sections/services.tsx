@@ -116,7 +116,7 @@ export function Services({ vertical = 'general' }: ServicesProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <TiltCard className="p-8 text-center border border-zinc-200 dark:border-white/10 backdrop-blur-md bg-white/40 dark:bg-black/20">
+              <TiltCard className="p-8 text-center border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/20">
                 <p className="text-lg text-zinc-900 dark:text-white font-medium">
                   {current.bottom}
                 </p>

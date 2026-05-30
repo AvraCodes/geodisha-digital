@@ -159,15 +159,11 @@
   /* Glassmorphism utilities */
   .glass {
     background: var(--glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
   }
   
   .glass-subtle {
     background: var(--glass);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--glass-border);
   }
   
@@ -381,4 +377,30 @@ html.lenis, html.lenis body {
 
 @utility animation-delay-1000 {
   animation-delay: -1s;
+}
+
+/* ============================================================
+   Scroll performance: skip rendering off-screen sections.
+   The homepage is very long; this lets the browser avoid
+   layout/paint for sections not near the viewport.
+   ============================================================ */
+[data-homepage="true"] > section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 720px;
+}
+
+/* Respect users who prefer less motion: kill infinite animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-blob,
+  .animate-float,
+  .animate-pulse-glow,
+  .animate-flow,
+  .animate-first,
+  .animate-second,
+  .animate-third,
+  .animate-fourth,
+  .animate-fifth {
+    animation: none !important;
+  }
 }

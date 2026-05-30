@@ -240,7 +240,7 @@ export function Hero({ selectedVertical }: HeroProps) {
               >
                 {/* Badge */}
                 <div>
-                  <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/50 dark:bg-white/5 px-3 py-1.5 backdrop-blur-md transition-colors hover:bg-zinc-200 dark:hover:bg-white/10">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-zinc-100/50 dark:bg-white/5 px-3 py-1.5 transition-colors hover:bg-zinc-200 dark:hover:bg-white/10">
                     <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 flex items-center gap-2">
                       {current.badge}
                       <Star className="w-3.5 h-3.5 text-orange-500 fill-orange-500 animate-pulse" />
@@ -267,7 +267,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                 {/* CTA Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
                   <a href={current.cta1Href}>
-                    <HoverButton className="bg-orange-500 text-white border border-transparent hover:bg-orange-600 dark:bg-orange-500/20 dark:text-orange-500 dark:border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
+                    <HoverButton className="bg-orange-500 text-white border border-transparent hover:bg-orange-600 dark:bg-orange-500/20 dark:text-orange-500 dark:border-orange-500/50 group inline-flex items-center justify-center gap-2 w-full sm:w-auto">
                       {current.cta1}
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                     </HoverButton>
@@ -295,7 +295,7 @@ export function Hero({ selectedVertical }: HeroProps) {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
               >
-                <TiltCard className="relative overflow-hidden rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-5 sm:p-8 backdrop-blur-xl shadow-2xl">
+                <TiltCard className="relative overflow-hidden rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-5 sm:p-8 shadow-2xl">
                   {/* Card Glow Effect */}
                   <div className="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
 

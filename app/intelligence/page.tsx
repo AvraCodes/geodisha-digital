@@ -28,7 +28,7 @@ export default function IntelligencePage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1.5 backdrop-blur-md"
+              className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1.5"
             >
               <Layers className="w-4 h-4 text-orange-500" />
               <span className="text-xs font-semibold uppercase tracking-wider text-orange-400">
@@ -50,7 +50,7 @@ export default function IntelligencePage() {
         </section>
 
         {/* Core Model Component */}
-        <div className="relative z-10 border-t border-white/5 bg-black/10 backdrop-blur-[2px]">
+        <div className="relative z-10 border-t border-white/5 bg-black/10-[2px]">
           <IntelligenceModel />
         </div>
 
@@ -76,7 +76,7 @@ export default function IntelligencePage() {
             </div>
 
             <div className="grid sm:grid-cols-2 gap-6">
-              <TiltCard className="p-6 border border-white/10 bg-black/40 backdrop-blur-xl">
+              <TiltCard className="p-6 border border-white/10 bg-black/40">
                 <div className="w-10 h-10 rounded-lg bg-orange-500/15 flex items-center justify-center mb-4 border border-orange-500/20">
                   <LineChart className="w-5 h-5 text-orange-500" />
                 </div>
@@ -86,7 +86,7 @@ export default function IntelligencePage() {
                 </p>
               </TiltCard>
 
-              <TiltCard className="p-6 border border-white/10 bg-black/40 backdrop-blur-xl">
+              <TiltCard className="p-6 border border-white/10 bg-black/40">
                 <div className="w-10 h-10 rounded-lg bg-red-500/15 flex items-center justify-center mb-4 border border-red-500/20">
                   <Eye className="w-5 h-5 text-red-500" />
                 </div>

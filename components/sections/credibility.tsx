@@ -105,7 +105,7 @@ export function Credibility({ vertical = 'general' }: CredibilityProps) {
                   key={index}
                   variants={itemVariants}
                 >
-                  <TiltCard className="flex gap-4 p-6 border border-zinc-200 dark:border-white/10 rounded-lg bg-white/40 dark:bg-black/20 hover:bg-zinc-200/50 dark:hover:bg-black/30 backdrop-blur-md transition-colors h-full">
+                  <TiltCard className="flex gap-4 p-6 border border-zinc-200 dark:border-white/10 rounded-lg bg-white/40 dark:bg-black/20 hover:bg-zinc-200/50 dark:hover:bg-black/30 transition-colors h-full">
                     <div className="w-8 h-8 rounded-lg bg-orange-500/10 border border-orange-500/30 flex items-center justify-center flex-shrink-0">
                       <span className="text-orange-400 font-bold text-sm">{index + 1}</span>
                     </div>
@@ -121,7 +121,7 @@ export function Credibility({ vertical = 'general' }: CredibilityProps) {
 
         {/* Animated Credibility Stats Strip */}
         <RevealSection delay={0.2}>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 mb-12 rounded-xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/20 backdrop-blur-md overflow-hidden">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-0 mb-12 rounded-xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/20 overflow-hidden">
             {[1, 2, 3, 4].map((_, index) => (
               <div
                 key={index}
@@ -149,7 +149,7 @@ export function Credibility({ vertical = 'general' }: CredibilityProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <TiltCard className="bg-white/40 dark:bg-black/20 backdrop-blur-md border border-zinc-200 dark:border-white/10 rounded-lg p-8">
+              <TiltCard className="bg-white/40 dark:bg-black/20 border border-zinc-200 dark:border-white/10 rounded-lg p-8">
                 <p className="text-xs text-orange-500 mb-4 font-bold tracking-widest uppercase">
                   SOCIAL PROOF & VERIFIED METRICS
                 </p>

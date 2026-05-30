@@ -74,7 +74,7 @@ export const TestimonialsColumn = (props: {
             <React.Fragment key={index}>
               {props.testimonials.map(({ text, image, name, role }, i) => (
                 <div 
-                  className="p-8 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/20 shadow-lg shadow-zinc-950/5 dark:shadow-orange-500/5 max-w-xs w-full backdrop-blur-md transition-colors hover:border-orange-500/20" 
+                  className="p-8 rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/20 shadow-lg shadow-zinc-950/5 dark:shadow-orange-500/5 max-w-xs w-full transition-colors hover:border-orange-500/20" 
                   key={i}
                 >
                   <div className="text-sm text-zinc-700 dark:text-zinc-300 font-light leading-relaxed">
@@ -84,6 +84,8 @@ export const TestimonialsColumn = (props: {
                     <img
                       width={40}
                       height={40}
+                      loading="lazy"
+                      decoding="async"
                       src={image}
                       alt={name}
                       className="h-10 w-10 rounded-full object-cover ring-1 ring-orange-500/30"
@@ -115,7 +117,7 @@ export function Testimonials() {
   return (
     <section className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-zinc-200 dark:border-white/5 overflow-hidden">
       {/* Dynamic ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-orange-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto">
         <RevealSection>

@@ -29,7 +29,7 @@ export default function ApproachPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1.5 backdrop-blur-md"
+              className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1.5"
             >
               <Sparkles className="w-4 h-4 text-orange-500" />
               <span className="text-xs font-semibold uppercase tracking-wider text-orange-400">
@@ -51,7 +51,7 @@ export default function ApproachPage() {
         </section>
 
         {/* Existing strategic components */}
-        <div className="relative z-10 border-t border-white/5 bg-black/10 backdrop-blur-[2px]">
+        <div className="relative z-10 border-t border-white/5 bg-black/10-[2px]">
           <CoreBelief />
           <TheGap />
         </div>
@@ -68,7 +68,7 @@ export default function ApproachPage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <TiltCard className="p-8 border border-white/10 bg-black/30 backdrop-blur-xl relative overflow-hidden group">
+            <TiltCard className="p-8 border border-white/10 bg-black/30 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 rounded-full blur-2xl pointer-events-none" />
               <div className="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center mb-6 border border-orange-500/20">
                 <CheckCircle2 className="w-6 h-6 text-orange-500" />
@@ -79,7 +79,7 @@ export default function ApproachPage() {
               </p>
             </TiltCard>
 
-            <TiltCard className="p-8 border border-white/10 bg-black/30 backdrop-blur-xl relative overflow-hidden group">
+            <TiltCard className="p-8 border border-white/10 bg-black/30 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-24 h-24 bg-red-500/5 rounded-full blur-2xl pointer-events-none" />
               <div className="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center mb-6 border border-red-500/20">
                 <ShieldCheck className="w-6 h-6 text-red-500" />
@@ -90,7 +90,7 @@ export default function ApproachPage() {
               </p>
             </TiltCard>
 
-            <TiltCard className="p-8 border border-white/10 bg-black/30 backdrop-blur-xl relative overflow-hidden group">
+            <TiltCard className="p-8 border border-white/10 bg-black/30 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-24 h-24 bg-amber-500/5 rounded-full blur-2xl pointer-events-none" />
               <div className="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center mb-6 border border-amber-500/20">
                 <Sparkles className="w-6 h-6 text-amber-500" />

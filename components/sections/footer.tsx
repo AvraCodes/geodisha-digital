@@ -14,6 +14,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import dynamic from 'next/dynamic';
+import { Defer } from '@/components/animations/defer';
 
 const Map = dynamic(
   () => import('@/components/ui/map-component').then((mod) => mod.Map),
@@ -162,8 +163,9 @@ export function Footer() {
               ))}
             </ul>
 
-            {/* Location Mini Map */}
+            {/* Location Mini Map (loads only when scrolled into view) */}
             <div className="mt-6 w-full max-w-sm sm:max-w-xs h-40 rounded-xl overflow-hidden border border-zinc-200 dark:border-white/10 relative shadow-sm group select-none">
+              <Defer minHeight={160} rootMargin="200px" className="h-full w-full">
               <Map
                 center={[88.3639, 22.5726]}
                 zoom={11}
@@ -182,6 +184,7 @@ export function Footer() {
                 </MapMarker>
                 <MapControls showZoom={false} showCompass={false} />
               </Map>
+              </Defer>
             </div>
           </div>
 

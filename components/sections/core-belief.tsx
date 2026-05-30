@@ -139,7 +139,7 @@ export function CoreBelief({ vertical = 'general' }: CoreBeliefProps) {
                       <button
                         onClick={() => handleStepClick(index)}
                         onMouseEnter={() => handleStepClick(index)}
-                        className={`flex flex-col w-full text-left rounded-xl border backdrop-blur-md transition-all duration-300 overflow-hidden ${
+                        className={`flex flex-col w-full text-left rounded-xl border transition-all duration-300 overflow-hidden ${
                           isActive
                             ? 'border-orange-500/40 bg-orange-500/5 shadow-[0_0_20px_rgba(249,115,22,0.08)]'
                             : 'border-zinc-200/50 dark:border-white/5 bg-white/40 dark:bg-black/40 hover:border-orange-500/20'

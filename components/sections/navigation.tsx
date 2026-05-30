@@ -154,9 +154,9 @@ export function Navigation() {
       className={cn(
         "fixed top-3 sm:top-6 left-1/2 z-50",
         "flex flex-col items-center",
-        "px-4 sm:px-8 py-0 backdrop-blur-xl", // No top/bottom padding to let logo touch the edges!
+        "px-4 sm:px-8 py-0", // No top/bottom padding to let logo touch the edges!
         headerShapeClass,
-        "border border-zinc-200/80 dark:border-white/10 bg-white/75 dark:bg-black/35 shadow-[0_15px_35px_rgba(0,0,0,0.15)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
+        "border border-zinc-200/80 dark:border-white/10 bg-white/85 dark:bg-zinc-950/80 shadow-[0_15px_35px_rgba(0,0,0,0.15)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.6)]",
         "w-[calc(100%-2rem)] md:w-full md:max-w-5xl lg:max-w-6xl",
         "transition-[border-radius] duration-300 ease-in-out"
       )}
@@ -189,7 +189,7 @@ export function Navigation() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 8 }}
                   transition={{ duration: 0.2 }}
-                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-black/95 backdrop-blur-2xl p-2 shadow-[0_10px_35px_rgba(0,0,0,0.15)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.8)] z-50"
+                  className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/95 dark:bg-black/95 p-2 shadow-[0_10px_35px_rgba(0,0,0,0.15)] dark:shadow-[0_10px_35px_rgba(0,0,0,0.8)] z-50"
                 >
                   {solutionsList.map((sol) => (
                     <Link

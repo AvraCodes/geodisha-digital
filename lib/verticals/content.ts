@@ -12,48 +12,48 @@ export const heroContent: Record<VerticalType, {
     headline: ['Predictable Growth', 'Built on intelligence'],
     desc: ['Most organizations don\'t struggle with marketing — they struggle with predictability, perception, and conversion.', 'GeoDisha Digital is an analytics-backed growth partner that helps organizations design intelligence-led branding and demand systems—so visibility turns into credibility, and interest turns into outcomes.', 'We don\'t run campaigns in isolation. We build systems that make growth predictable.'],
     cta1: 'See How It Works', cta1Href: '#intelligence-model', cta2: 'Explore Our Approach', cta2Href: '#approach',
-    statVal: 'Dummy Data', statLabel: 'Dummy Data', statBar: '0%',
-    stat1Val: 'Dummy Data', stat1Label: 'Dummy Data', stat2Val: 'Dummy Data', stat2Label: 'Dummy Data', stat3Val: 'Dummy Data', stat3Label: 'Dummy Data',
+    statVal: '94%', statLabel: 'Forecast Confidence', statBar: '94%',
+    stat1Val: '340%', stat1Label: 'Pipeline Lift', stat2Val: '41%', stat2Label: 'Lower CAC', stat3Val: '6', stat3Label: 'Verticals Served',
   },
   education: {
     badge: 'HIGHER EDUCATION GROWTH & ADMISSIONS',
     headline: ['University Growth', 'Built on credibility'],
     desc: ['Universities don\'t struggle with marketing — they struggle with predictability, perception, and conversion.', 'We are an analytics-backed growth and branding partner for universities — helping institutions turn visibility into credibility and enquiries into enrollments.', 'We don\'t just run admission campaigns. We construct intelligent, unified recruitment engines.'],
     cta1: 'Request Intelligence Preview', cta1Href: '#contact', cta2: 'Explore Admissions Model', cta2Href: '#intelligence-model',
-    statVal: 'Dummy Data', statLabel: 'Dummy Data', statBar: '0%',
-    stat1Val: 'Dummy Data', stat1Label: 'Dummy Data', stat2Val: 'Dummy Data', stat2Label: 'Dummy Data', stat3Val: 'Dummy Data', stat3Label: 'Dummy Data',
+    statVal: '280%', statLabel: 'Lead Volume Growth', statBar: '92%',
+    stat1Val: '21%', stat1Label: 'Lead to Application', stat2Val: '390', stat2Label: 'Cost Per Lead (Rs)', stat3Val: '72%', stat3Label: 'WhatsApp Open Rate',
   },
   film: {
     badge: 'CINEMATIC ENTERTAINMENT PROMOTION',
     headline: ['Predictable Velocity', 'For Film & Media'],
     desc: ['Most film promotions fail because money is spent before knowing demand, and star power is assumed rather than measured.', 'We turn movie marketing into a high-precision, live data-led promotion system, maximizing opening weekend velocity and streaming performance.', 'From teaser drop velocity to regional priority maps, we replace PPT summaries with active dashboard control.'],
     cta1: 'Get Intake Blueprint', cta1Href: '#contact', cta2: 'See 6-Stage Strategy', cta2Href: '#intelligence-model',
-    statVal: 'Dummy Data', statLabel: 'Dummy Data', statBar: '0%',
-    stat1Val: 'Dummy Data', stat1Label: 'Dummy Data', stat2Val: 'Dummy Data', stat2Label: 'Dummy Data', stat3Val: 'Dummy Data', stat3Label: 'Dummy Data',
+    statVal: '150%', statLabel: 'Of Opening Target', statBar: '88%',
+    stat1Val: '7%', stat1Label: 'Trailer Search CTR', stat2Val: '40', stat2Label: 'Cities Mapped', stat3Val: '6', stat3Label: 'Stage Model',
   },
   rcm: {
     badge: 'HEALTHCARE & RCM DEMAND SYSTEMS',
     headline: ['Lead Quality', 'For Medical Billing'],
     desc: ['Healthcare service companies don\'t have a lead problem — they have a lead quality and sales efficiency problem.', 'We help medical billing and RCM firms replace volume campaigns with behavior-driven qualification systems.', 'Ensure your sales team only speaks to healthcare practitioners and practice managers who are qualified, informed, and serious.'],
     cta1: 'Request RCM Diagnostic', cta1Href: '#contact', cta2: 'Explore RCM Funnel', cta2Href: '#intelligence-model',
-    statVal: 'Dummy Data', statLabel: 'Dummy Data', statBar: '0%',
-    stat1Val: 'Dummy Data', stat1Label: 'Dummy Data', stat2Val: 'Dummy Data', stat2Label: 'Dummy Data', stat3Val: 'Dummy Data', stat3Label: 'Dummy Data',
+    statVal: '58%', statLabel: 'Less Wasted Sales Time', statBar: '90%',
+    stat1Val: '74%', stat1Label: 'High-Intent Time', stat2Val: '44%', stat2Label: 'Less Junk Leads', stat3Val: '7', stat3Label: 'Lead Quality Score',
   },
   fnb: {
     badge: 'FOOD & BEVERAGE LOCAL FOOTFALL',
     headline: ['Turn Hungry Searches', 'Into Loyal Diners'],
     desc: ['Restaurants don\'t just compete on taste anymore — they compete on local visibility, convenience, and digital presence.', 'We help food & beverage chains drive local footfall, increase online orders, and build lasting customer loyalty.', 'Our solutions index local search demand to reach hungry customers exactly when they are ready to order.'],
     cta1: 'Request SEO Audit', cta1Href: '#contact', cta2: 'See Menu Campaigns', cta2Href: '#intelligence-model',
-    statVal: 'Dummy Data', statLabel: 'Dummy Data', statBar: '0%',
-    stat1Val: 'Dummy Data', stat1Label: 'Dummy Data', stat2Val: 'Dummy Data', stat2Label: 'Dummy Data', stat3Val: 'Dummy Data', stat3Label: 'Dummy Data',
+    statVal: '71%', statLabel: 'Local Order Lift', statBar: '89%',
+    stat1Val: '370%', stat1Label: 'Follower Growth', stat2Val: '40', stat2Label: 'Posts Per Month', stat3Val: '6', stat3Label: 'Engagement Rate',
   },
   retail: {
     badge: 'RETAIL CONVERSION OPTIMIZATION',
     headline: ['Retail Marketing', 'That Actually Sells'],
     desc: ['Visibility doesn\'t pay the bills. Sales do. At GeoDisha, we stop general retail marketing noise and start converting.', 'Using behavioral signals and location intelligence, we guide customers from digital attention straight to checkout and physical stores.', 'No vanity metrics, no guesswork. Just precision retail marketing engineered to drive transactional growth.'],
     cta1: 'Request Retail Audit', cta1Href: '#contact', cta2: 'Explore Retail Metrics', cta2Href: '#intelligence-model',
-    statVal: 'Dummy Data', statLabel: 'Dummy Data', statBar: '0%',
-    stat1Val: 'Dummy Data', stat1Label: 'Dummy Data', stat2Val: 'Dummy Data', stat2Label: 'Dummy Data', stat3Val: 'Dummy Data', stat3Label: 'Dummy Data',
+    statVal: '44%', statLabel: 'Checkout Conversion Lift', statBar: '87%',
+    stat1Val: '310%', stat1Label: 'ROAS', stat2Val: '29%', stat2Label: 'Less Cart Drop-off', stat3Val: '240%', stat3Label: 'Repeat Rate',
   },
 }
 
@@ -115,10 +115,10 @@ export const beliefContent: Record<VerticalType, { title1: string; title2: strin
 export const credibilityContent: Record<VerticalType, { title: string; reasons: string[]; proof: string }> = {
   general: { title: 'Why Clients Choose GeoDisha', reasons: ['Analytics-first, not campaign-first thinking', 'Deep understanding of complex B2B buying journeys', 'Experience across branding, demand, and conversion', 'Outcome thinking—not vanity metrics'], proof: 'Logos, anonymized case snapshots, or metrics can live here.' },
   education: { title: 'Why Institutions Work With Us', reasons: ['Analytics-first admissions approach', 'Education-only strategic specialization', 'Proven experience across institutional branding + admissions', 'Clear outcome thinking (enrollments, not vanity metrics)'], proof: 'University logos, anonymized enrollment case snapshots, and application lift metrics live here.' },
-  film: { title: 'Dummy Data', reasons: ['Dummy Data', 'Dummy Data', 'Dummy Data', 'Dummy Data'], proof: 'Dummy Data' },
-  rcm: { title: 'Dummy Data', reasons: ['Dummy Data', 'Dummy Data', 'Dummy Data', 'Dummy Data'], proof: 'Dummy Data' },
-  fnb: { title: 'Dummy Data', reasons: ['Dummy Data', 'Dummy Data', 'Dummy Data', 'Dummy Data'], proof: 'Dummy Data' },
-  retail: { title: 'Dummy Data', reasons: ['Dummy Data', 'Dummy Data', 'Dummy Data', 'Dummy Data'], proof: 'Dummy Data' },
+  film: { title: 'Why Studios Trust GeoDisha', reasons: ['Data-vetted casting and regional priority maps', 'Real-time trailer velocity and sentiment tracking', 'Opening-weekend forecasting, not guesswork', 'Live producer dashboards over post-release decks'], proof: 'Opening weekends tracked against live regional demand, with campaigns reaching up to 150% of target.' },
+  rcm: { title: 'Why RCM Firms Choose Us', reasons: ['Intent-first qualification, not volume lead lists', 'Behavioral filtering of price-shoppers and job-seekers', 'CRM-routed, sales-accepted opportunity tracking', 'Closed-loop attribution from ad click to signed practice'], proof: 'Wasted sales conversations cut by up to 58% with behavior-driven qualification.' },
+  fnb: { title: 'Why F&B Brands Partner With Us', reasons: ['Outlet-level local SEO and Google Business Profiles', 'Geofenced, peak-hour ad scheduling', 'Direct ordering funnels over aggregator margins', 'Automated WhatsApp loyalty and win-back loops'], proof: 'Localized funnels driving up to a 71% lift in nearby order conversion.' },
+  retail: { title: 'Why Retailers Work With Us', reasons: ['Transaction-intent targeting, not vanity reach', 'Checkout-friction audits and A/B tested pages', 'Geofenced ads that drive real store footfall', 'Abandoned-cart recovery and lifecycle remarketing'], proof: 'Precision conversion engines lifting checkout conversion by up to 44%.' },
 }
 
 // ── Who We Work With ─────────────────────────────────────────────────────────
@@ -678,58 +678,58 @@ export interface FeaturesContentBlock {
 
 export const featuresContent: Record<VerticalType, FeaturesContentBlock> = {
   general: {
-    title: 'Dummy Data',
-    subtitle: 'Dummy Data',
-    card1: { metric: 'Dummy Data', title: 'Dummy Data', desc: 'Dummy Data' },
-    card2: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card3: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card4: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card5: { title: 'Dummy Data', desc: 'Dummy Data' }
+    title: 'Built for Outcomes, Not Vanity',
+    subtitle: 'Where intelligence meets execution',
+    card1: { metric: '94', title: 'Forecast Confidence', desc: 'Demand and intent modeling before a single rupee is scaled.' },
+    card2: { title: 'Unified Signal Layer', desc: 'CRM, ads and automation data consolidated into one decision view.' },
+    card3: { title: 'Conversion Logic', desc: 'Funnel design that turns interest into intent into outcomes.' },
+    card4: { title: 'Always-On Reporting', desc: 'Monthly insight loops, not quarterly guesswork.' },
+    card5: { title: 'Outcome Accountability', desc: 'We measure pipeline and revenue, not impressions.' }
   },
   education: {
-    title: 'Dummy Data',
-    subtitle: 'Dummy Data',
-    card1: { metric: 'Dummy Data', title: 'Dummy Data', desc: 'Dummy Data' },
-    card2: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card3: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card4: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card5: { title: 'Dummy Data', desc: 'Dummy Data' }
+    title: 'A Structured Admissions Growth Engine',
+    subtitle: 'From fragmented campaigns to predictable enrollment',
+    card1: { metric: '280', title: 'More Qualified Leads', desc: '2.8 times the lead volume in a single admission cycle.' },
+    card2: { title: 'Intent-Qualified Funnel', desc: 'Smart forms scoring rank, program interest and timeline.' },
+    card3: { title: '10+ Touchpoint Nurturing', desc: 'WhatsApp and email journeys that stay top-of-mind for five months.' },
+    card4: { title: 'Counsellor Efficiency', desc: 'High-intent time raised from 38% to 74%.' },
+    card5: { title: 'Brand and Recall', desc: '3.7 times the social following with proof-driven storytelling.' }
   },
   film: {
-    title: 'Dummy Data',
-    subtitle: 'Dummy Data',
-    card1: { metric: 'Dummy Data', title: 'Dummy Data', desc: 'Dummy Data' },
-    card2: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card3: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card4: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card5: { title: 'Dummy Data', desc: 'Dummy Data' }
+    title: 'Promotion as a Precision System',
+    subtitle: 'Opening-weekend velocity, engineered',
+    card1: { metric: '150', title: 'Of Opening Target', desc: 'Campaigns tracked and scaled against live regional demand.' },
+    card2: { title: 'Cast Power Index', desc: 'Star pull measured and mapped, never assumed.' },
+    card3: { title: 'Regional Priority Maps', desc: 'Dubbing and city-level strategy, not generic creatives.' },
+    card4: { title: 'Trailer Velocity Tracking', desc: 'Drop-by-drop momentum and sentiment monitoring.' },
+    card5: { title: 'Live Producer Dashboards', desc: 'Active control rooms replace post-release decks.' }
   },
   rcm: {
-    title: 'Dummy Data',
-    subtitle: 'Dummy Data',
-    card1: { metric: 'Dummy Data', title: 'Dummy Data', desc: 'Dummy Data' },
-    card2: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card3: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card4: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card5: { title: 'Dummy Data', desc: 'Dummy Data' }
+    title: 'Lead Quality Over Lead Volume',
+    subtitle: 'Sales speaks less and closes more',
+    card1: { metric: '58', title: 'Less Wasted Sales Time', desc: 'Behavioral filtering removes price-shoppers and job-seekers.' },
+    card2: { title: 'Practice-Size Targeting', desc: 'Geofenced campaigns aligned to real commercial intent.' },
+    card3: { title: 'Intent Scoring', desc: 'Dwell, return and buy-intent signals qualify every lead.' },
+    card4: { title: 'CRM Routing', desc: 'Sales-accepted opportunities synced to Zoho, HubSpot or Salesforce.' },
+    card5: { title: 'Closed-Loop Attribution', desc: 'From first ad click to signed practice.' }
   },
   fnb: {
-    title: 'Dummy Data',
-    subtitle: 'Dummy Data',
-    card1: { metric: 'Dummy Data', title: 'Dummy Data', desc: 'Dummy Data' },
-    card2: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card3: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card4: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card5: { title: 'Dummy Data', desc: 'Dummy Data' }
+    title: 'Turn Hungry Searches Into Diners',
+    subtitle: 'Local pull, engineered outlet by outlet',
+    card1: { metric: '71', title: 'Local Order Lift', desc: 'Geofenced funnels capture nearby intent at peak hours.' },
+    card2: { title: 'GBP and Local SEO', desc: 'Cuisine-tagged profiles built to rank locally.' },
+    card3: { title: 'Peak-Hour Ads', desc: 'Spend scheduled around real dining demand windows.' },
+    card4: { title: 'Direct Ordering', desc: 'Own funnels that protect you from aggregator margins.' },
+    card5: { title: 'Loyalty Loops', desc: 'Automated WhatsApp win-back and repeat-order journeys.' }
   },
   retail: {
-    title: 'Dummy Data',
-    subtitle: 'Dummy Data',
-    card1: { metric: 'Dummy Data', title: 'Dummy Data', desc: 'Dummy Data' },
-    card2: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card3: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card4: { title: 'Dummy Data', desc: 'Dummy Data' },
-    card5: { title: 'Dummy Data', desc: 'Dummy Data' }
+    title: 'Marketing That Actually Sells',
+    subtitle: 'Attention converted into checkouts',
+    card1: { metric: '44', title: 'Checkout Conversion Lift', desc: 'Transaction-intent targeting over vanity reach.' },
+    card2: { title: 'Proximity Intent', desc: 'Buyer location and store-radius signals drive spend.' },
+    card3: { title: 'Friction Audits', desc: 'Checkout flows A/B tested to remove drop-off triggers.' },
+    card4: { title: 'Omnichannel Footfall', desc: 'Geofenced ads that pull searchers into stores.' },
+    card5: { title: 'Cart Recovery', desc: 'Dynamic remarketing and abandoned-cart automation.' }
   }
 }
 
@@ -742,34 +742,34 @@ export interface InteractiveFeaturesCopy {
 
 export const interactiveFeaturesContent: Record<VerticalType, InteractiveFeaturesCopy> = {
   general: {
-    card1: { title: "Dummy Data", desc: "Dummy Data" },
-    card2: { title: "Dummy Data", desc: "Dummy Data" },
-    card3: { desc: "Dummy Data" }
+    card1: { title: "Live Spend Simulator", desc: "Model how budget translates into qualified pipeline before you commit." },
+    card2: { title: "Scenario Planning", desc: "Compare allocations and watch projected outcomes update in real time." },
+    card3: { desc: "Projections are directional estimates based on benchmark performance, not guarantees." }
   },
   education: {
-    card1: { title: "Dummy Data", desc: "Dummy Data" },
-    card2: { title: "Dummy Data", desc: "Dummy Data" },
-    card3: { desc: "Dummy Data" }
+    card1: { title: "Admissions Simulator", desc: "See how budget maps to sourced admissions and counselling intent." },
+    card2: { title: "Enrollment Forecasting", desc: "Project application volume and value as you adjust spend." },
+    card3: { desc: "Estimates are based on category benchmarks and prior campaign performance." }
   },
   film: {
-    card1: { title: "Dummy Data", desc: "Dummy Data" },
-    card2: { title: "Dummy Data", desc: "Dummy Data" },
-    card3: { desc: "Dummy Data" }
+    card1: { title: "Promotion Simulator", desc: "Model reach, buzz and regional velocity against promo spend." },
+    card2: { title: "Box-Office Scenarios", desc: "Forecast opening momentum as budget shifts across regions." },
+    card3: { desc: "Projections are directional and depend on title, cast and release window." }
   },
   rcm: {
-    card1: { title: "Dummy Data", desc: "Dummy Data" },
-    card2: { title: "Dummy Data", desc: "Dummy Data" },
-    card3: { desc: "Dummy Data" }
+    card1: { title: "Pipeline Simulator", desc: "See qualified practices and intent as acquisition spend changes." },
+    card2: { title: "Sales Efficiency Forecast", desc: "Model how filtering lifts sales-accepted opportunities." },
+    card3: { desc: "Estimates assume behavior-driven qualification is in place." }
   },
   fnb: {
-    card1: { title: "Dummy Data", desc: "Dummy Data" },
-    card2: { title: "Dummy Data", desc: "Dummy Data" },
-    card3: { desc: "Dummy Data" }
+    card1: { title: "Footfall Simulator", desc: "Model nearby orders and walk-ins against local ad spend." },
+    card2: { title: "Peak-Hour Scenarios", desc: "See order volume shift as you schedule around demand." },
+    card3: { desc: "Projections vary by outlet density, cuisine and location." }
   },
   retail: {
-    card1: { title: "Dummy Data", desc: "Dummy Data" },
-    card2: { title: "Dummy Data", desc: "Dummy Data" },
-    card3: { desc: "Dummy Data" }
+    card1: { title: "Conversion Simulator", desc: "Model checkouts and footfall against media spend." },
+    card2: { title: "ROAS Scenarios", desc: "See revenue and repeat-rate projections update live." },
+    card3: { desc: "Estimates are directional and depend on category and pricing." }
   }
 }
 
@@ -782,34 +782,34 @@ export interface MockupSectionCopy {
 
 export const mockupSectionContent: Record<VerticalType, MockupSectionCopy> = {
   general: {
-    title: "Dummy Data",
-    subtitle: "Dummy Data",
-    desc: "Dummy Data"
+    title: "One Command Center for Growth",
+    subtitle: "The GeoDisha Intelligence Platform",
+    desc: "Demand signals, market sentiment and every touchpoint consolidated into a single decision hub, so you always know where to invest, how much, and why."
   },
   education: {
-    title: "Dummy Data",
-    subtitle: "Dummy Data",
-    desc: "Dummy Data"
+    title: "Your Admissions Control Room",
+    subtitle: "Enrollment Telemetry, Unified",
+    desc: "Track enquiries from high-intent search through automated WhatsApp journeys to final counsellor conversions, with every stage visible in one place."
   },
   film: {
-    title: "Dummy Data",
-    subtitle: "Dummy Data",
-    desc: "Dummy Data"
+    title: "The Box-Office War Room",
+    subtitle: "Sentiment and Velocity Diagnostics",
+    desc: "Monitor regional buzz, trailer drop velocity and actor sentiment to reallocate spend in real time, not after the weekend is lost."
   },
   rcm: {
-    title: "Dummy Data",
-    subtitle: "Dummy Data",
-    desc: "Dummy Data"
+    title: "The RCM Acquisition Hub",
+    subtitle: "Intent Before Outreach",
+    desc: "Qualify practitioners and billing managers automatically on commercial intent before routing the best opportunities to sales."
   },
   fnb: {
-    title: "Dummy Data",
-    subtitle: "Dummy Data",
-    desc: "Dummy Data"
+    title: "The Footfall Command Hub",
+    subtitle: "Local Demand, Mapped",
+    desc: "Index search intent around every outlet to drive nearby footfall and loyal, recurring checkouts."
   },
   retail: {
-    title: "Dummy Data",
-    subtitle: "Dummy Data",
-    desc: "Dummy Data"
+    title: "The Conversion Operations Hub",
+    subtitle: "From Proximity to Purchase",
+    desc: "Bridge proximity-search signals with checkout audits and geofenced visits for measurable omnichannel revenue."
   }
 }
 

@@ -50,7 +50,7 @@ export default function AboutPage() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1.5 backdrop-blur-md"
+              className="inline-flex items-center gap-2 rounded-full border border-orange-500/20 bg-orange-500/5 px-3 py-1.5"
             >
               <Sparkles className="w-4 h-4 text-orange-500" />
               <span className="text-xs font-semibold uppercase tracking-wider text-orange-400">
@@ -72,12 +72,12 @@ export default function AboutPage() {
         </section>
 
         {/* Ideal partners section */}
-        <div className="relative z-10 border-t border-white/5 bg-black/10 backdrop-blur-[2px]">
+        <div className="relative z-10 border-t border-white/5 bg-black/10-[2px]">
           <WhoWeWork />
         </div>
 
         {/* Credibility section */}
-        <div className="relative z-10 border-t border-white/5 bg-black/20 backdrop-blur-[2px] py-12">
+        <div className="relative z-10 border-t border-white/5 bg-black/20-[2px] py-12">
           <Credibility />
         </div>
 
@@ -137,7 +137,7 @@ export default function AboutPage() {
 
             {/* Glassmorphic Contact Form */}
             <div className="lg:col-span-7">
-              <TiltCard className="p-8 md:p-10 border border-white/10 bg-black/40 backdrop-blur-2xl rounded-3xl relative overflow-hidden">
+              <TiltCard className="p-8 md:p-10 border border-white/10 bg-black/40 rounded-3xl relative overflow-hidden">
                 <div className="absolute top-0 right-0 -mr-24 -mt-24 h-64 w-64 rounded-full bg-orange-500/5 blur-3xl pointer-events-none" />
                 
                 <form onSubmit={handleSubmit} className="space-y-6 relative z-10">

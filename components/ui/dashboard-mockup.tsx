@@ -91,12 +91,12 @@ export function DashboardMockup() {
       </div>
 
       {/* ── Main Container ──────────────────────────────────────── */}
-      <div className="flex-1 flex flex-col md:grid md:grid-cols-12 gap-0 min-h-0 overflow-hidden">
+      <div className="flex-1 flex flex-col md:flex-row gap-0 min-h-0 overflow-hidden">
         
         {/* Sidebar Tabs */}
         <div 
           data-lenis-prevent
-          className="flex-none md:col-span-2 border-b md:border-b-0 md:border-r border-zinc-200 bg-[#f4f4ec] flex flex-row md:flex-col py-2 md:py-4 gap-1 px-3 md:px-2 z-10 overflow-x-auto md:overflow-x-visible scrollbar-none"
+          className="flex-none md:w-40 border-b md:border-b-0 md:border-r border-zinc-200 bg-[#f4f4ec] flex flex-row md:flex-col py-2 md:py-4 gap-1 px-3 md:px-2 z-10 overflow-x-auto md:overflow-x-visible scrollbar-none"
         >
           {tabs.map((item, i) => {
             const isActive = activeIndex === i
@@ -121,7 +121,7 @@ export function DashboardMockup() {
         {/* Main Content Area */}
         <div 
           data-lenis-prevent
-          className="flex-1 md:col-span-10 flex flex-col min-h-0 bg-[#fafaf7] p-4 sm:p-5 overflow-y-auto md:overflow-y-auto scrollbar-thin overscroll-contain"
+          className="flex-1 flex flex-col min-h-0 min-w-0 bg-[#fafaf7] p-4 sm:p-5 overflow-y-auto md:overflow-y-auto scrollbar-thin overscroll-contain"
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
           
@@ -818,8 +818,8 @@ export function DashboardMockup() {
                               ₹390 (Dummy Data)
                             </div>
                           </div>
-                          <span className="text-[10px] font-bold text-green-600 bg-green-100 border border-green-200 px-2 py-0.5 rounded-full font-mono">
-                            -58% CPL (Dummy Data)
+                          <span className="text-[10px] font-bold text-green-600 bg-green-100 border border-green-200 px-2 py-0.5 rounded-full font-mono whitespace-nowrap">
+                            -58% CPL
                           </span>
                         </div>
 
@@ -833,8 +833,8 @@ export function DashboardMockup() {
                               98% (Dummy Data)
                             </div>
                           </div>
-                          <span className="text-[10px] font-bold text-orange-600 bg-orange-100 border border-orange-200 px-2 py-0.5 rounded-full font-mono">
-                            Active Match (Dummy Data)
+                          <span className="text-[10px] font-bold text-orange-600 bg-orange-100 border border-orange-200 px-2 py-0.5 rounded-full font-mono whitespace-nowrap">
+                            Active Match
                           </span>
                         </div>
                       </div>

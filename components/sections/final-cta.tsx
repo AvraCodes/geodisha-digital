@@ -28,7 +28,7 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
             >
               {/* Trust Badge */}
               <div className="flex justify-center mb-8">
-                <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 px-4 py-2 backdrop-blur-md">
+                <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 dark:border-white/10 bg-white/50 dark:bg-white/5 px-4 py-2">
                   <span className="relative flex h-2 w-2">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
@@ -62,7 +62,7 @@ export function FinalCTA({ vertical = 'general' }: FinalCTAProps) {
               {/* Primary CTA with static premium gradient border */}
               <a href="#contact" className="w-full sm:w-auto relative group">
                 <div className="absolute -inset-[1px] rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 opacity-60 blur-[1px] group-hover:opacity-100 transition-opacity" />
-                <HoverButton className="relative bg-orange-500 text-white border border-transparent hover:bg-orange-600 dark:bg-orange-500/20 dark:text-orange-500 dark:border-orange-500/50 shadow-[0_0_20px_rgba(249,115,22,0.35)] hover:shadow-[0_0_35px_rgba(249,115,22,0.55)] w-full sm:w-auto">
+                <HoverButton className="relative bg-orange-500 text-white border border-transparent hover:bg-orange-600 dark:bg-orange-500/20 dark:text-orange-500 dark:border-orange-500/50 w-full sm:w-auto">
                   {current.btn1}
                 </HoverButton>
               </a>

@@ -108,7 +108,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
     <section className="relative py-14 sm:py-24 bg-transparent border-t border-white/5 overflow-hidden z-10 font-sans">
       
       {/* Dynamic visual aura background */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
 
       <div className="mx-auto max-w-2xl px-6 lg:max-w-7xl">
         
@@ -130,7 +130,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
         <div className="mx-auto grid gap-8 lg:grid-cols-2">
           
           {/* Card 1: Re-engineered Professional District Geofencing Map Dashboard */}
-          <FeatureCard className="backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+          <FeatureCard className=" overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
             <CardHeader className="pb-3 z-10">
               <CardHeading
                 icon={MapIcon}
@@ -195,7 +195,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
                   transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                   className="absolute top-1/4 left-[60%] flex flex-col items-start gap-1 z-10"
                 >
-                  <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-orange-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] backdrop-blur-md animate-[pulse_3s_infinite]">
+                  <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-orange-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] animate-[pulse_3s_infinite]">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
@@ -213,7 +213,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
                   transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
                   className="absolute bottom-1/4 left-1/4 flex flex-col items-start gap-1 z-10"
                 >
-                  <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-emerald-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] backdrop-blur-md animate-[pulse_2.5s_infinite]">
+                  <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-emerald-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] animate-[pulse_2.5s_infinite]">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-pulse absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
@@ -232,7 +232,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
                     transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                     className="absolute top-1/3 left-[15%] flex flex-col items-start gap-1 z-10"
                   >
-                    <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-blue-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] backdrop-blur-md animate-[pulse_3.5s_infinite]">
+                    <div className="flex items-center gap-1.5 px-2 py-1 rounded-md border border-blue-500/30 bg-black/90 shadow-[0_4px_12px_rgba(0,0,0,0.8)] animate-[pulse_3.5s_infinite]">
                       <span className="relative flex h-2 w-2">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                         <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
@@ -278,7 +278,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
           </FeatureCard>
 
           {/* Card 2: Visual Attribution Timeline Sequencer Widget */}
-          <FeatureCard className="backdrop-blur-xl overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
+          <FeatureCard className=" overflow-hidden rounded-2xl flex flex-col justify-between min-h-[420px] md:min-h-[520px]">
             <CardHeader className="pb-3 z-10">
               <CardHeading
                 icon={Calendar}
@@ -338,7 +338,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
           </FeatureCard>
 
           {/* Card 3: Premium Dynamic Venn Cohort Intelligence Widget */}
-          <FeatureCard className="p-8 lg:col-span-2 backdrop-blur-xl rounded-2xl flex flex-col justify-between gap-8 min-h-[380px]">
+          <FeatureCard className="p-8 lg:col-span-2 rounded-2xl flex flex-col justify-between gap-8 min-h-[380px]">
             <AnimatePresence>
               <motion.p 
                 key={vertical}
@@ -389,7 +389,7 @@ export function InteractiveFeatures({ vertical = 'general' }: InteractiveFeature
           </FeatureCard>
 
           {/* Card 4: Full-Width Draggable Spend & Growth ROI Simulator */}
-          <FeatureCard className="p-6 sm:p-8 lg:col-span-2 backdrop-blur-xl rounded-2xl flex flex-col justify-between gap-6 relative border border-orange-500/20 bg-orange-500/5">
+          <FeatureCard className="p-6 sm:p-8 lg:col-span-2 rounded-2xl flex flex-col justify-between gap-6 relative border border-orange-500/20 bg-orange-500/5">
             <div>
               <span className="text-orange-400 flex items-center gap-2 text-xs font-mono tracking-widest uppercase mb-2">
                 <Sparkles className="size-4 animate-pulse text-orange-500" />

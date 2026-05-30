@@ -150,7 +150,7 @@ export const BlurredCard = ({ children, className }: { children: React.ReactNode
       "border border-white/10 group-hover:border-primary/40",
       className
     )}>
-      <div className="relative z-10 w-full h-full backdrop-blur-[40px] bg-black/20">
+      <div className="relative z-10 w-full h-full-[40px] bg-black/20">
         {children}
       </div>
     </div>

@@ -52,7 +52,7 @@ export function TheGap({ vertical = 'general' }: TheGapProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
               >
-                <TiltCard className="flex gap-4 p-4 border border-zinc-200 dark:border-white/10 rounded-lg backdrop-blur-md bg-white/40 dark:bg-black/20 hover:bg-zinc-200/50 dark:hover:bg-black/35 transition-colors">
+                <TiltCard className="flex gap-4 p-4 border border-zinc-200 dark:border-white/10 rounded-lg bg-white/40 dark:bg-black/20 hover:bg-zinc-200/50 dark:hover:bg-black/35 transition-colors">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center mt-1">
                     <div className="w-2 h-2 rounded-full bg-primary" />
                   </div>
@@ -74,7 +74,7 @@ export function TheGap({ vertical = 'general' }: TheGapProps) {
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.3 }}
             >
-              <TiltCard className="border border-zinc-200 dark:border-white/10 rounded-lg p-8 backdrop-blur-md bg-white/40 dark:bg-black/20">
+              <TiltCard className="border border-zinc-200 dark:border-white/10 rounded-lg p-8 bg-white/40 dark:bg-black/20">
                 <h3 className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">
                   THE LOGIC GAP
                 </h3>

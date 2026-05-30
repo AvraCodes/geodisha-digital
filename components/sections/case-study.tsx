@@ -193,8 +193,8 @@ export function CaseStudy() {
     <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent overflow-hidden border-t border-zinc-200 dark:border-white/5 z-10">
       
       {/* Dynamic Glow halos */}
-      <div className="absolute top-1/3 right-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/3 left-1/4 translate-y-1/2 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/3 right-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
+      <div className="absolute bottom-1/3 left-1/4 translate-y-1/2 w-[500px] h-[500px] bg-amber-500/5 rounded-full blur-[80px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
@@ -225,7 +225,7 @@ export function CaseStudy() {
             {BEFORE_AFTER_METRICS.map((metric, i) => (
               <TiltCard 
                 key={i} 
-                className="relative overflow-hidden rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-6 backdrop-blur-md shadow-lg group hover:border-orange-500/30 transition-all duration-300"
+                className="relative overflow-hidden rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-6 shadow-lg group hover:border-orange-500/30 transition-all duration-300"
               >
                 <div className={`absolute top-0 left-0 w-2 h-full bg-gradient-to-b ${metric.color}`} />
                 <div className="pl-2 space-y-4">
@@ -310,7 +310,7 @@ export function CaseStudy() {
           </div>
 
           <div className="lg:col-span-8">
-            <div className="relative overflow-hidden h-full rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-6 sm:p-8 backdrop-blur-md shadow-xl flex flex-col justify-between">
+            <div className="relative overflow-hidden h-full rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-6 sm:p-8 shadow-xl flex flex-col justify-between">
               
               <AnimatePresence mode="wait">
                 <motion.div
@@ -416,7 +416,7 @@ export function CaseStudy() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative overflow-hidden h-full rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-6 sm:p-8 backdrop-blur-md shadow-xl flex flex-col justify-between">
+            <div className="relative overflow-hidden h-full rounded-3xl border border-zinc-200 dark:border-white/10 bg-white/40 dark:bg-black/30 p-6 sm:p-8 shadow-xl flex flex-col justify-between">
               <div className="absolute top-0 right-0 -mr-16 -mt-16 h-40 w-40 rounded-full bg-orange-500/5 blur-2xl pointer-events-none" />
               
               <AnimatePresence mode="wait">
@@ -470,7 +470,7 @@ export function CaseStudy() {
         </div>
 
         {/* 4. Touch-Friendly Admissions ROI Calculator */}
-        <div className="relative overflow-hidden rounded-[32px] border border-zinc-200 dark:border-white/10 bg-white/45 dark:bg-black/40 p-6 sm:p-10 backdrop-blur-xl shadow-2xl">
+        <div className="relative overflow-hidden rounded-[32px] border border-zinc-200 dark:border-white/10 bg-white/45 dark:bg-black/40 p-6 sm:p-10 shadow-2xl">
           <div className="absolute top-0 right-0 -mr-24 -mt-24 h-72 w-72 rounded-full bg-orange-500/10 blur-3xl pointer-events-none" />
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">

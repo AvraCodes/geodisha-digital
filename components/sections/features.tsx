@@ -67,7 +67,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
     <section id="features" className="relative py-14 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-t border-white/5 overflow-hidden">
       
       {/* Dynamic graphic radial background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[130px] pointer-events-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-500/5 rounded-full blur-[80px] pointer-events-none z-0" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
@@ -109,7 +109,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="col-span-2 sm:col-span-3 lg:col-span-2"
             >
-              <Card className="relative h-full flex overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
+              <Card className="relative h-full flex overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="relative m-auto size-fit pt-6">
                   <div className="relative flex h-24 w-56 items-center">
                     <svg className="text-zinc-800 dark:text-zinc-800/40 absolute inset-0 size-full" viewBox="0 0 254 104" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -143,7 +143,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="col-span-1 sm:col-span-3 lg:col-span-2"
             >
-              <Card className="relative h-full overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
+              <Card className="relative h-full overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="pt-6">
                   <div className="relative mx-auto flex aspect-square size-32 rounded-full border border-white/10 before:absolute before:-inset-2 before:rounded-full before:border before:border-white/5">
                     <svg className="m-auto h-fit w-24" viewBox="0 0 212 143" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -206,7 +206,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="col-span-1 sm:col-span-3 lg:col-span-2"
             >
-              <Card className="relative h-full overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
+              <Card className="relative h-full overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 py-8 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="pt-6">
                   <div className="relative mx-auto flex aspect-square size-32 items-center justify-center">
                     <svg className="dark:text-zinc-700/30 w-full" viewBox="0 0 386 123" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -281,7 +281,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="col-span-2 sm:col-span-3 lg:col-span-3"
             >
-              <Card className="relative h-full overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
+              <Card className="relative h-full overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="grid pt-8 sm:grid-cols-2 gap-6">
                   <div className="relative z-10 flex flex-col justify-between space-y-12 lg:space-y-6">
                     <div className="relative flex aspect-square size-12 rounded-full border border-white/10 before:absolute before:-inset-2 before:rounded-full before:border before:border-white/5">
@@ -351,7 +351,7 @@ export function Features({ vertical = 'general' }: FeaturesProps) {
               transition={{ duration: 0.3, ease: 'easeOut' }}
               className="col-span-2 sm:col-span-3 lg:col-span-3"
             >
-              <Card className="relative h-full overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 backdrop-blur-md shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
+              <Card className="relative h-full overflow-hidden bg-white/40 dark:bg-black/20 border-zinc-200 dark:border-white/10 rounded-xl hover:border-orange-500/30 transition-colors duration-300 shadow-lg hover:shadow-[0_10px_30px_rgba(249,115,22,0.1)]">
                 <CardContent className="grid h-full pt-8 sm:grid-cols-2 gap-6">
                   <div className="relative z-10 flex flex-col justify-between space-y-12 lg:space-y-6">
                     <div className="relative flex aspect-square size-12 rounded-full border border-white/10 before:absolute before:-inset-2 before:rounded-full before:border before:border-white/5">
